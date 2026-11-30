@@ -277,19 +277,25 @@ def _answer_budget(messages: list[dict], server_context: int | None = None) -> i
     return max(256, min(wanted, context - _estimate_tokens(messages) - 256))
 
 
-def _http_error_text(exc: urllib.error.HTTPError) -> str:
+def _http_error_text(exc: urllib.error.HTTPError, key: str = "") -> str:
+    """Keep the server's useful reason while bounding it and masking our API key."""
     try:
-        body = exc.read().decode("utf-8", "replace")
+        body = exc.read(2048).decode("utf-8", "replace")
     except Exception:  # noqa: BLE001
-        return str(exc)
+        body = str(exc)
+    finally:
+        exc.close()
     try:
         err = json.loads(body)
-        msg = err.get("message") or err.get("error") or body
+        msg = (err.get("message") or err.get("error") or body) if isinstance(err, dict) else body
         if isinstance(msg, dict):
             msg = msg.get("message") or json.dumps(msg)
-        return str(msg)
     except ValueError:
-        return body[:500]
+        msg = body
+    detail = " ".join(str(msg).split())
+    if key:
+        detail = detail.replace(key, "[redacted]")
+    return detail[:500]
 
 
 def _fit_after_overflow(text: str) -> int | None:
@@ -328,8 +334,9 @@ def _call_endpoint(messages: list[dict]) -> tuple[str, str]:
             return data.get("model") or model, data["choices"][0]["message"].get("content") or ""
         except urllib.error.HTTPError as exc:
             if exc.code not in (400, 413, 422):
-                raise
-            last = _http_error_text(exc)
+                raise ValueError(f"model server returned HTTP {exc.code}: "
+                                 f"{_http_error_text(exc, key)}") from None
+            last = _http_error_text(exc, key)
             room = _fit_after_overflow(last)
             if room == 0:
                 raise ValueError(f"this case is too long for the model's context window ({last})") from None

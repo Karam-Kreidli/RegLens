@@ -282,12 +282,13 @@ class EndpointTests(DraftTests):
 
     def test_server_rejection_shows_reason_without_key(self):
         case = self.cases[2]
-        server = self._serve([], reject_all=True)
+        server = self._serve([], always_400="Request denied for sample-key " + "x" * 2000)
         with self._settings(server.url, REGLENS_LLM_API_KEY="sample-key"):
             result = ai_assist.draft_case(case, self.articles, force=True)
         self.assertEqual(result["mode"], "error")
-        self.assertIn("HTTP 400: Maximum context length exceeded", result["error"])
+        self.assertIn("Request denied for [redacted]", result["error"])
         self.assertNotIn("sample-key", result["error"])
+        self.assertLess(len(result["error"]), 600)
         self.assertEqual(len(server.requests), 2)
 
     def test_endpoint_down_returns_error_with_prompt(self):
