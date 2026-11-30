@@ -195,3 +195,17 @@ term in 2+ regulations but not CAR-DEF → move_to_common ("CAR-DEF (new term)")
 move_to_common; in 2 parts → cross_reference, home = the more general part (Part-ADR over VFI/ACM/TRG,
 CAR-BR over any Part); shall vs should → harmonize_wording; outdated reference → correct_reference.
 The expert can change action, home and wording in the case card. Official text is never edited.
+
+cases.py as built (CORE-2): `python cases.py` writes data/cases.json; `--stats`; `--test` (also checks the 5 demo
+cases come out of the real run unchanged). Details beyond the rules above:
+- definitions: one case per CAR-DEF term; duplicate at similarity ≥ 0.80 → cross_reference (≥ 0.90 labelled
+  "Same wording"), below → harmonize_wording; all divergent → keep_with_justification; mixed → harmonize_wording.
+- requirements: duplicate pairs joined into connected groups; a partial overlap whose quoted items are near-identical
+  (≥ 0.85) counts as "Repeated requirement", otherwise "Partly repeated" → harmonize_wording.
+- obligations: label "Contradicts (<modal> vs <modal>)" (may/must/shall/should); home = the more general part.
+- references: old Part numbers and non-existent document names, one case per citing article → correct_reference.
+- other: references to CARs that are not loaded ("Reference not checked", keep_with_justification) and any
+  finding type cases.py does not know. Every finding is in exactly one case.
+- Each place also carries `verified` (quote is an exact substring); `extra.all_quotes_verified`, `extra.pinned`
+  (demo cases, listed first in their lane).
+
