@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RegLens Project Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>/* VOICE: the team's own briefing format, reused from the previous competition's plan
+   IDEA: an operations job board: sidebar of pages, status board, Gantt of 2-hour blocks, expandable task cards
+   PICTURE: the status board + Gantt are the picture
+   COLOUR and TYPE: same palette and type as the team's previous brief (Barlow Condensed, IBM Plex); accent orange
+   LAYOUT: sidebar + one content column; one page visible at a time */
+:root{--bg:#f4f5f2;--surface:#fff;--ink:#16212b;--muted:#56636e;--line:#d5dad9;--accent:#d4570f;--steel:#2f5d7c;--ok:#2f7a4f;--warn:#a8660a;--bad:#b3261e;--tint:#e9eef1;
+--font-display:"Barlow Condensed","Arial Narrow",sans-serif;--font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161c;--surface:#172129;--ink:#e5eaec;--muted:#9aa8b1;--line:#2a3843;--accent:#f07a35;--steel:#7fb0d1;--ok:#6cc08f;--warn:#e0a54a;--bad:#f08a80;--tint:#1d2a34;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f161c;--surface:#172129;--ink:#e5eaec;--muted:#9aa8b1;--line:#2a3843;--accent:#f07a35;--steel:#7fb0d1;--ok:#6cc08f;--warn:#e0a54a;--bad:#f08a80;--tint:#1d2a34;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16.5px;line-height:1.6;overflow-x:clip}
+.prose{max-width:68ch}
+h1,h2,h3{font-family:var(--font-display);line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:38px;font-weight:700;margin:6px 0 14px;scroll-margin-top:16px}
+h2.sub{font-size:28px;margin-top:46px;padding-top:18px;border-top:1px solid var(--line)}
+h3{font-size:21px;font-weight:600;margin:26px 0 8px}
+p{margin:0 0 14px}ul{margin:0 0 14px;padding-left:22px}li{margin-bottom:5px}
+code{font-family:var(--font-mono);font-size:.88em;background:var(--tint);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+a{color:var(--steel)}a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kicker{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.note{font-size:14px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:236px minmax(0,1fr);gap:40px;max-width:1220px;margin:0 auto;padding:0 24px 80px}
+.side{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding:28px 0 24px}
+.brand{padding-bottom:14px;border-bottom:3px solid var(--ink);margin-bottom:14px}
+.brand .bt{font-family:var(--font-display);font-size:34px;font-weight:700;line-height:1.05;margin:4px 0 6px}
+.main{max-width:900px;padding-top:28px}
+.tabs{display:flex;flex-direction:column;gap:18px}
+.tabgroup{display:flex;flex-direction:column;gap:2px}
+.tabgroup .tg{font-family:var(--font-mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.tabs a{display:flex;align-items:baseline;text-decoration:none;color:var(--ink);border-left:3px solid transparent;padding:6px 10px;font-size:14.5px}
+.tabs a i{font-style:normal;font-family:var(--font-mono);font-size:11.5px;color:var(--muted);min-width:22px}
+.tabs a:hover{background:var(--tint);border-left-color:var(--line)}
+.tabs a.on{background:var(--surface);border-left-color:var(--accent);font-weight:600}
+.view{display:none}.view.on{display:block}
+.pagekicker{font-family:var(--font-mono);font-size:12.5px;color:var(--accent);margin-top:6px}
+.callout{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent);padding:16px 20px;margin:14px 0 20px}
+.callout.steel{border-left-color:var(--steel)}.callout.bad{border-left-color:var(--bad)}
+.callout h3{margin:0 0 8px}.callout ol,.callout ul{margin:0;padding-left:22px}.callout p:last-child{margin-bottom:0}
+.reqgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.req{background:var(--tint);border:1px solid var(--line);border-top:4px solid var(--steel);padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.req b{font-family:var(--font-display);font-size:20px}.req span{font-size:14px;color:var(--muted)}.req.coord{border-top-color:var(--accent)}
+figure{margin:16px 0 22px;background:var(--surface);border:1px solid var(--line);padding:14px;overflow-x:auto}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+.rubric{display:flex;height:58px;min-width:640px;border:1px solid var(--line)}
+.rubric div{display:flex;flex-direction:column;justify-content:center;padding:0 8px;font-size:12px;line-height:1.2;color:#fff;overflow:hidden;border-right:1px solid var(--surface)}
+.rubric b{font-family:var(--font-mono);font-size:13px}
+.r1{background:#2f5d7c}.r2{background:#d4570f}.r3{background:#2f7a4f}.r4{background:#a8660a}.r5{background:#56636e}.r6{background:#16212b}
+.tablewrap{overflow-x:auto;margin:10px 0 18px;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-family:var(--font-mono);font-weight:500;font-size:12.5px;color:var(--muted);background:var(--tint);white-space:nowrap}
+tr:last-child td{border-bottom:0}td.mono{font-family:var(--font-mono);font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0 18px}
+.tile{background:var(--surface);border:1px solid var(--line);padding:12px 14px}
+.tile .big{font-family:var(--font-display);font-size:38px;font-weight:700;line-height:1}.tile .lab{font-size:13.5px;color:var(--muted);margin-top:4px}
+.flow{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:12px 0 18px}
+.st{background:var(--tint);border:1px solid var(--line);padding:10px 10px 12px}
+.st .s{font-family:var(--font-mono);font-size:12px;color:var(--accent);overflow-wrap:anywhere}
+.st h4{margin:2px 0 4px;font-family:var(--font-display);font-size:19px}.st p{font-size:13px;color:var(--muted);margin:0;line-height:1.45}
+.st.work{background:var(--surface);border:2px solid var(--steel)}
+.ladder{list-style:none;padding:0;margin:14px 0 20px;counter-reset:lad;display:grid;gap:6px}
+.ladder li{counter-increment:lad;display:grid;grid-template-columns:44px 250px 1fr;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--steel);padding:10px 14px;margin:0}
+.ladder li::before{content:counter(lad);font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--muted)}
+.ladder li b{font-family:var(--font-display);font-size:20px}.ladder li span{font-size:14.5px;color:var(--muted)}
+.ladder li.never{border-left-color:var(--bad)}.ladder li.never::before{color:var(--bad)}.ladder li.exp{border-left-color:var(--warn)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:12px 0 18px}
+.card{background:var(--surface);border:1px solid var(--line);padding:14px 16px}.card h3{margin:0 0 6px;font-size:19px}.card p{margin:0;font-size:15px;color:var(--muted)}
+.card .role{font-family:var(--font-mono);font-size:12px;color:var(--accent);display:block;margin-bottom:4px}
+.statusbar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 16px}
+.sb{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--line);padding:10px 12px;font-size:14px;color:var(--muted)}
+.sb b{display:block;font-family:var(--font-display);font-size:34px;line-height:1;color:var(--ink)}
+.sb.done{border-top-color:var(--ok)}.sb.progress{border-top-color:var(--warn)}.sb.ready{border-top-color:var(--accent)}.sb.locked{border-top-color:var(--muted)}
+.nextgrid{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}.nh{margin:0 0 8px;font-size:19px}
+.readygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.readycol{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--steel);padding:8px 12px}
+.readycol h3{margin:0 0 4px;font-size:17px}
+.readycol ul,.crit ol{margin:0;padding-left:0;list-style:none;display:grid;gap:4px;font-size:14px}.crit ol{padding-left:20px;list-style:decimal}
+.readycol li,.crit li{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin:0}
+.readycol li a,.crit li a{color:var(--ink);text-decoration:none}.readycol li a:hover,.crit li a:hover{text-decoration:underline}
+.readycol li a b,.crit li a b{font-family:var(--font-mono);font-size:12.5px;font-weight:500}
+.readycol li.none{color:var(--muted);font-size:13px}
+.readycol li>span,.crit li>span{flex:none}
+.crit{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);padding:10px 14px}
+.crit .n{font-family:var(--font-mono);font-size:11.5px;color:var(--accent);white-space:nowrap}
+.msline{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.ms{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--steel);padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.ms.big{border-top-color:var(--accent)}.ms .md{font-family:var(--font-mono);font-size:11.5px;color:var(--muted)}
+.ms b{font-family:var(--font-display);font-size:22px;line-height:1}.ms i{font-style:normal;font-weight:600;font-size:14.5px}.ms .mt{font-size:13.5px;color:var(--muted)}
+.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:12px 0}
+.layer{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--steel);padding:10px 12px;display:grid;grid-template-columns:44px 1fr;gap:0 6px}
+.layer i{font-style:normal;font-family:var(--font-mono);font-size:12.5px;color:var(--accent);grid-row:span 2}.layer b{font-family:var(--font-display);font-size:19px}.layer span{font-size:13.5px;color:var(--muted)}
+.steel{--c:var(--steel)}.accent{--c:var(--accent)}.ok{--c:var(--ok)}.warn{--c:var(--warn)}.bad{--c:var(--bad)}.ink{--c:var(--ink)}
+.layer.steel,.layer.accent,.layer.ok,.layer.warn,.layer.bad,.layer.ink{border-top-color:var(--c)}
+.readycol.steel,.readycol.accent,.readycol.ok,.readycol.warn,.readycol.bad,.readycol.ink{border-left-color:var(--c)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--muted);margin:8px 0 12px}.legend span{display:inline-flex;align-items:center;gap:6px}
+.gwrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);margin:12px 0}
+.gantt{display:grid;grid-template-columns:150px repeat(6,minmax(96px,1fr));min-width:760px}
+.gh,.gd{padding:8px 4px;border-bottom:1px solid var(--line);background:var(--tint)}
+.gd{text-align:center;font-family:var(--font-mono);font-size:13px}.gd b{display:block;font-weight:500;font-size:11px;color:var(--muted)}
+.gd.fz{background:var(--warn);color:#fff}.gd.fz b{color:#fff}.gd.cd{background:var(--accent);color:#fff}.gd.cd b{color:#fff}
+.grole{grid-column:1;padding:10px;border-bottom:1px solid var(--line);border-left:5px solid var(--c,var(--line));display:flex;flex-direction:column;justify-content:center}
+.grole b{font-family:var(--font-display);font-size:22px;line-height:1}.grole span{font-size:12.5px;color:var(--muted);line-height:1.25}.grole.ms{border-left-color:var(--ink);border-top:0;padding:10px}
+.glane{grid-column:2 / -1;display:grid;grid-template-columns:repeat(6,minmax(96px,1fr));grid-auto-rows:24px;gap:3px 0;padding:6px 0;border-bottom:1px solid var(--line);background-image:repeating-linear-gradient(to right,transparent 0,transparent calc(100% / 6 - 1px),var(--line) calc(100% / 6 - 1px),var(--line) calc(100% / 6))}
+.gbar{margin:0 3px;background:var(--c);color:#fff;font-size:11px;line-height:24px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none;border-radius:3px}
+.gbar b{font-family:var(--font-mono);font-weight:500}
+.gbar.s-done{opacity:.45}.gbar.s-progress{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.28) 0 6px,transparent 6px 12px)}
+.gbar.s-ready{box-shadow:0 0 0 2px var(--ink) inset}
+.gbar.s-locked{background:var(--tint);color:var(--muted);border-left:4px solid var(--c);background-image:repeating-linear-gradient(135deg,transparent 0 5px,var(--line) 5px 7px)}
+.gms{margin:0 3px;background:var(--ink);color:var(--surface);font-family:var(--font-mono);font-size:11.5px;text-align:center;line-height:24px;border-radius:12px}
+.stlegend .gl{display:inline-block;width:22px;height:12px;background:var(--steel)}
+.stlegend .gl.s-done{opacity:.45}.stlegend .gl.s-progress{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.35) 0 4px,transparent 4px 8px)}
+.stlegend .gl.s-ready{box-shadow:0 0 0 2px var(--ink) inset}.stlegend .gl.s-locked{background:var(--tint);background-image:repeating-linear-gradient(135deg,transparent 0 4px,var(--line) 4px 6px);border-left:3px solid var(--steel)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 10px;font-size:14px}
+.flt{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 12px;border-radius:16px;cursor:pointer;min-height:36px}
+.flt.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+details.task{background:var(--surface);border:1px solid var(--line);margin-bottom:8px}
+details.task>summary{cursor:pointer;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;list-style:none}
+details.task>summary::-webkit-details-marker{display:none}
+details.task>summary::before{content:"▸";color:var(--muted)}details.task[open]>summary::before{content:"▾"}
+.pill{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;color:#fff;font-size:14px;font-family:var(--font-display);background:var(--c)}
+.tid{font-family:var(--font-mono);font-size:13.5px}.tt{font-weight:600;flex:1 1 280px}
+.due{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.tag.opt{font-family:var(--font-mono);font-size:11.5px;border:1px dashed var(--muted);color:var(--muted);padding:0 7px;border-radius:3px}
+.badge{font-family:var(--font-mono);font-size:11.5px;padding:1px 8px;border-radius:10px;border:1px solid currentColor;white-space:nowrap}
+.st-done{color:var(--ok)}.st-progress{color:var(--warn)}.st-ready{color:var(--accent)}.st-locked{color:var(--muted)}
+span.st-done,span.st-progress,span.st-ready,span.st-locked{font-family:var(--font-mono);font-size:11.5px;white-space:nowrap}
+details.task.s-locked>summary .tt{color:var(--muted)}
+details.task.s-done>summary .tt{text-decoration:line-through;text-decoration-color:var(--ok)}
+details.task.s-ready{border-left:4px solid var(--accent)}details.task.s-progress{border-left:4px solid var(--warn)}details.task.s-done{border-left:4px solid var(--ok)}
+.tbody{padding:4px 18px 16px 44px;border-top:1px solid var(--line)}
+.tbody h4{font-family:var(--font-display);font-size:17px;margin:12px 0 4px}
+.tbody ul{margin:0;padding-left:20px;font-size:15px}.tbody p{font-size:15px;margin:0 0 6px}
+.stline{margin:10px 0 2px;padding:8px 12px;background:var(--tint);font-size:14.5px;color:var(--ink)}
+.stline .unl{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.goal{margin-top:10px!important}
+.tcols{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+ul.checks li::marker{content:"☐  "}ul.warn li::marker{content:"⚠  ";color:var(--warn)}
+.tmeta{display:grid;gap:4px;margin-top:10px;font-size:14px;background:var(--tint);padding:8px 12px}
+.tmeta span{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);display:inline-block;min-width:92px}
+ol.steps{padding-left:22px;display:grid;gap:10px}
+.copyblock{position:relative}
+.copybtn{position:absolute;top:8px;right:8px;font:inherit;font-size:13px;background:var(--ink);color:var(--surface);border:0;padding:6px 12px;border-radius:4px;cursor:pointer}
+pre.code{background:var(--surface);border:1px solid var(--line);padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.5;margin:10px 0 18px}
+pre.code code{background:none;padding:0}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:48px;padding-top:18px;border-top:1px solid var(--line)}
+.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--surface);border:1px solid var(--line);padding:12px 16px;color:var(--ink)}
+.pager a span{font-family:var(--font-mono);font-size:12px;color:var(--muted)}.pager a b{font-family:var(--font-display);font-size:21px}
+.pager a.next{text-align:right;grid-column:2}.pager a:hover{border-color:var(--accent)}
+footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+@media (max-width:860px){.layout{grid-template-columns:1fr;gap:0;padding:0 16px 60px}.side{position:static;max-height:none;padding:20px 0 10px;border-bottom:1px solid var(--line)}
+.tabs{flex-direction:row;flex-wrap:wrap;gap:10px 18px}.tabgroup{flex-direction:row;flex-wrap:wrap;gap:4px}.tabgroup .tg{width:100%}
+.tabs a{border:1px solid var(--line);border-radius:4px;background:var(--surface);padding:6px 10px;font-size:13.5px}.tabs a.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}}
+@media (max-width:760px){.tcols,.nextgrid{grid-template-columns:1fr}.tbody{padding-left:16px}.statusbar{grid-template-columns:repeat(2,1fr)}.ladder li{grid-template-columns:34px 1fr}.ladder li span{grid-column:2}}
+@media (max-width:520px){body{font-size:16px}h2{font-size:30px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<div class="layout"><aside class="side"><div class="brand"><div class="kicker">GCAA · Innovation Takes Flight · Safety sector</div><div class="bt">RegLens</div><div class="kicker">Full project plan · freeze tonight, submit tomorrow morning</div></div>
+<nav class="tabs" aria-label="Pages"><div class="tabgroup"><span class="tg">The challenge</span><a href="#overview" data-tab="overview"><i>1</i>Overview</a><a href="#solution" data-tab="solution"><i>2</i>The solution</a><a href="#where" data-tab="where"><i>3</i>Where we are</a></div><div class="tabgroup"><span class="tg">Ground rules</span><a href="#rules" data-tab="rules"><i>4</i>Goals &amp; ground rules</a></div><div class="tabgroup"><span class="tg">Plan</span><a href="#plan" data-tab="plan"><i>5</i>Plan overview</a><a href="#timeline" data-tab="timeline"><i>6</i>Timeline</a><a href="#tasks" data-tab="tasks"><i>7</i>Task specs</a><a href="#architecture" data-tab="architecture"><i>8</i>How the code fits</a><a href="#testing" data-tab="testing"><i>9</i>Testing &amp; PRs</a><a href="#risks" data-tab="risks"><i>10</i>Working rules &amp; risks</a></div></nav></aside>
+<main class="main"><section class="view" id="v-overview" data-view="overview" aria-label="Overview"><div class="pagekicker">The challenge · page 1 of 10</div>
+<h2>The challenge: RegLens</h2>
+<p class="note">Competition site re-checked today: brief, rubric and checklist unchanged; submission is a Google Form linked from the Submit tab.</p>
+<div class="prose">
+<p>GCAA (Safety sector) regulates civil aviation through a large set of Civil Aviation Regulations (CARs), written and amended over years by different teams from different references. Many requirements are now <strong>repeated, overlapping or inconsistent</strong> between regulations.</p>
+<p>The question: <em>how can AI find repetition, overlap and conflict across the CARs, and propose a unified regulatory system?</em></p>
+</div>
+<div class="callout steel"><h3>The problems GCAA named</h3><ol>
+<li><strong>Duplicate definitions.</strong> CAR-DEF is the official glossary, but many regulations keep their own definitions in different words.</li>
+<li><strong>Conflicts.</strong> Different rules for the same thing: record retention periods, reporting deadlines, renewal conditions.</li>
+<li><strong>Stale references.</strong> Links to articles that were repealed, moved or renumbered, or to old ICAO editions.</li>
+<li><strong>Partial overlap.</strong> An article that repeats part of another, or one requirement spread over several articles.</li>
+<li><strong>No overall view.</strong> No tool shows where each requirement or term appears, and what is affected when it changes.</li>
+</ol></div>
+<div class="callout"><h3>Required</h3>
+<div class="reqgrid">
+<div class="req"><b>Analyse</b><span>the supplied sample of regulations</span></div>
+<div class="req"><b>Detect</b><span>repetition, overlap and conflict</span></div>
+<div class="req coord"><b>Recommend</b><span>per case, citing regulation + article number: move to a common regulation, cross-reference, harmonize the wording, or keep with a justification</span></div>
+</div></div>
+<div class="callout bad"><h3>Mandatory rules</h3><ol>
+<li>The solution <strong>supports</strong> the expert's decision; it never replaces it.</li>
+<li>It <strong>never edits</strong> the official text.</li>
+<li>Every result is <strong>traceable</strong> to the regulation, the article and its number.</li>
+</ol></div>
+<div class="callout steel"><h3>Bonus (pick one or two)</h3>
+<ul>
+<li>Proposed unified wording ready for expert review: <strong>we do this</strong> (<a href="#t-AI-1" class="jump" data-task="AI-1"><b>AI-1</b></a>, <a href="#t-APP-2" class="jump" data-task="APP-2"><b>APP-2</b></a>)</li>
+<li>Alert when a new draft repeats an existing requirement: <strong>we do this</strong> (<a href="#t-APP-4" class="jump" data-task="APP-4"><b>APP-4</b></a>)</li>
+<li>Proposed future structure: <strong>we do this</strong> as the single-source map (<a href="#t-APP-3" class="jump" data-task="APP-3"><b>APP-3</b></a>, <a href="#t-OUT-3" class="jump" data-task="OUT-3"><b>OUT-3</b></a>)</li>
+<li>Impact analysis: inside every case card ("changing this affects N places")</li>
+<li>Knowledge map: covered by the single-source map table instead of a graph</li>
+<li>Arabic/English consistency: not for this data (CAR I and CAR IX are English)</li>
+</ul></div>
+<h2 class="sub">How we're scored</h2>
+<p class="prose">Out of 100: solution 85%, presentation 15%. Each criterion is rated 1–5 and weighted.</p>
+<figure><div class="rubric"><div class="r1" style="flex:25"><b>25%</b>Working prototype</div><div class="r2" style="flex:20"><b>20%</b>Fit to the challenge</div><div class="r3" style="flex:15"><b>15%</b>AI use: prompts</div><div class="r4" style="flex:15"><b>15%</b>Reliability &amp; oversight</div><div class="r5" style="flex:10"><b>10%</b>Impact</div><div class="r6" style="flex:15"><b>15%</b>Presentation</div></div>
+<figcaption>Judges' questions: Can we try it in front of the panel? Does it solve what the sector asked? Could a GCAA employee use the prompts tomorrow? Can we trust the results? What changes if it's adopted? Did the idea land in 3 minutes?</figcaption></figure>
+<h2 class="sub">What we must hand in</h2>
+<div class="tablewrap"><table><thead><tr><th>Deliverable</th><th>Covered by</th></tr></thead><tbody>
+<tr><td>Working prototype (site, tool, model or workflow)</td><td>the Workbench: <a href="#t-APP-1" class="jump" data-task="APP-1"><b>APP-1</b></a> <a href="#t-APP-2" class="jump" data-task="APP-2"><b>APP-2</b></a> <a href="#t-CORE-3" class="jump" data-task="CORE-3"><b>CORE-3</b></a></td></tr>
+<tr><td>The reusable prompt set</td><td><a href="#t-AI-2" class="jump" data-task="AI-2"><b>AI-2</b></a> (the prompt kit + README PDF)</td></tr>
+<tr><td>At least one output (report, matrix, results table)</td><td><a href="#t-OUT-1" class="jump" data-task="OUT-1"><b>OUT-1</b></a> <a href="#t-OUT-2" class="jump" data-task="OUT-2"><b>OUT-2</b></a> <a href="#t-OUT-3" class="jump" data-task="OUT-3"><b>OUT-3</b></a></td></tr>
+<tr><td>Human review and verification mechanism (one slide)</td><td><a href="#t-SHIP-2" class="jump" data-task="SHIP-2"><b>SHIP-2</b></a></td></tr>
+<tr><td>Pitch, 3 minutes: problem 30 s, solution 60 s, live demo 60 s, impact 30 s</td><td><a href="#t-SHIP-1" class="jump" data-task="SHIP-1"><b>SHIP-1</b></a> <a href="#t-SHIP-3" class="jump" data-task="SHIP-3"><b>SHIP-3</b></a> <a href="#t-SHIP-4" class="jump" data-task="SHIP-4"><b>SHIP-4</b></a></td></tr>
+<tr><td>Team names and solution name; upload via the Google Form</td><td><a href="#t-SHIP-6" class="jump" data-task="SHIP-6"><b>SHIP-6</b></a></td></tr>
+</tbody></table></div>
+<nav class="pager" aria-label="Page navigation"><span></span><a class="pg next" href="#solution"><span>Next →</span><b>The solution</b></a></nav></section><section class="view" id="v-solution" data-view="solution" aria-label="The solution"><div class="pagekicker">The challenge · page 2 of 10</div>
+<h2>The solution: RegLens Consolidation Workbench</h2>
+<div class="callout"><h3>In one sentence</h3><p style="font-size:18px;margin:0">RegLens reads the CARs, turns every repeated, overlapping or conflicting rule into a <strong>case</strong> with one recommended action and verified citations, lets the expert decide, and produces a <strong>consolidation package</strong> GCAA can act on. The AI never touches the law.</p></div>
+<h2 class="sub">End to end</h2>
+<div class="flow">
+<div class="st"><span class="s">1 · Read</span><h4>Regulations in</h4><p>CAR-DEF, CAR-BR, CAR-AGA parts → 3,390 articles, each with number, page and original text.</p></div>
+<div class="st"><span class="s">2 · Detect</span><h4>Evidence</h4><p>Same or similar definitions, repeated requirements, shall vs should, outdated references. Every quote checked.</p></div>
+<div class="st"><span class="s">3 · Cases</span><h4>One action each</h4><p>Cross-reference, move to common, harmonize wording, keep with justification (or correct a reference), with a home and a reason.</p></div>
+<div class="st"><span class="s">4 · AI draft</span><h4>Explain + propose</h4><p>Justification citing regulation and article, proposed unified wording, what the expert must check. Citations verified.</p></div>
+<div class="st work"><span class="s">5 · Expert</span><h4>Decide</h4><p>Accept, modify or reject each recommendation; who, when, why logged.</p></div>
+<div class="st"><span class="s">6 · Package</span><h4>Outputs</h4><p>Decision register, amendment proposal memo, single-source map.</p></div>
+</div>
+<h2 class="sub">One lane per problem GCAA named</h2>
+<div class="tablewrap"><table><thead><tr><th>GCAA's problem</th><th>Lane in the workbench</th><th>Typical action</th><th>Real example</th></tr></thead><tbody>
+<tr><td>Duplicate definitions</td><td>Definitions</td><td>Cross-reference CAR-DEF · harmonize · move to CAR-DEF</td><td>'apron' in CAR-BR Art. 3(18) = CAR-DEF 'Apron (APN)'</td></tr>
+<tr><td>Conflicts</td><td>Conflicting obligations</td><td>Harmonize wording (expert picks)</td><td>Floodlights: 'shall' (Part-ADR) vs 'should' (Part-VFI)</td></tr>
+<tr><td>Stale references</td><td>References</td><td>Correct reference</td><td>CAR-DEF 'Aerodrome certificate' cites 'Civil Aviation Regulation Part IX'</td></tr>
+<tr><td>Partial overlap</td><td>Repeated requirements</td><td>Cross-reference the general part · move to common</td><td>Airfield work permit in Part-ACM and Part-ADR</td></tr>
+<tr><td>No overall view</td><td>Single-source map + impact</td><td>Proposed home for every term and requirement</td><td>128 of 942 Part-ADR sections have a near-copy in Part-VFI</td></tr>
+</tbody></table></div>
+<h2 class="sub">Screens</h2>
+<div class="cards">
+<div class="card"><span class="role">APP-1</span><h3>Inbox</h3><p>Cases by lane with a plain label, the recommended action and the status.</p></div>
+<div class="card"><span class="role">APP-2</span><h3>Case card</h3><p>Places side by side with verified quotes, recommendation, AI draft, impact, expert decision.</p></div>
+<div class="card"><span class="role">APP-3</span><h3>Single-source map</h3><p>Where every term and requirement would live; what CAR-DEF gains.</p></div>
+<div class="card"><span class="role">APP-4</span><h3>Draft check</h3><p>Paste a new article; see what it repeats.</p></div>
+<div class="card"><span class="role">OUT-4</span><h3>Export package</h3><p>Register + memo + map in one click.</p></div>
+</div>
+<h2 class="sub">The 60-second demo</h2>
+<ol class="steps prose">
+<li><b>Inbox:</b> "N cases across 6 regulations." Open <b>'apron'</b>: CAR-BR 3(18) has CAR-DEF's definition. RegLens: cross-reference CAR-DEF. <b>Accept.</b></li>
+<li><b>Floodlights:</b> Part-ADR says 'shall', Part-VFI says 'should'. The AI lists the options, drafts unified wording and asks the expert to confirm. <b>Modify → 'shall'.</b></li>
+<li><b>Draft check:</b> paste a new definition of 'apron' → RegLens flags CAR-DEF.</li>
+<li><b>Export:</b> the memo shows both decisions, the citations and who approved them.</li>
+</ol>
+<p class="prose"><b>Pitch line:</b> "128 near-copies found. For each one, a cited recommendation the expert approves. The AI never touches the law."</p>
+<nav class="pager" aria-label="Page navigation"><a class="pg prev" href="#overview"><span>← Previous</span><b>Overview</b></a><a class="pg next" href="#where"><span>Next →</span><b>Where we are</b></a></nav></section><section class="view" id="v-where" data-view="where" aria-label="Where we are"><div class="pagekicker">The challenge · page 3 of 10</div>
+<h2>Where we are</h2>
+<p class="prose">Built during the event and since. Everything below runs on <code>main</code> of <a href="https://github.com/Karam-Kreidli/RegLens">Karam-Kreidli/RegLens</a> on the real GCAA documents.</p>
+<div class="tiles">
+<div class="tile"><div class="big">6</div><div class="lab">GCAA PDFs: CAR-DEF, CAR-BR, CAR-AGA Part-ADR, ACM, TRG, VFI</div></div>
+<div class="tile"><div class="big">3,390</div><div class="lab">traceable articles (1,479 CAR-DEF terms)</div></div>
+<div class="tile"><div class="big">~309</div><div class="lab">findings per run, every quote verified</div></div>
+<div class="tile"><div class="big">45 s</div><div class="lab">full pipeline on a laptop</div></div>
+</div>
+<h2 class="sub">The pipeline</h2>
+<div class="flow">
+<div class="st"><span class="s">ingest.py</span><h4>Split</h4><p>PDF → one article per rule, term or section, with page and original wording.</p></div>
+<div class="st"><span class="s">detect_rules.py</span><h4>Rules</h4><p>Conflicting values, broken or stale references, ICAO editions.</p></div>
+<div class="st"><span class="s">detect_similarity.py</span><h4>Similarity</h4><p>Definitions vs CAR-DEF, duplicate and overlapping articles, shall vs should.</p></div>
+<div class="st"><span class="s">run_pipeline.py</span><h4>Verify</h4><p>Dedupe, check every quote is an exact substring, write findings.</p></div>
+<div class="st work"><span class="s">app.py</span><h4>Expert review</h4><p>Side-by-side quotes, accept / modify / reject, AI draft marked not approved, impact, export.</p></div>
+</div>
+<h2 class="sub">Real cases the tool already finds</h2>
+<div class="tablewrap"><table><thead><tr><th>Finding</th><th>Where</th><th>Score</th></tr></thead><tbody>
+<tr><td>CAR-BR 'apron' repeats CAR-DEF 'Apron (APN)'</td><td class="mono">CAR-BR|3 · CAR-DEF|Apron (APN)</td><td class="mono">0.83</td></tr>
+<tr><td>CAR-BR 'apron management service (AMS)' repeats CAR-DEF</td><td class="mono">CAR-BR|3 · CAR-DEF|Apron management service</td><td class="mono">0.95</td></tr>
+<tr><td>'Aerodrome Identification Sign' in CAR-AGA is CAR-DEF word for word (needs DET-5)</td><td class="mono">CAR-AGA-PART-ADR|ADR.DEF.A.005</td><td class="mono">1.00</td></tr>
+<tr><td>Floodlights: "shall be such that" (Part-ADR) vs "should be such that" (Part-VFI)</td><td class="mono">CS ADR-DSN.M.750 · CS VPT-DSN.C.340</td><td class="mono">shall/should</td></tr>
+<tr><td>Airfield work permit system stated in Part-ACM and Part-ADR</td><td class="mono">ACM.OPS.CERT.G.005 · ADR.OPS.B.070</td><td class="mono">0.87</td></tr>
+<tr><td>Part-ADR sections with a near-copy in Part-VFI</td><td class="mono">coverage.json</td><td class="mono">128 of 942</td></tr>
+</tbody></table></div>
+<h2 class="sub">What changes tonight</h2>
+<ul class="prose">
+<li>From findings to <b>cases with one action each</b>: <a href="#t-CORE-1" class="jump" data-task="CORE-1"><b>CORE-1</b></a>, <a href="#t-CORE-2" class="jump" data-task="CORE-2"><b>CORE-2</b></a></li>
+<li>The AI layer is empty on main (<code>ai_assist.py</code> 0 bytes, <code>prompts/</code> empty): <a href="#t-AI-1" class="jump" data-task="AI-1"><b>AI-1</b></a>, <a href="#t-AI-2" class="jump" data-task="AI-2"><b>AI-2</b></a>, <a href="#t-AI-3" class="jump" data-task="AI-3"><b>AI-3</b></a></li>
+<li>The app becomes a workbench (inbox → card → decision): <a href="#t-APP-1" class="jump" data-task="APP-1"><b>APP-1</b></a>, <a href="#t-APP-2" class="jump" data-task="APP-2"><b>APP-2</b></a></li>
+<li>Outputs GCAA keeps: <a href="#t-OUT-1" class="jump" data-task="OUT-1"><b>OUT-1</b></a>, <a href="#t-OUT-2" class="jump" data-task="OUT-2"><b>OUT-2</b></a>, <a href="#t-OUT-3" class="jump" data-task="OUT-3"><b>OUT-3</b></a></li>
+<li>PR #5 and PR #6 reviewed, waiting to merge: <a href="#t-DET-1" class="jump" data-task="DET-1"><b>DET-1</b></a>, <a href="#t-APP-0" class="jump" data-task="APP-0"><b>APP-0</b></a></li>
+</ul>
+<nav class="pager" aria-label="Page navigation"><a class="pg prev" href="#solution"><span>← Previous</span><b>The solution</b></a><a class="pg next" href="#rules"><span>Next →</span><b>Goals &amp; ground rules</b></a></nav></section><section class="view" id="v-rules" data-view="rules" aria-label="Goals &amp; ground rules"><div class="pagekicker">Ground rules · page 4 of 10</div>
+<h2>Goals and ground rules</h2>
+<div class="callout"><h3>One sentence to keep in mind</h3><p style="font-size:18px;margin:0">Find real duplication and conflict across the CARs, prove every finding with the exact text, and leave every decision to the expert.</p></div>
+<p class="prose">Every task and every pull request is judged against this ladder. When two goals conflict, <strong>the higher one wins</strong>.</p>
+<ol class="ladder">
+<li class="never"><b>Never edit official text</b><span>Articles keep their original wording. Proposals are proposals, clearly labelled.</span></li>
+<li class="never"><b>Every finding is traceable</b><span>Regulation + article number + page, and a quote that is an exact substring of the source (checked by code, 100%).</span></li>
+<li class="never"><b>The expert decides</b><span>Every finding can be accepted, modified or rejected. The AI never decides and never closes a finding.</span></li>
+<li class="never"><b>The demo never breaks</b><span>Frozen data, no network needed, every module optional.</span></li>
+<li class="kpi"><b>Precision over volume</b><span>Twenty checked cases beat three hundred noisy findings. Measure it (DET-4).</span></li>
+<li class="kpi"><b>Cover what GCAA asked</b><span>Definitions, conflicts, references, overlap; recommendation per case.</span></li>
+<li class="kpi"><b>Reusable prompts</b><span>Usable by a GCAA employee with any chat assistant, without our code.</span></li>
+<li class="exp"><b>Clear in 3 minutes</b><span>Every number on a slide comes from data/scorecard.json.</span></li>
+</ol>
+<h2 class="sub">Who the tool believes</h2>
+<div class="callout steel"><ol>
+<li><strong>The regulation text</strong> (the PDFs): the record.</li>
+<li><strong>Rules and similarity scores</strong> computed from it: evidence, not verdicts.</li>
+<li><strong>AI output</strong>: untrusted. Its quotes are checked against the source; anything unverified is flagged.</li>
+</ol><p class="note" style="margin-top:8px">Nothing lower on the list overrides anything higher.</p></div>
+<h2 class="sub">Honest claims</h2>
+<div class="cards">
+<div class="card"><span class="role">Rule</span><h3>Only true numbers</h3><p>Slides and Q&amp;A use data/scorecard.json, nothing from memory.</p></div>
+<div class="card"><span class="role">Rule</span><h3>Say where labels came from</h3><p>The hand-check is a team review, and we say so. Expert labels, if GCAA gives any, are reported separately.</p></div>
+<div class="card"><span class="role">Rule</span><h3>Name the limits</h3><p>English documents only in this sample; CAR-ADR Issue 11 vs CAR-AGA status to be confirmed by GCAA; references to CARs we didn't load are 'unverifiable', not 'broken'; Part-ADR vs Part-VFI repetition may be intentional (aerodromes vs heliports), so the expert decides.</p></div>
+</div>
+<nav class="pager" aria-label="Page navigation"><a class="pg prev" href="#where"><span>← Previous</span><b>Where we are</b></a><a class="pg next" href="#plan"><span>Next →</span><b>Plan overview</b></a></nav></section><section class="view" id="v-plan" data-view="plan" aria-label="Plan overview"><div class="pagekicker">Plan · page 5 of 10</div>
+<h2>Plan to tonight's freeze</h2>
+<div class="prose"><p>Revised after the council review: one end-to-end product instead of more detection. The deadline moved to <strong>tomorrow morning</strong>; we freeze the code <strong>tonight</strong>. The plan runs in 2-hour blocks from now. Tasks are grouped by <strong>track</strong>, not by person: anyone can take any task, and one person can take several. Each task has a full spec on <a href="#tasks">Task specs</a>: what to build, files, interface, how we know it's done, and what to watch out for.</p></div>
+<div class="tiles">
+<div class="tile"><div class="big">28</div><div class="lab">tasks with full specs</div></div>
+<div class="tile"><div class="big">6</div><div class="lab">tracks</div></div>
+<div class="tile"><div class="big">8</div><div class="lab">items cut from the old plan</div></div>
+<div class="tile"><div class="big">4</div><div class="lab">2-hour blocks to the freeze</div></div>
+</div>
+<h2 class="sub">Where we are</h2>
+<div class="statusbar">
+<div class="sb done"><b>3</b>Done</div><div class="sb progress"><b>2</b>In review</div>
+<div class="sb ready"><b>5</b>Ready to start</div><div class="sb locked"><b>18</b>Locked</div>
+</div>
+<div class="nextgrid">
+<div><h3 class="nh">Open now, by track</h3><div class="readygrid"><div class="readycol steel"><h3>Cases &amp; data</h3><ul><li class="none">Nothing open right now.</li></ul></div><div class="readycol accent"><h3>Detectors</h3><ul><li><a href="#t-DET-1" class="jump" data-task="DET-1"><b>DET-1</b> Merge PR #5: definitions bands, shall/should, coverage</a><span class="st-progress">In review</span></li><li><a href="#t-DET-3" class="jump" data-task="DET-3"><b>DET-3</b> Outdated references: &#x27;Part IX&#x27; and missing targets</a><span class="st-ready">Ready</span></li></ul></div><div class="readycol warn"><h3>AI &amp; prompts</h3><ul><li><a href="#t-AI-1" class="jump" data-task="AI-1"><b>AI-1</b> ai_assist.py: case → AI draft, citations checked</a><span class="st-ready">Ready</span></li><li><a href="#t-AI-2" class="jump" data-task="AI-2"><b>AI-2</b> The prompt kit: 5 prompts + README (graded 15%)</a><span class="st-ready">Ready</span></li></ul></div><div class="readycol bad"><h3>Workbench app</h3><ul><li><a href="#t-APP-0" class="jump" data-task="APP-0"><b>APP-0</b> Merge PR #6: app Phase 2 (Overview, pins, display ids)</a><span class="st-progress">In review</span></li></ul></div><div class="readycol ok"><h3>Consolidation package</h3><ul><li><a href="#t-OUT-1" class="jump" data-task="OUT-1"><b>OUT-1</b> Decision register (Excel)</a><span class="st-ready">Ready</span></li></ul></div><div class="readycol ink"><h3>Pitch &amp; submission</h3><ul><li><a href="#t-SHIP-1" class="jump" data-task="SHIP-1"><b>SHIP-1</b> Demo script: 60 s, end to end</a><span class="st-ready">Ready</span></li></ul></div></div></div>
+<div class="crit"><h3 class="nh">Unblock these first</h3><p class="note">Open tasks that hold up the most later work.</p><ol><li><a href="#t-DET-1" class="jump" data-task="DET-1"><b>DET-1</b> Merge PR #5: definitions bands, shall/should, coverage</a><span class="n">unlocks 13</span></li><li><a href="#t-AI-1" class="jump" data-task="AI-1"><b>AI-1</b> ai_assist.py: case → AI draft, citations checked</a><span class="n">unlocks 10</span></li><li><a href="#t-APP-0" class="jump" data-task="APP-0"><b>APP-0</b> Merge PR #6: app Phase 2 (Overview, pins, display ids)</a><span class="n">unlocks 7</span></li><li><a href="#t-AI-2" class="jump" data-task="AI-2"><b>AI-2</b> The prompt kit: 5 prompts + README (graded 15%)</a><span class="n">unlocks 7</span></li><li><a href="#t-SHIP-1" class="jump" data-task="SHIP-1"><b>SHIP-1</b> Demo script: 60 s, end to end</a><span class="n">unlocks 4</span></li><li><a href="#t-OUT-1" class="jump" data-task="OUT-1"><b>OUT-1</b> Decision register (Excel)</a><span class="n">unlocks 3</span></li></ol></div>
+</div>
+<p class="note prose">A task is <b>ready</b> when everything it depends on is done, and <b>locked</b> until then. <b>In review</b> means a pull request is open. Tell Claude in this project when a task is finished or a PR is merged, and the plan updates.</p>
+<h2 class="sub">Milestones</h2>
+<div class="msline"><div class="ms"><span class="md">Now → +2 h</span><b>M1</b><i>Contract + merges</i><span class="mt">PR #5/#6 merged, contract v3 and mock cases on main; everyone building in parallel.</span></div><div class="ms"><span class="md">+2 h → +4 h</span><b>M2</b><i>Cases end to end</i><span class="mt">cases.json on real data; AI drafts with checked citations; inbox and card working on mock.</span></div><div class="ms"><span class="md">+4 h → +6 h</span><b>M3</b><i>Demo path works</i><span class="mt">Inbox → card → AI → decision → register on the real demo cases; trust numbers measured.</span></div><div class="ms"><span class="md">+6 h → +8 h</span><b>M4</b><i>Frozen and packaged</i><span class="mt">Demo data frozen; memo and export button; deck drafted; first rehearsal.</span></div><div class="ms big"><span class="md">Tonight freeze</span><b>Freeze</b><i>Code freeze tonight</i><span class="mt">Tag; backup video; only deck fixes after this.</span></div><div class="ms big"><span class="md">Morning submit</span><b>Submit</b><i>Submission (tomorrow morning)</i><span class="mt">Google Form upload complete.</span></div></div>
+<h2 class="sub">What we cut, and why</h2>
+<div class="tablewrap"><table><thead><tr><th>Cut</th><th>Why</th></tr></thead><tbody><tr><td>CAR-ADR Issue 11</td><td>Adds coverage nobody sees in 60 s; the shall/should case already exists between Part-ADR and Part-VFI.</td></tr><tr><td>EASA reference resolution</td><td>Long regex tail; replaced by the &#x27;Part IX&#x27; outdated-reference cases (DET-3).</td></tr><tr><td>Value-conflict tuning</td><td>4 findings, all noise: hidden instead (DET-3).</td></tr><tr><td>Gold set of 25–40 cases / 60-finding labelling</td><td>Not expert labels anyway; replaced by an honest 20-case team hand-check (DET-4).</td></tr><tr><td>Knowledge-map graph</td><td>Replaced by the single-source map, which answers the same question in a table (APP-3).</td></tr><tr><td>AI second-opinion triage</td><td>The AI already gives its view per case (agrees_with_tool).</td></tr><tr><td>CAR-DEF junk rows, 71 duplicate ids</td><td>Not on the demo path.</td></tr><tr><td>Arabic/English consistency</td><td>The CAR I and CAR IX files are English.</td></tr></tbody></table></div>
+<h2 class="sub">Tracks</h2>
+<div class="layers"><div class="layer steel"><i>CORE</i><b>Cases &amp; data</b><span>Turns findings into cases with one recommended action each: the spine everything else plugs into. 5 tasks.</span></div><div class="layer accent"><i>DET</i><b>Detectors</b><span>Only the fixes that change what the expert sees. 4 tasks.</span></div><div class="layer warn"><i>AI</i><b>AI &amp; prompts</b><span>The prompt kit and the AI drafting, with every citation checked. 3 tasks.</span></div><div class="layer bad"><i>APP</i><b>Workbench app</b><span>Inbox → case card → decision → package, in plain language. 6 tasks.</span></div><div class="layer ok"><i>OUT</i><b>Consolidation package</b><span>The outputs GCAA keeps: decision register, amendment memo, single-source map. 4 tasks.</span></div><div class="layer ink"><i>SHIP</i><b>Pitch &amp; submission</b><span>Demo, deck, trust numbers, upload. 6 tasks.</span></div></div>
+<nav class="pager" aria-label="Page navigation"><a class="pg prev" href="#rules"><span>← Previous</span><b>Goals &amp; ground rules</b></a><a class="pg next" href="#timeline"><span>Next →</span><b>Timeline</b></a></nav></section><section class="view" id="v-timeline" data-view="timeline" aria-label="Timeline"><div class="pagekicker">Plan · page 6 of 10</div>
+<h2>Timeline</h2>
+<p class="prose">One row per track, one column per 2-hour block. Bars run from start to deadline. Hover a bar to see what it's waiting on; click it to open its spec.</p>
+<div class="legend stlegend"><span><i class="gl s-done"></i>✓ Done</span><span><i class="gl s-progress"></i>◐ In review</span><span><i class="gl s-ready"></i>▶ Ready</span><span><i class="gl s-locked"></i>⊘ Locked</span></div>
+<div class="gwrap"><div class="gantt"><div class="gh"></div><div class="gd"><b>Now</b>→ +2 h</div><div class="gd"><b>+2 h</b>→ +4 h</div><div class="gd"><b>+4 h</b>→ +6 h</div><div class="gd"><b>+6 h</b>→ +8 h</div><div class="gd fz"><b>Tonight</b>freeze</div><div class="gd cd"><b>Morning</b>submit</div><div class="grole steel"><b>CORE</b><span>Cases &amp; data</span></div><div class="glane"><a class="gbar steel s-done jump" data-task="BASE-1" href="#t-BASE-1" style="grid-column:1 / 2;grid-row:1" title="BASE-1: Real corpus: 3,390 traceable articles — Done">✓ <b>BASE-1</b></a><a class="gbar steel s-done jump" data-task="BASE-2" href="#t-BASE-2" style="grid-column:1 / 2;grid-row:2" title="BASE-2: Pipeline: findings with verified quotes — Done">✓ <b>BASE-2</b></a><a class="gbar steel s-done jump" data-task="CORE-1" href="#t-CORE-1" style="grid-column:1 / 2;grid-row:3" title="CORE-1: Contract v3: the Case, the AI draft and the Decision — Done">✓ <b>CORE-1</b></a><a class="gbar steel s-locked jump" data-task="CORE-2" href="#t-CORE-2" style="grid-column:1 / 3;grid-row:4" title="CORE-2: cases.py: findings → cases with one recommended action — Locked (waiting on DET-1)">⊘ <b>CORE-2</b> cases.py: findings → cases with one recommended action</a><a class="gbar steel s-locked jump" data-task="CORE-3" href="#t-CORE-3" style="grid-column:3 / 5;grid-row:5" title="CORE-3: Pipeline writes cases; freeze the demo data — Locked (waiting on CORE-2, AI-3, DET-2)">⊘ <b>CORE-3</b> Pipeline writes cases; freeze the demo data</a></div><div class="grole accent"><b>DET</b><span>Detectors</span></div><div class="glane"><a class="gbar accent s-progress jump" data-task="DET-1" href="#t-DET-1" style="grid-column:1 / 2;grid-row:1" title="DET-1: Merge PR #5: definitions bands, shall/should, coverage — In review">◐ <b>DET-1</b></a><a class="gbar accent s-locked jump" data-task="DET-2" href="#t-DET-2" style="grid-column:1 / 3;grid-row:2" title="DET-2: Fix the two bugs judges could see — Locked (waiting on DET-1)">⊘ <b>DET-2</b> Fix the two bugs judges could see</a><a class="gbar accent s-ready jump" data-task="DET-3" href="#t-DET-3" style="grid-column:1 / 3;grid-row:3" title="DET-3: Outdated references: &#x27;Part IX&#x27; and missing targets — Ready">▶ <b>DET-3</b> Outdated references: &#x27;Part IX&#x27; and missing targets</a><a class="gbar accent s-locked jump" data-task="DET-4" href="#t-DET-4" style="grid-column:3 / 4;grid-row:4" title="DET-4: Hand-check 20 cases (the trust number) — Locked (waiting on CORE-2, DET-2)">⊘ <b>DET-4</b></a></div><div class="grole warn"><b>AI</b><span>AI &amp; prompts</span></div><div class="glane"><a class="gbar warn s-ready jump" data-task="AI-1" href="#t-AI-1" style="grid-column:1 / 3;grid-row:1" title="AI-1: ai_assist.py: case → AI draft, citations checked — Ready">▶ <b>AI-1</b> ai_assist.py: case → AI draft, citations checked</a><a class="gbar warn s-ready jump" data-task="AI-2" href="#t-AI-2" style="grid-column:1 / 3;grid-row:2" title="AI-2: The prompt kit: 5 prompts + README (graded 15%) — Ready">▶ <b>AI-2</b> The prompt kit: 5 prompts + README (graded 15%)</a><a class="gbar warn s-locked jump" data-task="AI-3" href="#t-AI-3" style="grid-column:2 / 4;grid-row:3" title="AI-3: Run the AI on the demo cases; save and check outputs — Locked (waiting on AI-1, AI-2, CORE-2)">⊘ <b>AI-3</b> Run the AI on the demo cases; save and check outputs</a></div><div class="grole bad"><b>APP</b><span>Workbench app</span></div><div class="glane"><a class="gbar bad s-progress jump" data-task="APP-0" href="#t-APP-0" style="grid-column:1 / 2;grid-row:1" title="APP-0: Merge PR #6: app Phase 2 (Overview, pins, display ids) — In review">◐ <b>APP-0</b></a><a class="gbar bad s-locked jump" data-task="APP-1" href="#t-APP-1" style="grid-column:2 / 3;grid-row:2" title="APP-1: Case inbox — Locked (waiting on APP-0)">⊘ <b>APP-1</b></a><a class="gbar bad s-locked jump" data-task="APP-2" href="#t-APP-2" style="grid-column:2 / 4;grid-row:3" title="APP-2: Case card: evidence, recommendation, AI draft, decision — Locked (waiting on APP-1, AI-1)">⊘ <b>APP-2</b> Case card: evidence, recommendation, AI draft, decision</a><a class="gbar bad s-locked jump" data-task="APP-3" href="#t-APP-3" style="grid-column:3 / 4;grid-row:4" title="APP-3: Single-source map (the &#x27;unified system&#x27; view) — Locked (waiting on APP-1, CORE-2)">⊘ <b>APP-3</b></a><a class="gbar bad s-locked jump" data-task="APP-4" href="#t-APP-4" style="grid-column:3 / 5;grid-row:5" title="APP-4: Draft check: alert when new text repeats existing rules — Locked (waiting on APP-0, DET-2)">⊘ <b>APP-4</b> Draft check: alert when new text repeats existing rules</a><a class="gbar bad s-locked jump" data-task="APP-5" href="#t-APP-5" style="grid-column:4 / 5;grid-row:6" title="APP-5: Plain-language pass and demo hardening — Locked (waiting on APP-2, CORE-3)">⊘ <b>APP-5</b></a></div><div class="grole ok"><b>OUT</b><span>Consolidation package</span></div><div class="glane"><a class="gbar ok s-ready jump" data-task="OUT-1" href="#t-OUT-1" style="grid-column:2 / 4;grid-row:1" title="OUT-1: Decision register (Excel) — Ready">▶ <b>OUT-1</b> Decision register (Excel)</a><a class="gbar ok s-locked jump" data-task="OUT-2" href="#t-OUT-2" style="grid-column:3 / 5;grid-row:2" title="OUT-2: Amendment proposal memo (Word/PDF) — Locked (waiting on OUT-1, AI-1)">⊘ <b>OUT-2</b> Amendment proposal memo (Word/PDF)</a><a class="gbar ok s-locked jump" data-task="OUT-3" href="#t-OUT-3" style="grid-column:3 / 5;grid-row:3" title="OUT-3: Single-source map export + future structure summary — Locked (waiting on CORE-2)">⊘ <b>OUT-3</b> Single-source map export + future structure summary</a><a class="gbar ok s-locked jump" data-task="OUT-4" href="#t-OUT-4" style="grid-column:4 / 5;grid-row:4" title="OUT-4: &#x27;Export package&#x27; button — Locked (waiting on OUT-1, OUT-2, APP-2)">⊘ <b>OUT-4</b></a></div><div class="grole ink"><b>SHIP</b><span>Pitch &amp; submission</span></div><div class="glane"><a class="gbar ink s-ready jump" data-task="SHIP-1" href="#t-SHIP-1" style="grid-column:1 / 3;grid-row:1" title="SHIP-1: Demo script: 60 s, end to end — Ready">▶ <b>SHIP-1</b> Demo script: 60 s, end to end</a><a class="gbar ink s-locked jump" data-task="SHIP-2" href="#t-SHIP-2" style="grid-column:2 / 4;grid-row:2" title="SHIP-2: Oversight slide and data-handling statement — Locked (waiting on SHIP-1)">⊘ <b>SHIP-2</b> Oversight slide and data-handling statement</a><a class="gbar ink s-locked jump" data-task="SHIP-3" href="#t-SHIP-3" style="grid-column:3 / 5;grid-row:3" title="SHIP-3: 3-minute deck — Locked (waiting on SHIP-1, SHIP-2, DET-4, AI-3)">⊘ <b>SHIP-3</b> 3-minute deck</a><a class="gbar ink s-locked jump" data-task="SHIP-4" href="#t-SHIP-4" style="grid-column:4 / 6;grid-row:4" title="SHIP-4: Backup video + 3 timed rehearsals + Q&amp;A sheet — Locked (waiting on SHIP-3, APP-5)">⊘ <b>SHIP-4</b> Backup video + 3 timed rehearsals + Q&amp;A sheet</a><a class="gbar ink s-locked jump" data-task="SHIP-5" href="#t-SHIP-5" style="grid-column:4 / 6;grid-row:5" title="SHIP-5: README + clean-clone check — Locked (waiting on CORE-3)">⊘ <b>SHIP-5</b> README + clean-clone check</a><a class="gbar ink s-locked jump" data-task="SHIP-6" href="#t-SHIP-6" style="grid-column:5 / 7;grid-row:6" title="SHIP-6: Submit through the Google Form — Locked (waiting on SHIP-3, SHIP-5, AI-2, OUT-2)">⊘ <b>SHIP-6</b> Submit through the Google Form</a></div><div class="grole ms"><b>★</b><span>Milestones</span></div><div class="glane"><div class="gms" style="grid-column:1 / 2">M1</div><div class="gms" style="grid-column:2 / 3">M2</div><div class="gms" style="grid-column:3 / 4">M3</div><div class="gms" style="grid-column:4 / 5">M4</div><div class="gms" style="grid-column:5 / 6">Freeze</div><div class="gms" style="grid-column:6 / 7">Submit</div></div></div></div>
+<p class="note">Blocks are counted from when the plan starts. Freeze tonight; submission tomorrow morning.</p>
+<nav class="pager" aria-label="Page navigation"><a class="pg prev" href="#plan"><span>← Previous</span><b>Plan overview</b></a><a class="pg next" href="#tasks"><span>Next →</span><b>Task specs</b></a></nav></section><section class="view" id="v-tasks" data-view="tasks" aria-label="Task specs"><div class="pagekicker">Plan · page 7 of 10</div>
+<h2>Task specs</h2>
+<p class="prose">Every task, in enough detail that anyone can pick it up. Click a task to open it. A pull request is done when everything under <b>Done when</b> is true, its tests pass and the ground rules hold.</p>
+<div class="filters" role="group" aria-label="Show tasks"><span>Show:</span><button type="button" class="flt on" data-f="all">All</button><button type="button" class="flt" data-f="ready">Ready</button><button type="button" class="flt" data-f="progress">In review</button><button type="button" class="flt" data-f="locked">Locked</button><button type="button" class="flt" data-f="done">Done</button></div>
+<h2 class="sub">CORE · Cases &amp; data</h2><details class="task s-done" id="t-BASE-1" data-state="done"><summary><span class="pill steel">C</span><b class="tid">BASE-1</b><span class="tt">Real corpus: 3,390 traceable articles</span><span class="badge st-done">Done</span><span class="due">Now → Now</span></summary>
+<div class="tbody"><div class="stline st-done"><b>Done.</b> On main: CAR-DEF (1,479 glossary terms), CAR-BR (21 articles), CAR-AGA Part-ADR, ACM, TRG, VFI (1,890 articles). Every article keeps its original wording, page and number. check_ingest.py passes apart from 3 minor warnings. <span class="unl">Unlocks: –</span></div>
+<p class="goal"><b>Goal.</b> Regulations in.</p>
+<div class="tcols"><div><h4>What to build</h4><ul class=""><li>ingest.py, check_ingest.py, data/articles.json</li></ul></div>
+<div><h4>Done when</h4><ul class="checks"><li>check_ingest.py: no FAIL</li></ul><h4>Tests</h4><p>python check_ingest.py</p></div></div>
+<div class="tmeta"><div><span>Files</span><code>ingest.py, data/articles.json</code></div><div><span>Interface</span>parse_documents(paths)</div><div><span>Depends on</span>–</div></div>
+
+</div></details><details class="task s-done" id="t-BASE-2" data-state="done"><summary><span class="pill steel">C</span><b class="tid">BASE-2</b><span class="tt">Pipeline: findings with verified quotes</span><span class="badge st-done">Done</span><span class="due">Now → Now</span></summary>
+<div class="tbody"><div class="stline st-done"><b>Done.</b> On main: run_pipeline.py runs the detectors, dedupes and checks every quote is an exact substring of the source (100% on real data). detect_rules.py v1 (PR #4) and detect_similarity.py v1 (PR #1) merged. <span class="unl">Unlocks: –</span></div>
+<p class="goal"><b>Goal.</b> Evidence in.</p>
+<div class="tcols"><div><h4>What to build</h4><ul class=""><li>run_pipeline.py, evaluate.py, detect_rules.py, detect_similarity.py</li></ul></div>
+<div><h4>Done when</h4><ul class="checks"><li>~309 findings, 100% quotes verified</li></ul><h4>Tests</h4><p>python run_pipeline.py</p></div></div>
+<div class="tmeta"><div><span>Files</span><code>run_pipeline.py</code></div><div><span>Interface</span>data/findings.json</div><div><span>Depends on</span>–</div></div>
+
+</div></details><details class="task s-done" id="t-CORE-1" data-state="done"><summary><span class="pill steel">C</span><b class="tid">CORE-1</b><span class="tt">Contract v3: the Case, the AI draft and the Decision</span><span class="badge st-done">Done</span><span class="due">Now → Now</span></summary>
+<div class="tbody"><div class="stline st-done"><b>Done.</b> On main (276b8d7). CONTRACT.md v3 adds Case, AiDraft, Decision and the signatures for cases.py, ai_assist.py, package.py, check_draft. data/mock_cases.json: 5 real cases (apron, apron management service, floodlights shall/should, airfield work permit, CAR-DEF Part IX reference) with exact quotes verified against articles.json. data/mock_ai_cases.json: one hand-written sample draft, labelled as a sample. <span class="unl">Unlocks: <a href="#t-CORE-2" class="jump" data-task="CORE-2"><b>CORE-2</b></a>, <a href="#t-AI-1" class="jump" data-task="AI-1"><b>AI-1</b></a>, <a href="#t-APP-1" class="jump" data-task="APP-1"><b>APP-1</b></a>, <a href="#t-OUT-1" class="jump" data-task="OUT-1"><b>OUT-1</b></a></span></div>
+<p class="goal"><b>Goal.</b> One shared shape so five agents can build in parallel tonight. Push it first; everyone builds against data/mock_cases.json until CORE-2 lands.</p>
+<div class="tcols"><div><h4>What to build</h4><ul class=""><li>CONTRACT.md v3: Case, AiDraft, Decision (see &#x27;How the code fits&#x27;).</li><li>data/mock_cases.json: 5 cases from the real data (apron, apron management service, floodlights shall/should, airfield work permit, Part IX reference) with real ids and exact quotes.</li><li>Lanes: definitions, requirements, obligations, references. Actions: the brief&#x27;s four plus correct_reference. Plain labels: &#x27;Same wording&#x27;, &#x27;Same meaning, different words&#x27;, &#x27;Different meaning&#x27;, &#x27;Contradicts (shall vs should)&#x27;, &#x27;Repeated requirement&#x27;, &#x27;Partly repeated&#x27;, &#x27;Outdated reference&#x27;.</li></ul></div>
+<div><h4>Done when</h4><ul class="checks"><li>CONTRACT.md v3 and mock_cases.json on main; every quote in the mock is an exact substring of articles.json.</li></ul><h4>Tests</h4><p>python -c that loads mock_cases.json and checks every quote against data/articles.json</p></div></div>
+<div class="tmeta"><div><span>Files</span><code>CONTRACT.md, data/mock_cases.json</code></div><div><span>Interface</span>Case / AiDraft / Decision</div><div><span>Depends on</span>–</div></div>
+<h4>Watch out</h4><ul class="warn"><li>Freeze the field names after this push: additions go in extra.</li></ul>
+</div></details><details class="task s-locked" id="t-CORE-2" data-state="locked"><summary><span class="pill steel">C</span><b class="tid">CORE-2</b><span class="tt">cases.py: findings → cases with one recommended action</span><span class="badge st-locked">Locked</span><span class="due">Now → +2 h</span></summary>
+<div class="tbody"><div class="stline st-locked"><b>Locked.</b> Waiting on <a href="#t-DET-1" class="jump" data-task="DET-1"><b>DET-1</b></a>. <span class="unl">Unlocks: <a href="#t-CORE-3" class="jump" data-task="CORE-3"><b>CORE-3</b></a>, <a href="#t-DET-4" class="jump" data-task="DET-4"><b>DET-4</b></a>, <a href="#t-AI-3" class="jump" data-task="AI-3"><b>AI-3</b></a>, <a href="#t-APP-3" class="jump" data-task="APP-3"><b>APP-3</b></a>, <a href="#t-OUT-3" class="jump" data-task="OUT-3"><b>OUT-3</b></a></span></div>
+<p class="goal"><b>Goal.</b> The brief asks for a recommendation per case. This is where every case gets its action, its home and a plain-language reason, without any AI.</p>
+<div class="tcols"><div><h4>What to build</h4><ul class=""><li>Group findings into cases: definitions by term key (one case = one term and every place it is defined); requirements by connected duplicate/overlap pairs; obligations one per shall/should pair; references one per stale or broken target.</li><li>Deterministic action rules: same wording as CAR-DEF → cross_reference (home = the CAR-DEF term); same meaning, different words → harmonize_wording (home CAR-DEF); different meaning → keep_with_justification; term defined in 2+ regulations but not in CAR-DEF → move_to_common (home = CAR-DEF, new term); requirement repeated in 3+ parts → move_to_common; repeated in 2 parts → cross_reference with the more general part as home (Part-ADR over VFI/ACM/TRG; CAR-BR over any Part); shall vs should → harmonize_wording; outdated reference → correct_reference.</li><li>Plain reason sentence per case, e.g. &quot;&#x27;apron&#x27; is defined in CAR-BR Art. 3(18) with the same meaning as CAR-DEF &#x27;Apron (APN)&#x27;; keep one definition in CAR-DEF and refer to it.&quot;</li><li>impact: every other article that references or repeats a place in the case (from references.json and similarity.json).</li><li>Hide value conflicts unless both values are in the same (topic, object, unit) across regulations.</li></ul></div>
+<div><h4>Done when</h4><ul class="checks"><li>data/cases.json on real data; every case has an action, a home, a reason and verified places.</li><li>The 4 mock cases come out of the real run with the same actions.</li><li>Counts per lane and action printed.</li></ul><h4>Tests</h4><p>python cases.py --test (fixtures) ; python cases.py data/findings.json --stats</p></div></div>
+<div class="tmeta"><div><span>Files</span><code>cases.py</code></div><div><span>Interface</span>build_cases(findings, articles, config=None) -&gt; list[Case]</div><div><span>Depends on</span><a href="#t-CORE-1" class="jump" data-task="CORE-1"><b>CORE-1</b></a>, <a href="#t-DET-1" class="jump" data-task="DET-1"><b>DET-1</b></a></div></div>
+<h4>Watch out</h4><ul class="warn"><li>Home choice is a proposal: the expert can change it in the card.</li><li>Never drop a finding silently: findings that fit no case go in an &#x27;Other&#x27; lane.</li></ul>
+</div></details><details class="task s-locked" id="t-CORE-3" data-state="locked"><summary><span class="pill steel">C</span><b class="tid">CORE-3</b><span class="tt">Pipeline writes cases; freeze the demo data</span><span class="badge st-locked">Locked</span><span class="due">+4 h → +6 h</span></summary>
+<div class="tbody"><div class="stline st-locked"><b>Locked.</b> Waiting on <a href="#t-CORE-2" class="jump" data-task="CORE-2"><b>CORE-2</b></a>, <a href="#t-AI-3" class="jump" data-task="AI-3"><b>AI-3</b></a>, <a href="#t-DET-2" class="jump" data-task="DET-2"><b>DET-2</b></a>. <span class="unl">Unlocks: <a href="#t-APP-5" class="jump" data-task="APP-5"><b>APP-5</b></a>, <a href="#t-SHIP-5" class="jump" data-task="SHIP-5"><b>SHIP-5</b></a></span></div>
+<p class="goal"><b>Goal.</b> The demo runs from files, not from a 45-second run or a network call.</p>
+<div class="tcols"><div><h4>What to build</h4><ul class=""><li>run_pipeline.py: findings → cases.json → ai_cases.json (cache, only for cases without a fresh draft).</li><li>Regenerate everything after the last merge (finding ids can change), then commit data/*.json and tag demo-freeze.</li><li>data/decisions.json with 3 sample decisions marked &#x27;team test&#x27;, and the demo cases pinned in order.</li></ul></div>
+<div><h4>Done when</h4><ul class="checks"><li>Fresh clone + streamlit run app.py shows the demo with no pipeline run and Wi-Fi off.</li></ul><h4>Tests</h4><p>Clean-clone check (SHIP-5)</p></div></div>
+<div class="tmeta"><div><span>Files</span><code>run_pipeline.py, data/*.json</code></div><div><span>Interface</span>python run_pipeline.py --cases</div><div><span>Depends on</span><a href="#t-CORE-2" class="jump" data-task="CORE-2"><b>CORE-2</b></a>, <a href="#t-AI-3" class="jump" data-task="AI-3"><b>AI-3</b></a>, <a href="#t-DET-2" class="jump" data-task="DET-2"><b>DET-2</b></a></div></div>
+<h4>Watch out</h4><ul class="warn"><li>After the freeze, a detector change means re-running and re-freezing: avoid it.</li></ul>
+</div></details><h2 class="sub">DET · Detectors</h2><details class="task s-progress" id="t-DET-1" data-state="progress"><summary><span class="pill accent">D</span><b class="tid">DET-1</b><span class="tt">Merge PR #5: definitions bands, shall/should, coverage</span><span class="badge st-progress">In review</span><span class="due">Now → Now</span></summary>
+<div class="tbody"><div class="stline st-progress"><b>In review.</b> Reviewed: merge now. 23/23 tests; finds real shall/should pairs (Part-ADR vs Part-VFI floodlights, light intensity) and writes coverage.json (&#x27;128 of 942 Part-ADR sections have a near-copy in Part-VFI&#x27;). <span class="unl">Unlocks: <a href="#t-CORE-2" class="jump" data-task="CORE-2"><b>CORE-2</b></a>, <a href="#t-DET-2" class="jump" data-task="DET-2"><b>DET-2</b></a></span></div>
+<p class="goal"><b>Goal.</b> The detection we build cases from.</p>
+<div class="tcols"><div><h4>What to build</h4><ul class=""><li>Merge PR #5.</li></ul></div>
+<div><h4>Done when</h4><ul class="checks"><li>On main; --test passes.</li></ul><h4>Tests</h4><p>python detect_similarity.py --test</p></div></div>
+<div class="tmeta"><div><span>Files</span><code>detect_similarity.py</code></div><div><span>Interface</span>unchanged</div><div><span>Depends on</span>–</div></div>
+
+</div></details><details class="task s-locked" id="t-DET-2" data-state="locked"><summary><span class="pill accent">D</span><b class="tid">DET-2</b><span class="tt">Fix the two bugs judges could see</span><span class="badge st-locked">Locked</span><span class="due">Now → +2 h</span></summary>
+<div class="tbody"><div class="stline st-locked"><b>Locked.</b> Waiting on <a href="#t-DET-1" class="jump" data-task="DET-1"><b>DET-1</b></a>. <span class="unl">Unlocks: <a href="#t-CORE-3" class="jump" data-task="CORE-3"><b>CORE-3</b></a>, <a href="#t-DET-4" class="jump" data-task="DET-4"><b>DET-4</b></a>, <a href="#t-APP-4" class="jump" data-task="APP-4"><b>APP-4</b></a></span></div>
+<p class="goal"><b>Goal.</b> A word-for-word duplicate labelled &#x27;Different meaning&#x27; makes the tool look broken.</p>
+<div class="tcols"><div><h4>What to build</h4><ul class=""><li>Term keys keep digits (&#x27;Performance Class 2&#x27; ≠ &#x27;Class 3&#x27;); strip a plural &#x27;s&#x27; only after a consonant other than &#x27;s&#x27; (&#x27;class&#x27; stays &#x27;class&#x27;).</li><li>Split unnumbered definition lists (CAR-AGA ADR.DEF.A.005) at each new quoted term after &#x27;.&#x27; or &#x27;;&#x27;.</li><li>Skip guidance notes like &quot;the generic term &#x27;aerodrome&#x27; refers to…&quot; unless they are definition items.</li></ul></div>
+<div><h4>Done when</h4><ul class="checks"><li>&#x27;Aerodrome Identification Sign&#x27; = same wording (≥ 0.95).</li><li>No CAR-DEF pair with different numbers in the term.</li><li>&#x27;apron&#x27; (CAR-BR) vs &#x27;Apron (APN)&#x27; stays ≥ 0.80.</li><li>Self-test passes with a test per bug.</li></ul><h4>Tests</h4><p>python detect_similarity.py --test</p></div></div>
+<div class="tmeta"><div><span>Files</span><code>detect_similarity.py</code></div><div><span>Interface</span>unchanged</div><div><span>Depends on</span><a href="#t-DET-1" class="jump" data-task="DET-1"><b>DET-1</b></a></div></div>
+
+</div></details><details class="task s-ready" id="t-DET-3" data-state="ready"><summary><span class="pill accent">D</span><b class="tid">DET-3</b><span class="tt">Outdated references: &#x27;Part IX&#x27; and missing targets</span><span class="badge st-ready">Ready</span><span class="due">Now → +2 h</span></summary>
+<div class="tbody"><div class="stline st-ready"><b>Ready.</b> Everything it depends on is done: you can start. <span class="unl">Unlocks: –</span></div>
+<p class="goal"><b>Goal.</b> Gives the references lane real cases without the EASA rabbit hole (cut).</p>
+<div class="tcols"><div><h4>What to build</h4><ul class=""><li>Detect &#x27;Civil Aviation Regulation Part IX&#x27; / &#x27;CAR Part IX&#x27; / &#x27;Part I&#x27; (old Part numbering) → unverifiable_reference, medium, naming the current documents (Part IX = CAR-ADR / CAR-AGA parts). Test: CAR-DEF &#x27;Aerodrome certificate&#x27;.</li><li>Map &#x27;CAR AGA PART ADR&#x27; style names to the loaded regulation ids, so those references resolve.</li><li>Drop the 4 noisy value conflicts from output (keep the code behind a config flag).</li></ul></div>
+<div><h4>Done when</h4><ul class="checks"><li>The &#x27;Part IX&#x27; finding exists for CAR-DEF &#x27;Aerodrome certificate&#x27;.</li><li>No value finding spans more than 2 articles.</li><li>Mock self-test passes.</li></ul><h4>Tests</h4><p>python detect_rules.py --test; --stats on real data</p></div></div>
+<div class="tmeta"><div><span>Files</span><code>detect_rules.py</code></div><div><span>Interface</span>unchanged</div><div><span>Depends on</span>–</div></div>
+<h4>Watch out</h4><ul class="warn"><li>References to CARs we did not load stay &#x27;unverifiable&#x27;, never &#x27;broken&#x27;.</li></ul>
+</div></details><details class="task s-locked" id="t-DET-4" data-state="locked"><summary><span class="pill accent">D</span><b class="tid">DET-4</b><span class="tt">Hand-check 20 cases (the trust number)</span><span class="badge st-locked">Locked</span><span class="due">+4 h → +4 h</span></summary>
+<div class="tbody"><div class="stline st-locked"><b>Locked.</b> Waiting on <a href="#t-CORE-2" class="jump" data-task="CORE-2"><b>CORE-2</b></a>, <a href="#t-DET-2" class="jump" data-task="DET-2"><b>DET-2</b></a>. <span class="unl">Unlocks: <a href="#t-SHIP-3" class="jump" data-task="SHIP-3"><b>SHIP-3</b></a></span></div>
+<p class="goal"><b>Goal.</b> One honest number for the oversight slide, labelled as a team review.</p>
+<div class="tcols"><div><h4>What to build</h4><ul class=""><li>Sample 20 cases (the 4 demo cases + 16 random across lanes, fixed seed) into docs/hand_check.csv.</li><li>Two people mark each: action correct / action wrong / not a real case, with a one-line reason.</li><li>Report: &#x27;Team review of 20 cases: N correct actions, M not real cases&#x27;.</li></ul></div>
+<div><h4>Done when</h4><ul class="checks"><li>docs/hand_check.csv filled; the summary line in data/scorecard.json.</li></ul><h4>Tests</h4><p>–</p></div></div>
+<div class="tmeta"><div><span>Files</span><code>docs/hand_check.csv, tools/scorecard.py</code></div><div><span>Interface</span>python tools/scorecard.py --md</div><div><span>Depends on</span><a href="#t-CORE-2" class="jump" data-task="CORE-2"><b>CORE-2</b></a>, <a href="#t-DET-2" class="jump" data-task="DET-2"><b>DET-2</b></a></div></div>
+<h4>Watch out</h4><ul class="warn"><li>Label from the regulation text; say it was the team, not GCAA.</li></ul>
+</div></details><h2 class="sub">AI · AI &amp; prompts</h2><details class="task s-ready" id="t-AI-1" data-state="ready"><summary><span class="pill warn">A</span><b class="tid">AI-1</b><span class="tt">ai_assist.py: case → AI draft, citations checked</span><span class="badge st-ready">Ready</span><span class="due">Now → +2 h</span></summary>
+<div class="tbody"><div class="stline st-ready"><b>Ready.</b> Everything it depends on is done: you can start. <span class="unl">Unlocks: <a href="#t-AI-3" class="jump" data-task="AI-3"><b>AI-3</b></a>, <a href="#t-APP-2" class="jump" data-task="APP-2"><b>APP-2</b></a>, <a href="#t-OUT-2" class="jump" data-task="OUT-2"><b>OUT-2</b></a></span></div>
+<p class="goal"><b>Goal.</b> Main has a 0-byte file. This is the AI step of the product: for one case, explain the recommendation and propose unified wording, and prove every citation.</p>
+<div class="tcols"><div><h4>What to build</h4><ul class=""><li>draft_case(case, articles, kind=&#x27;recommend&#x27;) -&gt; AiDraft: loads prompts/&lt;kind&gt;.md, fills it with the case&#x27;s places (full article text + display ids), calls the model (Anthropic or OpenAI key from .env; temperature 0; 30 s timeout).</li><li>Output JSON: action (one of the five), agrees_with_tool, justification (cites regulation + article), proposed_text (DRAFT), placement, changes_per_place, expert_checks, citations[{article_id, quote}].</li><li>verify_draft(): every cited article_id must exist and every quote must be an exact substring; unverified citations are listed and the draft is marked &#x27;citations not verified&#x27; (never shown as verified).</li><li>Never raises: no key → mode &#x27;manual&#x27; with the filled prompt; error → mode &#x27;error&#x27; + prompt; cached result returned when the case&#x27;s evidence hash is unchanged (data/ai_cases.json).</li></ul></div>
+<div><h4>Done when</h4><ul class="checks"><li>Works offline (manual / cached).</li><li>A fake model that invents a quote gets flagged.</li><li>Runs on the 4 mock cases.</li></ul><h4>Tests</h4><p>tests/test_ai.py with a fake model: valid, invented quote, invalid JSON, timeout</p></div></div>
+<div class="tmeta"><div><span>Files</span><code>ai_assist.py, data/ai_cases.json</code></div><div><span>Interface</span>draft_case(case, articles, kind=&#x27;recommend&#x27;) -&gt; AiDraft; verify_draft(draft, articles)</div><div><span>Depends on</span><a href="#t-CORE-1" class="jump" data-task="CORE-1"><b>CORE-1</b></a></div></div>
+<h4>Watch out</h4><ul class="warn"><li>The model proposes; it never changes the case, the official text or the decision.</li><li>Keys only in .env; never logged.</li></ul>
+</div></details><details class="task s-ready" id="t-AI-2" data-state="ready"><summary><span class="pill warn">A</span><b class="tid">AI-2</b><span class="tt">The prompt kit: 5 prompts + README (graded 15%)</span><span class="badge st-ready">Ready</span><span class="due">Now → +2 h</span></summary>
+<div class="tbody"><div class="stline st-ready"><b>Ready.</b> Everything it depends on is done: you can start. <span class="unl">Unlocks: <a href="#t-AI-3" class="jump" data-task="AI-3"><b>AI-3</b></a>, <a href="#t-SHIP-6" class="jump" data-task="SHIP-6"><b>SHIP-6</b></a></span></div>
+<p class="goal"><b>Goal.</b> &#x27;Could a GCAA employee use them tomorrow?&#x27; Yes: by copy-paste into Copilot or any chat assistant, with no code.</p>
+<div class="tcols"><div><h4>What to build</h4><ul class=""><li>prompts/recommend.md: given the places of one case, choose one of the four actions + justification citing regulation and article + what the expert must check.</li><li>prompts/unify_wording.md: propose one unified text and the reference wording for the other places, marked DRAFT.</li><li>prompts/obligation.md: shall vs should: list the options (both mandatory / both advisory / keep), never choose.</li><li>prompts/definition.md: compare a local definition with CAR-DEF, apply GCAA&#x27;s lookup order (publication → cover regulation → CAR-BR → CAR-DEF) and CAR-DEF&#x27;s precedence rule.</li><li>prompts/draft_check.md: check a new draft article against pasted existing articles for repetition.</li><li>Same layout in every prompt: Role · Inputs · Rules (cite regulation + article; quote verbatim; never rewrite official text; if sources disagree list options; say &#x27;insufficient information&#x27; rather than guess) · Output format (JSON + a short plain summary) · one worked example from the real data.</li><li>prompts/README.md (and a 2-page PDF of it for the submission): when to use each, how to use it by copy-paste, data handling (approved/in-house assistant only; regulation text is public, drafts are not).</li></ul></div>
+<div><h4>Done when</h4><ul class="checks"><li>A teammate who didn&#x27;t write them runs 2 prompts in a chat assistant using only the README, and gets valid output.</li></ul><h4>Tests</h4><p>Manual run on the 4 mock cases</p></div></div>
+<div class="tmeta"><div><span>Files</span><code>prompts/*.md, prompts/README.md</code></div><div><span>Interface</span>placeholders {case_title} {action} {places} {reason}</div><div><span>Depends on</span>–</div></div>
+<h4>Watch out</h4><ul class="warn"><li>Short and plain: judges will read them.</li></ul>
+</div></details><details class="task s-locked" id="t-AI-3" data-state="locked"><summary><span class="pill warn">A</span><b class="tid">AI-3</b><span class="tt">Run the AI on the demo cases; save and check outputs</span><span class="badge st-locked">Locked</span><span class="due">+2 h → +4 h</span></summary>
+<div class="tbody"><div class="stline st-locked"><b>Locked.</b> Waiting on <a href="#t-AI-1" class="jump" data-task="AI-1"><b>AI-1</b></a>, <a href="#t-AI-2" class="jump" data-task="AI-2"><b>AI-2</b></a>, <a href="#t-CORE-2" class="jump" data-task="CORE-2"><b>CORE-2</b></a>. <span class="unl">Unlocks: <a href="#t-CORE-3" class="jump" data-task="CORE-3"><b>CORE-3</b></a>, <a href="#t-SHIP-3" class="jump" data-task="SHIP-3"><b>SHIP-3</b></a></span></div>
+<p class="goal"><b>Goal.</b> Real, checked AI outputs on real GCAA text. Also the fallback if the live call fails on stage.</p>
+<div class="tcols"><div><h4>What to build</h4><ul class=""><li>Run recommend + unify_wording on the ~20 strongest cases (demo cases first); save to data/ai_cases.json and prompts/examples/.</li><li>Consistency: run each demo case 3 times; record whether the action is the same each time.</li><li>Agreement: how often the AI agrees with the tool&#x27;s action (number for the slide).</li></ul></div>
+<div><h4>Done when</h4><ul class="checks"><li>20 cases with drafts; every citation verified or flagged; consistency and agreement in data/scorecard.json.</li></ul><h4>Tests</h4><p>verify_draft on all</p></div></div>
+<div class="tmeta"><div><span>Files</span><code>data/ai_cases.json, prompts/examples/</code></div><div><span>Interface</span>python ai_assist.py --cases data/cases.json --top 20</div><div><span>Depends on</span><a href="#t-AI-1" class="jump" data-task="AI-1"><b>AI-1</b></a>, <a href="#t-AI-2" class="jump" data-task="AI-2"><b>AI-2</b></a>, <a href="#t-CORE-2" class="jump" data-task="CORE-2"><b>CORE-2</b></a></div></div>
+<h4>Watch out</h4><ul class="warn"><li>Re-run after the last merge: case ids can change.</li></ul>
+</div></details><h2 class="sub">APP · Workbench app</h2><details class="task s-progress" id="t-APP-0" data-state="progress"><summary><span class="pill bad">A</span><b class="tid">APP-0</b><span class="tt">Merge PR #6: app Phase 2 (Overview, pins, display ids)</span><span class="badge st-progress">In review</span><span class="due">Now → Now</span></summary>
+<div class="tbody"><div class="stline st-progress"><b>In review.</b> Reviewed: merge now. Loads real data in 2 s; display ids like &#x27;CAR-AGA-PART-ADR · ADR.OR.J.017&#x27;; Excel export; expert decisions saved. The workbench (APP-1…) builds on it. <span class="unl">Unlocks: <a href="#t-APP-1" class="jump" data-task="APP-1"><b>APP-1</b></a>, <a href="#t-APP-4" class="jump" data-task="APP-4"><b>APP-4</b></a></span></div>
+<p class="goal"><b>Goal.</b> The app we rebuild around cases.</p>
+<div class="tcols"><div><h4>What to build</h4><ul class=""><li>Merge PR #6.</li></ul></div>
+<div><h4>Done when</h4><ul class="checks"><li>On main; runs on real data.</li></ul><h4>Tests</h4><p>Streamlit AppTest</p></div></div>
+<div class="tmeta"><div><span>Files</span><code>app.py</code></div><div><span>Interface</span>–</div><div><span>Depends on</span>–</div></div>
+
+</div></details><details class="task s-locked" id="t-APP-1" data-state="locked"><summary><span class="pill bad">A</span><b class="tid">APP-1</b><span class="tt">Case inbox</span><span class="badge st-locked">Locked</span><span class="due">+2 h → +2 h</span></summary>
+<div class="tbody"><div class="stline st-locked"><b>Locked.</b> Waiting on <a href="#t-APP-0" class="jump" data-task="APP-0"><b>APP-0</b></a>. <span class="unl">Unlocks: <a href="#t-APP-2" class="jump" data-task="APP-2"><b>APP-2</b></a>, <a href="#t-APP-3" class="jump" data-task="APP-3"><b>APP-3</b></a></span></div>
+<p class="goal"><b>Goal.</b> The first screen the expert sees: what needs a decision.</p>
+<div class="tcols"><div><h4>What to build</h4><ul class=""><li>Tabs per lane (Definitions · Repeated requirements · Conflicting obligations · References) with counts.</li><li>Each row: plain title, plain label (&#x27;Same wording&#x27;…), recommended action as a badge, number of places, regulations involved, status (to review / accepted / modified / rejected).</li><li>Filters: lane, action, regulation, status; search. Demo cases pinned at the top.</li></ul></div>
+<div><h4>Done when</h4><ul class="checks"><li>Works on mock_cases.json now and cases.json later; no similarity numbers on this screen.</li></ul><h4>Tests</h4><p>AppTest</p></div></div>
+<div class="tmeta"><div><span>Files</span><code>app.py (or pages/1_Inbox.py)</code></div><div><span>Interface</span>reads data/cases.json, data/decisions.json</div><div><span>Depends on</span><a href="#t-APP-0" class="jump" data-task="APP-0"><b>APP-0</b></a>, <a href="#t-CORE-1" class="jump" data-task="CORE-1"><b>CORE-1</b></a></div></div>
+
+</div></details><details class="task s-locked" id="t-APP-2" data-state="locked"><summary><span class="pill bad">A</span><b class="tid">APP-2</b><span class="tt">Case card: evidence, recommendation, AI draft, decision</span><span class="badge st-locked">Locked</span><span class="due">+2 h → +4 h</span></summary>
+<div class="tbody"><div class="stline st-locked"><b>Locked.</b> Waiting on <a href="#t-APP-1" class="jump" data-task="APP-1"><b>APP-1</b></a>, <a href="#t-AI-1" class="jump" data-task="AI-1"><b>AI-1</b></a>. <span class="unl">Unlocks: <a href="#t-APP-5" class="jump" data-task="APP-5"><b>APP-5</b></a>, <a href="#t-OUT-4" class="jump" data-task="OUT-4"><b>OUT-4</b></a></span></div>
+<p class="goal"><b>Goal.</b> The heart of the demo: one screen from evidence to expert decision.</p>
+<div class="tcols"><div><h4>What to build</h4><ul class=""><li>Places side by side: display id + page, the exact quote highlighted in the full text, a &#x27;Verified in source&#x27; tick.</li><li>RegLens recommendation: action, home, the plain reason.</li><li>AI draft panel (labelled &#x27;AI draft — not approved&#x27;): justification, proposed unified text, changes per place, what the expert must check, citation check result. Button &#x27;Ask AI&#x27; (live) with the cached draft as fallback.</li><li>Impact: &#x27;Changing this affects N places&#x27; with the list.</li><li>Expert decision on the recommendation: Accept / Modify (edit action, home and wording) / Reject (reason required); reviewer name; saved to decisions.json with a timestamp.</li><li>Official text is display-only everywhere.</li></ul></div>
+<div><h4>Done when</h4><ul class="checks"><li>The 4 demo cases go from inbox to saved decision in under 15 s each.</li><li>A rejected case needs a reason.</li></ul><h4>Tests</h4><p>AppTest: open each mock case, save each decision type</p></div></div>
+<div class="tmeta"><div><span>Files</span><code>app.py</code></div><div><span>Interface</span>writes data/decisions.json</div><div><span>Depends on</span><a href="#t-APP-1" class="jump" data-task="APP-1"><b>APP-1</b></a>, <a href="#t-AI-1" class="jump" data-task="AI-1"><b>AI-1</b></a></div></div>
+<h4>Watch out</h4><ul class="warn"><li>Never show &#x27;verified&#x27; for an AI citation that failed the check.</li></ul>
+</div></details><details class="task s-locked" id="t-APP-3" data-state="locked"><summary><span class="pill bad">A</span><b class="tid">APP-3</b><span class="tt">Single-source map (the &#x27;unified system&#x27; view)</span><span class="badge st-locked">Locked</span><span class="due">+4 h → +4 h</span></summary>
+<div class="tbody"><div class="stline st-locked"><b>Locked.</b> Waiting on <a href="#t-APP-1" class="jump" data-task="APP-1"><b>APP-1</b></a>, <a href="#t-CORE-2" class="jump" data-task="CORE-2"><b>CORE-2</b></a>. <span class="unl">Unlocks: –</span></div>
+<p class="goal"><b>Goal.</b> The brief&#x27;s last ask: propose a unified regulatory system. Show where each term and requirement would live.</p>
+<div class="tcols"><div><h4>What to build</h4><ul class=""><li>Table per lane: term / requirement → proposed home → places that would refer to it, coloured by decision status.</li><li>Headline numbers: &#x27;CAR-DEF would gain N terms&#x27;, &#x27;M local definitions replaced by references&#x27;, &#x27;K repeated requirements kept in one place&#x27;.</li><li>Search a term (&#x27;apron&#x27;) → every place it appears and its proposed home.</li></ul></div>
+<div><h4>Done when</h4><ul class="checks"><li>Numbers match cases.json and decisions.json.</li></ul><h4>Tests</h4><p>AppTest</p></div></div>
+<div class="tmeta"><div><span>Files</span><code>app.py</code></div><div><span>Interface</span>–</div><div><span>Depends on</span><a href="#t-APP-1" class="jump" data-task="APP-1"><b>APP-1</b></a>, <a href="#t-CORE-2" class="jump" data-task="CORE-2"><b>CORE-2</b></a></div></div>
+<h4>Watch out</h4><ul class="warn"><li>Label it &#x27;proposed&#x27;, always.</li></ul>
+</div></details><details class="task s-locked" id="t-APP-4" data-state="locked"><summary><span class="pill bad">A</span><b class="tid">APP-4</b><span class="tt">Draft check: alert when new text repeats existing rules</span><span class="badge st-locked">Locked</span><span class="due">+4 h → +6 h</span></summary>
+<div class="tbody"><div class="stline st-locked"><b>Locked.</b> Waiting on <a href="#t-APP-0" class="jump" data-task="APP-0"><b>APP-0</b></a>, <a href="#t-DET-2" class="jump" data-task="DET-2"><b>DET-2</b></a>. <span class="unl">Unlocks: –</span></div>
+<p class="goal"><b>Goal.</b> Bonus item, live in the demo: paste a draft article, see what it repeats.</p>
+<div class="tcols"><div><h4>What to build</h4><ul class=""><li>Paste text → compare with the corpus (cached TF-IDF matrix; definitions against CAR-DEF) → alerts with the matching article side by side and the suggested action.</li><li>Answers in under 5 s.</li></ul></div>
+<div><h4>Done when</h4><ul class="checks"><li>Pasting the CAR-BR &#x27;apron&#x27; definition flags CAR-DEF &#x27;Apron (APN)&#x27;.</li></ul><h4>Tests</h4><p>AppTest with 2 drafts</p></div></div>
+<div class="tmeta"><div><span>Files</span><code>app.py, detect_similarity.py (check_draft)</code></div><div><span>Interface</span>check_draft(text, articles) -&gt; list[Finding]</div><div><span>Depends on</span><a href="#t-APP-0" class="jump" data-task="APP-0"><b>APP-0</b></a>, <a href="#t-DET-2" class="jump" data-task="DET-2"><b>DET-2</b></a></div></div>
+<h4>Watch out</h4><ul class="warn"><li>A draft is never written into articles.json.</li></ul>
+</div></details><details class="task s-locked" id="t-APP-5" data-state="locked"><summary><span class="pill bad">A</span><b class="tid">APP-5</b><span class="tt">Plain-language pass and demo hardening</span><span class="badge st-locked">Locked</span><span class="due">+6 h → +6 h</span></summary>
+<div class="tbody"><div class="stline st-locked"><b>Locked.</b> Waiting on <a href="#t-APP-2" class="jump" data-task="APP-2"><b>APP-2</b></a>, <a href="#t-CORE-3" class="jump" data-task="CORE-3"><b>CORE-3</b></a>. <span class="unl">Unlocks: <a href="#t-SHIP-4" class="jump" data-task="SHIP-4"><b>SHIP-4</b></a></span></div>
+<p class="goal"><b>Goal.</b> A regulator who never opened a terminal follows every screen.</p>
+<div class="tcols"><div><h4>What to build</h4><ul class=""><li>Replace jargon: no &#x27;TF-IDF&#x27;, &#x27;cosine&#x27;, raw scores on main screens (scores only in an expander).</li><li>Run the demo path 30 times on the presenter laptop from the frozen data, Wi-Fi on and off.</li><li>Hide anything not ready (tabs behind a flag).</li></ul></div>
+<div><h4>Done when</h4><ul class="checks"><li>A non-CS friend explains the demo back after one viewing.</li><li>No error and no spinner over 2 s on the path.</li></ul><h4>Tests</h4><p>Manual run-through</p></div></div>
+<div class="tmeta"><div><span>Files</span><code>app.py</code></div><div><span>Interface</span>–</div><div><span>Depends on</span><a href="#t-APP-2" class="jump" data-task="APP-2"><b>APP-2</b></a>, <a href="#t-CORE-3" class="jump" data-task="CORE-3"><b>CORE-3</b></a></div></div>
+
+</div></details><h2 class="sub">OUT · Consolidation package</h2><details class="task s-ready" id="t-OUT-1" data-state="ready"><summary><span class="pill ok">O</span><b class="tid">OUT-1</b><span class="tt">Decision register (Excel)</span><span class="badge st-ready">Ready</span><span class="due">+2 h → +4 h</span></summary>
+<div class="tbody"><div class="stline st-ready"><b>Ready.</b> Everything it depends on is done: you can start. <span class="unl">Unlocks: <a href="#t-OUT-2" class="jump" data-task="OUT-2"><b>OUT-2</b></a>, <a href="#t-OUT-4" class="jump" data-task="OUT-4"><b>OUT-4</b></a></span></div>
+<p class="goal"><b>Goal.</b> The output an expert team tracks work in.</p>
+<div class="tcols"><div><h4>What to build</h4><ul class=""><li>One row per case: lane, title, places (display id + page), recommended action, home, reason, AI justification, expert decision, final action, final text, reviewer, date.</li><li>Sheets: Register, Places (one row per place with the exact quote), Summary (counts by lane, action, decision).</li></ul></div>
+<div><h4>Done when</h4><ul class="checks"><li>Opens in Excel with Arabic-safe encoding; every row traceable to a PDF page.</li></ul><h4>Tests</h4><p>Open; spot-check 5 rows</p></div></div>
+<div class="tmeta"><div><span>Files</span><code>package.py</code></div><div><span>Interface</span>python package.py --out out/</div><div><span>Depends on</span><a href="#t-CORE-1" class="jump" data-task="CORE-1"><b>CORE-1</b></a></div></div>
+
+</div></details><details class="task s-locked" id="t-OUT-2" data-state="locked"><summary><span class="pill ok">O</span><b class="tid">OUT-2</b><span class="tt">Amendment proposal memo (Word/PDF)</span><span class="badge st-locked">Locked</span><span class="due">+4 h → +6 h</span></summary>
+<div class="tbody"><div class="stline st-locked"><b>Locked.</b> Waiting on <a href="#t-OUT-1" class="jump" data-task="OUT-1"><b>OUT-1</b></a>, <a href="#t-AI-1" class="jump" data-task="AI-1"><b>AI-1</b></a>. <span class="unl">Unlocks: <a href="#t-OUT-4" class="jump" data-task="OUT-4"><b>OUT-4</b></a>, <a href="#t-SHIP-6" class="jump" data-task="SHIP-6"><b>SHIP-6</b></a></span></div>
+<p class="goal"><b>Goal.</b> What GCAA would actually circulate: a proposal per accepted case, never an edit of official text.</p>
+<div class="tcols"><div><h4>What to build</h4><ul class=""><li>Cover: scope (which regulations), counts, how results were verified, &#x27;proposals only&#x27;.</li><li>One section per accepted/modified case: the places with quotes and pages, the decision, the proposed unified text, the proposed reference wording for each other place (&#x27;Replace the definition in CAR-BR Art. 3(18) with: &quot;apron&quot; has the meaning given in CAR-DEF.&#x27;), who approved it and when.</li><li>Appendix: rejected cases with reasons.</li></ul></div>
+<div><h4>Done when</h4><ul class="checks"><li>Memo for the frozen decisions opens and prints cleanly.</li></ul><h4>Tests</h4><p>Open the .docx; check 3 sections against the PDFs</p></div></div>
+<div class="tmeta"><div><span>Files</span><code>package.py</code></div><div><span>Interface</span>python package.py --memo out/RegLens_proposal.docx</div><div><span>Depends on</span><a href="#t-OUT-1" class="jump" data-task="OUT-1"><b>OUT-1</b></a>, <a href="#t-AI-1" class="jump" data-task="AI-1"><b>AI-1</b></a></div></div>
+<h4>Watch out</h4><ul class="warn"><li>Every AI-written sentence is marked as a draft approved by the named expert.</li></ul>
+</div></details><details class="task s-locked" id="t-OUT-3" data-state="locked"><summary><span class="pill ok">O</span><b class="tid">OUT-3</b><span class="tt">Single-source map export + future structure summary</span><span class="badge st-locked">Locked</span><span class="due">+4 h → +6 h</span></summary>
+<div class="tbody"><div class="stline st-locked"><b>Locked.</b> Waiting on <a href="#t-CORE-2" class="jump" data-task="CORE-2"><b>CORE-2</b></a>. <span class="unl">Unlocks: –</span></div>
+<p class="goal"><b>Goal.</b> Bonus &#x27;proposed future structure&#x27;, as a document: where every term and repeated requirement should live.</p>
+<div class="tcols"><div><h4>What to build</h4><ul class=""><li>CSV/Excel: term or requirement → home → referring places.</li><li>One-page summary: definitions consolidated into CAR-DEF; requirements shared by Part-ADR and Part-VFI kept once; open questions for GCAA (e.g. which CAR IX document is in force).</li></ul></div>
+<div><h4>Done when</h4><ul class="checks"><li>Numbers match the app&#x27;s single-source map.</li></ul><h4>Tests</h4><p>–</p></div></div>
+<div class="tmeta"><div><span>Files</span><code>package.py</code></div><div><span>Interface</span>python package.py --map out/</div><div><span>Depends on</span><a href="#t-CORE-2" class="jump" data-task="CORE-2"><b>CORE-2</b></a></div></div>
+
+</div></details><details class="task s-locked" id="t-OUT-4" data-state="locked"><summary><span class="pill ok">O</span><b class="tid">OUT-4</b><span class="tt">&#x27;Export package&#x27; button</span><span class="badge st-locked">Locked</span><span class="due">+6 h → +6 h</span></summary>
+<div class="tbody"><div class="stline st-locked"><b>Locked.</b> Waiting on <a href="#t-OUT-1" class="jump" data-task="OUT-1"><b>OUT-1</b></a>, <a href="#t-OUT-2" class="jump" data-task="OUT-2"><b>OUT-2</b></a>, <a href="#t-APP-2" class="jump" data-task="APP-2"><b>APP-2</b></a>. <span class="unl">Unlocks: –</span></div>
+<p class="goal"><b>Goal.</b> The last click of the demo.</p>
+<div class="tcols"><div><h4>What to build</h4><ul class=""><li>One button: builds register + memo + map from the current decisions into a zip; shows the memo&#x27;s first page.</li></ul></div>
+<div><h4>Done when</h4><ul class="checks"><li>Works in the demo in under 5 s.</li></ul><h4>Tests</h4><p>AppTest</p></div></div>
+<div class="tmeta"><div><span>Files</span><code>app.py, package.py</code></div><div><span>Interface</span>–</div><div><span>Depends on</span><a href="#t-OUT-1" class="jump" data-task="OUT-1"><b>OUT-1</b></a>, <a href="#t-OUT-2" class="jump" data-task="OUT-2"><b>OUT-2</b></a>, <a href="#t-APP-2" class="jump" data-task="APP-2"><b>APP-2</b></a></div></div>
+
+</div></details><h2 class="sub">SHIP · Pitch &amp; submission</h2><details class="task s-ready" id="t-SHIP-1" data-state="ready"><summary><span class="pill ink">S</span><b class="tid">SHIP-1</b><span class="tt">Demo script: 60 s, end to end</span><span class="badge st-ready">Ready</span><span class="due">Now → +2 h</span></summary>
+<div class="tbody"><div class="stline st-ready"><b>Ready.</b> Everything it depends on is done: you can start. <span class="unl">Unlocks: <a href="#t-SHIP-2" class="jump" data-task="SHIP-2"><b>SHIP-2</b></a>, <a href="#t-SHIP-3" class="jump" data-task="SHIP-3"><b>SHIP-3</b></a></span></div>
+<p class="goal"><b>Goal.</b> Write it now; everything not on it is low priority.</p>
+<div class="tcols"><div><h4>What to build</h4><ul class=""><li>Inbox: &#x27;N cases across 6 regulations&#x27; → open &#x27;apron&#x27; (CAR-BR 3(18) = CAR-DEF): recommendation &#x27;Cross-reference CAR-DEF&#x27; → Accept.</li><li>Open floodlights &#x27;shall&#x27; (Part-ADR) vs &#x27;should&#x27; (Part-VFI): AI lists the options, proposes wording, flags the question → Modify (choose &#x27;shall&#x27;) → Save.</li><li>Draft check: paste a new definition of &#x27;apron&#x27; → alert.</li><li>Export package → the memo shows both decisions with citations.</li><li>docs/demo.md: clicks, words, and the fallback for each step.</li></ul></div>
+<div><h4>Done when</h4><ul class="checks"><li>Timed under 60 s twice on mock data, then on frozen data.</li></ul><h4>Tests</h4><p>Stopwatch</p></div></div>
+<div class="tmeta"><div><span>Files</span><code>docs/demo.md</code></div><div><span>Interface</span>–</div><div><span>Depends on</span>–</div></div>
+
+</div></details><details class="task s-locked" id="t-SHIP-2" data-state="locked"><summary><span class="pill ink">S</span><b class="tid">SHIP-2</b><span class="tt">Oversight slide and data-handling statement</span><span class="badge st-locked">Locked</span><span class="due">+2 h → +4 h</span></summary>
+<div class="tbody"><div class="stline st-locked"><b>Locked.</b> Waiting on <a href="#t-SHIP-1" class="jump" data-task="SHIP-1"><b>SHIP-1</b></a>. <span class="unl">Unlocks: <a href="#t-SHIP-3" class="jump" data-task="SHIP-3"><b>SHIP-3</b></a></span></div>
+<p class="goal"><b>Goal.</b> Required deliverable; 15% of the score is &#x27;can we trust it?&#x27;.</p>
+<div class="tcols"><div><h4>What to build</h4><ul class=""><li>Every place cites regulation + article + page; every quote verified by code (100%); every AI citation verified or flagged; the expert accepts / modifies / rejects every recommendation; official text never edited; AI drafts labelled until approved; team hand-check result (DET-4); AI consistency (AI-3).</li><li>Data handling: approved assistant only; decisions logged with who, when, why.</li></ul></div>
+<div><h4>Done when</h4><ul class="checks"><li>Every claim true on the frozen data.</li></ul><h4>Tests</h4><p>–</p></div></div>
+<div class="tmeta"><div><span>Files</span><code>docs/oversight.md</code></div><div><span>Interface</span>–</div><div><span>Depends on</span><a href="#t-SHIP-1" class="jump" data-task="SHIP-1"><b>SHIP-1</b></a></div></div>
+
+</div></details><details class="task s-locked" id="t-SHIP-3" data-state="locked"><summary><span class="pill ink">S</span><b class="tid">SHIP-3</b><span class="tt">3-minute deck</span><span class="badge st-locked">Locked</span><span class="due">+4 h → +6 h</span></summary>
+<div class="tbody"><div class="stline st-locked"><b>Locked.</b> Waiting on <a href="#t-SHIP-1" class="jump" data-task="SHIP-1"><b>SHIP-1</b></a>, <a href="#t-SHIP-2" class="jump" data-task="SHIP-2"><b>SHIP-2</b></a>, <a href="#t-DET-4" class="jump" data-task="DET-4"><b>DET-4</b></a>, <a href="#t-AI-3" class="jump" data-task="AI-3"><b>AI-3</b></a>. <span class="unl">Unlocks: <a href="#t-SHIP-4" class="jump" data-task="SHIP-4"><b>SHIP-4</b></a>, <a href="#t-SHIP-6" class="jump" data-task="SHIP-6"><b>SHIP-6</b></a></span></div>
+<p class="goal"><b>Goal.</b> 15% of the score, and the frame for the demo.</p>
+<div class="tcols"><div><h4>What to build</h4><ul class=""><li>30 s problem · 60 s solution (one flow picture: regulations → cases → recommendation → expert → package) · 60 s live demo · 30 s impact and trust.</li><li>Line: &#x27;128 near-copies found. For each one, a cited recommendation the expert approves. The AI never touches the law.&#x27;</li><li>Backup slides: prompt kit, numbers, limits (English sample; CAR-ADR not loaded; which CAR IX document is current is GCAA&#x27;s call).</li></ul></div>
+<div><h4>Done when</h4><ul class="checks"><li>Every number matches data/scorecard.json.</li></ul><h4>Tests</h4><p>Read-through</p></div></div>
+<div class="tmeta"><div><span>Files</span><code>slides</code></div><div><span>Interface</span>–</div><div><span>Depends on</span><a href="#t-SHIP-1" class="jump" data-task="SHIP-1"><b>SHIP-1</b></a>, <a href="#t-SHIP-2" class="jump" data-task="SHIP-2"><b>SHIP-2</b></a>, <a href="#t-DET-4" class="jump" data-task="DET-4"><b>DET-4</b></a>, <a href="#t-AI-3" class="jump" data-task="AI-3"><b>AI-3</b></a></div></div>
+
+</div></details><details class="task s-locked" id="t-SHIP-4" data-state="locked"><summary><span class="pill ink">S</span><b class="tid">SHIP-4</b><span class="tt">Backup video + 3 timed rehearsals + Q&amp;A sheet</span><span class="badge st-locked">Locked</span><span class="due">+6 h → Tonight</span></summary>
+<div class="tbody"><div class="stline st-locked"><b>Locked.</b> Waiting on <a href="#t-SHIP-3" class="jump" data-task="SHIP-3"><b>SHIP-3</b></a>, <a href="#t-APP-5" class="jump" data-task="APP-5"><b>APP-5</b></a>. <span class="unl">Unlocks: –</span></div>
+<p class="goal"><b>Goal.</b> The demo can fail; the pitch can&#x27;t.</p>
+<div class="tcols"><div><h4>What to build</h4><ul class=""><li>Screen-record the 60 s demo from the frozen data.</li><li>Three rehearsals with a timer.</li><li>docs/qa.md: precision, what if the AI is wrong, does it edit the law, why not an LLM only, scale to all CARs, Arabic.</li></ul></div>
+<div><h4>Done when</h4><ul class="checks"><li>All three under 3:00; video saved locally and in the submission.</li></ul><h4>Tests</h4><p>Stopwatch</p></div></div>
+<div class="tmeta"><div><span>Files</span><code>docs/qa.md</code></div><div><span>Interface</span>–</div><div><span>Depends on</span><a href="#t-SHIP-3" class="jump" data-task="SHIP-3"><b>SHIP-3</b></a>, <a href="#t-APP-5" class="jump" data-task="APP-5"><b>APP-5</b></a></div></div>
+
+</div></details><details class="task s-locked" id="t-SHIP-5" data-state="locked"><summary><span class="pill ink">S</span><b class="tid">SHIP-5</b><span class="tt">README + clean-clone check</span><span class="badge st-locked">Locked</span><span class="due">+6 h → Tonight</span></summary>
+<div class="tbody"><div class="stline st-locked"><b>Locked.</b> Waiting on <a href="#t-CORE-3" class="jump" data-task="CORE-3"><b>CORE-3</b></a>. <span class="unl">Unlocks: <a href="#t-SHIP-6" class="jump" data-task="SHIP-6"><b>SHIP-6</b></a></span></div>
+<p class="goal"><b>Goal.</b> GCAA staff can run it from the README.</p>
+<div class="tcols"><div><h4>What to build</h4><ul class=""><li>Install, run the workbench on the frozen data, rerun the pipeline, use the prompt kit by hand, limits.</li><li>Fresh clone + fresh venv + AppTest smoke test.</li></ul></div>
+<div><h4>Done when</h4><ul class="checks"><li>Passes on a second laptop.</li></ul><h4>Tests</h4><p>tools/clean_clone_check.sh</p></div></div>
+<div class="tmeta"><div><span>Files</span><code>README.md</code></div><div><span>Interface</span>–</div><div><span>Depends on</span><a href="#t-CORE-3" class="jump" data-task="CORE-3"><b>CORE-3</b></a></div></div>
+<h4>Watch out</h4><ul class="warn"><li>No keys in the repo.</li></ul>
+</div></details><details class="task s-locked" id="t-SHIP-6" data-state="locked"><summary><span class="pill ink">S</span><b class="tid">SHIP-6</b><span class="tt">Submit through the Google Form</span><span class="badge st-locked">Locked</span><span class="due">Tonight → Morning</span></summary>
+<div class="tbody"><div class="stline st-locked"><b>Locked.</b> Waiting on <a href="#t-SHIP-3" class="jump" data-task="SHIP-3"><b>SHIP-3</b></a>, <a href="#t-SHIP-5" class="jump" data-task="SHIP-5"><b>SHIP-5</b></a>, <a href="#t-AI-2" class="jump" data-task="AI-2"><b>AI-2</b></a>, <a href="#t-OUT-2" class="jump" data-task="OUT-2"><b>OUT-2</b></a>. <span class="unl">Unlocks: –</span></div>
+<p class="goal"><b>Goal.</b> Everything on the checklist, uploaded tonight if possible.</p>
+<div class="tcols"><div><h4>What to build</h4><ul class=""><li>Prototype (repo link, tag demo-freeze, backup video); prompt kit (prompts/ + README PDF); output (decision register + amendment memo + single-source map); oversight slide; deck; team names and solution name.</li><li>Upload via the site&#x27;s &#x27;رفع الملفات&#x27; form; keep a zip of the repo as backup.</li></ul></div>
+<div><h4>Done when</h4><ul class="checks"><li>Every item ticked; confirmation saved.</li></ul><h4>Tests</h4><p>Checklist</p></div></div>
+<div class="tmeta"><div><span>Files</span><code>–</code></div><div><span>Interface</span>–</div><div><span>Depends on</span><a href="#t-SHIP-3" class="jump" data-task="SHIP-3"><b>SHIP-3</b></a>, <a href="#t-SHIP-5" class="jump" data-task="SHIP-5"><b>SHIP-5</b></a>, <a href="#t-AI-2" class="jump" data-task="AI-2"><b>AI-2</b></a>, <a href="#t-OUT-2" class="jump" data-task="OUT-2"><b>OUT-2</b></a></div></div>
+<h4>Watch out</h4><ul class="warn"><li>Don&#x27;t leave it for the morning.</li></ul>
+</div></details>
+<nav class="pager" aria-label="Page navigation"><a class="pg prev" href="#timeline"><span>← Previous</span><b>Timeline</b></a><a class="pg next" href="#architecture"><span>Next →</span><b>How the code fits</b></a></nav></section><section class="view" id="v-architecture" data-view="architecture" aria-label="How the code fits"><div class="pagekicker">Plan · page 8 of 10</div>
+<h2>How the code fits</h2>
+<p class="prose">Every module is optional: the pipeline and the app skip what's missing. Modules talk only through the JSON files and the signatures in <code>CONTRACT.md</code> v3. Until <code>cases.py</code> lands, everyone builds against <code>data/mock_cases.json</code>.</p>
+<div class="flow arch">
+<div class="st"><span class="s">ingest.py</span><h4>Articles</h4><p><code>data/articles.json</code></p></div>
+<div class="st"><span class="s">detect_*.py · run_pipeline.py</span><h4>Findings</h4><p><code>findings.json</code>, references, similarity, coverage</p></div>
+<div class="st"><span class="s">cases.py</span><h4>Cases</h4><p><code>cases.json</code>: one action, home and reason each</p></div>
+<div class="st"><span class="s">ai_assist.py · prompts/</span><h4>AI drafts</h4><p><code>ai_cases.json</code>, citations checked</p></div>
+<div class="st work"><span class="s">app.py</span><h4>Workbench</h4><p><code>decisions.json</code></p></div>
+<div class="st"><span class="s">package.py</span><h4>Package</h4><p>register.xlsx · proposal.docx · map.csv</p></div>
+</div>
+<h2 class="sub">Contract v3 (new objects)</h2>
+<div class="copyblock"><button type="button" class="copybtn" data-copy="c3">Copy</button><pre class="code" id="c3"><code>Case {
+  id:        "case:&lt;lane&gt;:&lt;key&gt;"            # deterministic, e.g. case:definitions:apron
+  lane:      definitions | requirements | obligations | references | other
+  title:     "'apron' defined in CAR-BR and CAR-DEF"   # plain language
+  label:     "Same wording" | "Same meaning, different words" | "Different meaning" |
+             "Contradicts (shall vs should)" | "Repeated requirement" | "Partly repeated" | "Outdated reference"
+  places:    [{article_id, quote, page, role: home | copy | variant}]   # quotes exact substrings
+  action:    cross_reference | move_to_common | harmonize_wording | keep_with_justification | correct_reference
+  home:      article_id, or "CAR-DEF (new term)"
+  reason:    one plain sentence citing regulation + article
+  impact:    [article_id]                     # other places that refer to or repeat it
+  finding_ids: [...]                          # traceability back to the detectors
+  extra:     {}
+}
+AiDraft {
+  case_id, mode: api | cached | manual | error, model,
+  action, agrees_with_tool, justification, proposed_text,   # proposed_text is a DRAFT
+  placement, changes_per_place: [{article_id, change}],
+  expert_checks: [...], citations: [{article_id, quote}],
+  citations_verified: true | false, unverified: [...], evidence_hash, created_at
+}
+Decision {                                    # data/decisions.json keyed by case id
+  decision: accepted | modified | rejected, final_action, final_home, final_text,
+  note (required if rejected), reviewer, timestamp, pinned
+}</code></pre></div>
+<h2 class="sub">Files</h2>
+<div class="tablewrap"><table><thead><tr><th>File</th><th>What</th><th>Tasks</th></tr></thead><tbody>
+<tr><td class="mono">cases.py</td><td>findings → cases, deterministic actions, homes, impact</td><td class="mono">CORE-2</td></tr>
+<tr><td class="mono">ai_assist.py · prompts/</td><td>AI drafts, citation check, cache; prompt kit</td><td class="mono">AI-1/2/3</td></tr>
+<tr><td class="mono">app.py</td><td>inbox, case card, single-source map, draft check, export</td><td class="mono">APP-*</td></tr>
+<tr><td class="mono">package.py</td><td>register, memo, map</td><td class="mono">OUT-*</td></tr>
+<tr><td class="mono">detect_similarity.py · detect_rules.py</td><td>bug fixes, Part IX references, check_draft</td><td class="mono">DET-2/3, APP-4</td></tr>
+<tr><td class="mono">run_pipeline.py · data/*.json</td><td>end-to-end run, frozen demo data</td><td class="mono">CORE-3</td></tr>
+<tr><td class="mono">docs/</td><td>demo, oversight, hand-check, Q&amp;A</td><td class="mono">SHIP-*, DET-4</td></tr>
+</tbody></table></div>
+<nav class="pager" aria-label="Page navigation"><a class="pg prev" href="#tasks"><span>← Previous</span><b>Task specs</b></a><a class="pg next" href="#testing"><span>Next →</span><b>Testing &amp; PRs</b></a></nav></section><section class="view" id="v-testing" data-view="testing" aria-label="Testing &amp; PRs"><div class="pagekicker">Plan · page 9 of 10</div>
+<h2>Testing and reviewing PRs</h2>
+<h2 class="sub">Every PR must pass</h2>
+<div class="tablewrap"><table><thead><tr><th>Check</th><th>Must be</th></tr></thead><tbody>
+<tr><td><code>python run_pipeline.py --mock</code></td><td class="mono">all expected mock findings</td></tr>
+<tr><td>Module self-tests (<code>--test</code>)</td><td class="mono">100% pass</td></tr>
+<tr><td>Real-data run: quotes verified</td><td class="mono">100%</td></tr>
+<tr><td>Real-data runtime</td><td class="mono">&lt; 2 min</td></tr>
+<tr><td>App on real data (Streamlit AppTest)</td><td class="mono">0 exceptions</td></tr>
+<tr><td>Files outside the task's list touched</td><td class="mono">none</td></tr>
+<tr><td>Secrets in the diff</td><td class="mono">none</td></tr>
+<tr><td>After CORE-3: re-freeze data and scorecard</td><td class="mono">numbers posted</td></tr>
+</tbody></table></div>
+<h2 class="sub">How to review</h2>
+<ol class="steps prose">
+<li>Open the task spec; check every <b>Done when</b> line yourself.</li>
+<li>Pull the branch on top of current main (not the PR's old base) and run the checks above.</li>
+<li>Read 10 real findings the change produces or removes; note false alarms.</li>
+<li>Merge, then update the plan: tell Claude the task is done.</li>
+</ol>
+<h2 class="sub">Pull request template</h2>
+<div class="copyblock"><button type="button" class="copybtn" data-copy="pr-tpl">Copy</button><pre class="code" id="pr-tpl"><code>## Task
+&lt;TASK-ID&gt; — &lt;title&gt;
+
+## What this changes
+&lt;one or two sentences&gt;
+
+## Ground rules
+- [ ] Official text unchanged; quotes are exact substrings (verified on real data: __ %)
+- [ ] Runs without the other modules; never crashes the pipeline or the app
+- [ ] Only files listed in the task are touched; no secrets
+
+## Numbers (real data, before → after)
+findings by type: _ → _
+runtime:          _ → _
+precision sample (if relevant): _ → _
+</code></pre></div>
+<nav class="pager" aria-label="Page navigation"><a class="pg prev" href="#architecture"><span>← Previous</span><b>How the code fits</b></a><a class="pg next" href="#risks"><span>Next →</span><b>Working rules &amp; risks</b></a></nav></section><section class="view" id="v-risks" data-view="risks" aria-label="Working rules &amp; risks"><div class="pagekicker">Plan · page 10 of 10</div>
+<h2>Working rules and risks</h2>
+<h2 class="sub">Working rules</h2>
+<ul class="prose">
+<li><strong>Take a whole task.</strong> Say which one in the group chat; the spec is the definition of done.</li>
+<li><strong>Branch from current main</strong>, run <code>git pull --rebase</code> before pushing; one task per PR.</li>
+<li><strong>Interfaces don't move.</strong> New fields go in <code>extra</code>. Contract changes only with the lead.</li>
+<li><strong>Freeze tonight.</strong> After the freeze, only the deck, the README and the submission change.</li>
+</ul>
+<h2 class="sub">Risks</h2>
+<div class="tablewrap"><table><thead><tr><th>Risk</th><th>What we do</th></tr></thead><tbody>
+<tr><td>Noisy cases undermine trust</td><td>Demo only hand-checked cases; plain labels; hide value conflicts; DET-2 fixes the visible bugs</td></tr>
+<tr><td>AI invents a citation on stage</td><td>verify_draft flags it and the card never shows it as verified (AI-1)</td></tr>
+<tr><td>AI API unavailable on stage</td><td>Cached drafts for every demo case; manual mode; backup video (AI-3, SHIP-4)</td></tr>
+<tr><td>Five agents, one app file</td><td>Contract v3 + mock cases first (CORE-1); one screen per task; merge small and often</td></tr>
+<tr><td>Late merge changes case ids</td><td>Regenerate AI drafts and decisions after the last merge, then freeze (CORE-3)</td></tr>
+<tr><td>Part-ADR vs Part-VFI repetition may be intentional</td><td>Present as 'cross-reference the general part', expert decides; ask GCAA</td></tr>
+<tr><td>Running out of time</td><td>Critical path: CORE-1 → CORE-2 → AI-3 → CORE-3 → SHIP-3. First to drop: APP-4, OUT-3, APP-3</td></tr>
+</tbody></table></div>
+<nav class="pager" aria-label="Page navigation"><a class="pg prev" href="#testing"><span>← Previous</span><b>Testing &amp; PRs</b></a></nav></section><footer>Plan v3 (end-to-end workbench), built from main at a6f9b32 with PR #5 and #6 open. Statuses, unlocks and "unblock first" are computed from the task list.</footer></main></div>
+<script>{
+  const views = [...document.querySelectorAll('section.view')];
+  const tabs = [...document.querySelectorAll('.tabs a')];
+  const show = (slug) => {
+    let found = false;
+    views.forEach(v => { const on = v.dataset.view === slug; v.classList.toggle('on', on); if (on) found = true; });
+    if (!found) { views[0].classList.add('on'); slug = views[0].dataset.view; }
+    tabs.forEach(a => a.classList.toggle('on', a.dataset.tab === slug));
+  };
+  const route = () => {
+    const h = (location.hash || '').slice(1);
+    if (h.startsWith('t-')) {
+      show('tasks');
+      const el = document.getElementById(h);
+      if (el) { el.open = true; requestAnimationFrame(() => el.scrollIntoView({ block: 'start' })); }
+      return;
+    }
+    show(h || views[0].dataset.view);
+    window.scrollTo(0, 0);
+  };
+  window.addEventListener('hashchange', route);
+  route();
+
+  document.querySelectorAll('.flt').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.flt').forEach(x => x.classList.toggle('on', x === b));
+    const f = b.dataset.f;
+    document.querySelectorAll('details.task').forEach(d => { d.style.display = (f === 'all' || d.dataset.state === f) ? '' : 'none'; });
+  }));
+
+  document.querySelectorAll('.copybtn').forEach(b => b.addEventListener('click', async () => {
+    const t = document.getElementById(b.dataset.copy).innerText; const old = b.textContent;
+    try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; } catch (e) { b.textContent = 'Select and copy'; }
+    setTimeout(() => b.textContent = old, 1500);
+  }));
+}
+</script></body></html>
