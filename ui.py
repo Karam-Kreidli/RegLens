@@ -1,12 +1,8 @@
-"""RegLens look and feel: airfield signage for the headline, flight-progress strips for cases.
+"""Presentation helpers for the RegLens regulatory review workbench.
 
-Design language (kept small on purpose):
-- Sign array (header only): black panel with yellow legend = location sign (the product name);
-  yellow panel with black legend + arrow = direction sign (repetition: point to the single source);
-  red panel with white legend = mandatory instruction sign, used only for shall/should contradictions.
-- Strips: each case is a flight-progress strip with a lane band; the recommended action is a small
-  direction sign. Everything else stays quiet: apron grey, white panels, chart-blue for data.
-All helpers return HTML strings or Altair charts; app.py decides where they go.
+A restrained briefing header, compact case rows and clear evidence cards keep the
+source material in focus. Helpers return HTML strings or Altair charts; app.py
+decides where they go.
 """
 from __future__ import annotations
 
@@ -14,23 +10,23 @@ import html
 import re
 from collections import Counter
 
-INK = "#1E2328"
-INK_2 = "#5A626B"
-APRON = "#EEF0EE"
-LINE = "#D3D7D3"
-SIGN_BLACK = "#000000"
-SIGN_YELLOW = "#FFC72C"
-MANDATORY_RED = "#C4122F"
-CHART_BLUE = "#1C4E9C"
+INK = "#1D333A"
+INK_2 = "#52666A"
+APRON = "#F4F6F3"
+LINE = "#D7E0DC"
+SIGN_BLACK = "#183D47"
+SIGN_YELLOW = "#C99B55"
+MANDATORY_RED = "#A64E49"
+CHART_BLUE = "#276977"
 
 # Lane identity: band colour + plain name. Validated as a categorical set (dataviz validator, light);
 # the yellow sits below 3:1 on white, so every band is always shown with its text label.
 LANES = {
-    "definitions": ("#1C4E9C", "Definition"),
-    "requirements": ("#00957F", "Requirement"),
-    "obligations": ("#C4122F", "Shall / should"),
-    "references": ("#E0A800", "Reference"),
-    "other": ("#8A9099", "Not checked"),
+    "definitions": ("#427D91", "Definition"),
+    "requirements": ("#3F7D69", "Requirement"),
+    "obligations": ("#B35D51", "Shall / should"),
+    "references": ("#B3894F", "Reference"),
+    "other": ("#85918E", "Not checked"),
 }
 # Recommended action → (arrow on the direction sign, words). Arrows follow the action's meaning.
 ACTIONS = {
@@ -41,10 +37,10 @@ ACTIONS = {
     "correct_reference": ("↻", "Correct reference"),
 }
 STATUS = {  # reserved status colours, always with a word
-    "to review": ("#B9BFC4", "To review"),
-    "accepted": ("#2E7D4F", "Accepted"),
-    "modified": ("#1C4E9C", "Modified"),
-    "rejected": ("#C4122F", "Rejected"),
+    "to review": ("#9AA9A6", "To review"),
+    "accepted": ("#377A61", "Accepted"),
+    "modified": ("#427D91", "Modified"),
+    "rejected": ("#B35D51", "Rejected"),
 }
 REG_ORDER = ["CAR-DEF", "CAR-BR", "Part-ADR", "Part-ACM", "Part-TRG", "Part-VFI"]
 
@@ -67,166 +63,453 @@ def place_code(article_id: str) -> str:
     return f"{short_reg(reg)} {no}".strip()
 
 
-CSS = f"""
+CSS = """
 <style>
-:root {{ --ink:{INK}; --ink-2:{INK_2}; --line:#E2E6EB; --night:#0E2240; --night-2:#16305A;
-        --amber:#FFC72C; --amber-soft:#FFF3CC; --red:{MANDATORY_RED}; --red-soft:#FCE3E7;
-        --chart:{CHART_BLUE}; --chart-soft:#E6EEFA; --card:#FFFFFF; }}
-.block-container {{ padding-top: 1.4rem; max-width: 1280px; }}
-header[data-testid="stHeader"] {{ background: transparent; }}
+:root {
+  --ink:#1D333A; --muted:#52666A; --line:#D7E0DC; --deep:#183D47;
+  --teal:#276977; --teal-soft:#E8F1EF; --sand:#F4F6F3; --gold:#C99B55;
+  --paper:#FFFFFF; --red:#A64E49;
+}
+html, body, [data-testid="stAppViewContainer"] { background:var(--sand); }
+.block-container { padding-top:1.45rem; padding-bottom:4rem; max-width:1320px; }
+header[data-testid="stHeader"] { background:transparent; }
+[data-testid="stHeaderActionElements"] { display:none !important; }
+[data-testid="stSidebar"] { background:#EFF3F0; border-right:1px solid var(--line); }
+[data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3 { color:var(--ink); }
 
-/* ---------- hero: one rounded night-apron panel ---------- */
-.rl-hero {{ position:relative; overflow:hidden; border-radius:28px; padding:34px 40px 46px; margin-bottom:18px;
-           background: radial-gradient(120% 140% at 85% -20%, #24477F 0%, var(--night) 55%);
-           color:#E9EEF6; }}
-.rl-hero .brand {{ display:flex; align-items:center; gap:10px; font-weight:800; font-size:17px; color:#FFFFFF;
-                  margin-bottom:18px; }}
-.rl-hero .brand i {{ width:10px; height:10px; border-radius:50%; background:var(--amber);
-                    box-shadow:0 0 0 4px rgba(255,199,44,.18); }}
-.rl-hero .brand span {{ font-weight:400; color:#A9B8D0; }}
-.rl-hero h1 {{ font-size:34px; line-height:1.32; font-weight:600; letter-spacing:-0.4px; margin:0; padding:0;
-              color:#FFFFFF; max-width:36ch; }}
-.rl-hero.compact {{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
-                   padding:16px 24px 22px; border-radius:22px; }}
-.rl-hero.compact .brand {{ margin:0; }}
-.rl-hero.compact .chips {{ display:flex; flex-wrap:wrap; gap:8px; }}
-.rl-hero.compact .pill {{ padding:4px 12px 3px; border-radius:999px; font-weight:700; font-size:13.5px; }}
-.rl-hero.compact .rl-lights {{ bottom:6px; left:24px; right:24px; }}
-.rl-hero .pill.rep {{ background:var(--amber); color:#1B1B1B; }}
-.rl-hero .pill.con {{ background:#E8445A; color:#FFFFFF; }}
-.rl-hero .pill.old {{ background:rgba(255,255,255,.14); color:#FFFFFF; }}
-[data-testid="stHeaderActionElements"] {{ display:none !important; }}
-.rl-hero h1 .pill {{ display:inline-flex; align-items:baseline; gap:6px; padding:0 14px 0; margin:3px 2px;
-                    border-radius:999px; font-weight:800; white-space:nowrap; line-height:1.45; }}
-.rl-hero h1 .pill.rep {{ background:var(--amber); color:#1B1B1B; }}
-.rl-hero h1 .pill.con {{ background:#E8445A; color:#FFFFFF; }}
-.rl-hero h1 .pill.old {{ background:rgba(255,255,255,.14); color:#FFFFFF; }}
-.rl-hero p {{ margin:18px 0 0; max-width:70ch; color:#B9C6DA; font-size:15.5px; line-height:1.55; }}
-.rl-lights {{ position:absolute; left:40px; right:40px; bottom:18px; height:8px;
-             background: radial-gradient(circle, #5FA8FF 0 2.5px, transparent 3px) 0 50%/34px 8px repeat-x;
-             opacity:.55; }}
-.rl-lights::after {{ content:""; position:absolute; left:0; right:0; top:50%; height:1px;
-                    background: linear-gradient(90deg, transparent, rgba(255,255,255,.08), transparent); }}
+/* Header: a briefing panel, not a billboard. */
+.rl-hero { position:relative; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(290px,.8fr);
+  gap:48px; align-items:stretch; overflow:hidden; padding:38px 44px; margin-bottom:20px;
+  color:#F4F7F5; background:var(--deep); border:1px solid #13323B; border-radius:16px;
+  box-shadow:0 14px 30px rgba(20,48,55,.10); }
+.rl-hero::before { content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--gold); }
+.rl-hero .eyebrow { color:#ADC8CA; font-size:11px; font-weight:700; letter-spacing:.16em;
+  text-transform:uppercase; margin-bottom:17px; }
+.rl-hero .brand { display:flex; align-items:center; gap:11px; font-size:15px; font-weight:700;
+  letter-spacing:.01em; margin-bottom:18px; }
+.rl-hero .brandmark { display:inline-grid; place-items:center; width:28px; height:28px;
+  background:#D5AD72; border-radius:6px; flex:none; }
+.rl-hero .brandmark svg { width:21px; height:21px; display:block; }
+.rl-hero .brand span:last-child { color:#AFC6C8; font-weight:400; }
+.rl-hero h1 { max-width:13ch; margin:0; padding:0; color:#FFFFFF; font-family:Georgia,serif;
+  font-size:clamp(32px,3.3vw,48px); font-weight:400; line-height:1.1; letter-spacing:-.035em; }
+.rl-hero h1 em { color:#D9BC8D; font-weight:400; }
+.rl-hero p { color:#C6D6D5; font-size:15px; line-height:1.55; max-width:53ch; margin:17px 0 0; }
+.rl-hero-side { border-left:1px solid rgba(229,241,239,.19); padding-left:34px; display:flex;
+  flex-direction:column; justify-content:center; }
+.rl-hero-total { display:flex; align-items:baseline; gap:13px; padding-bottom:17px;
+  border-bottom:1px solid rgba(229,241,239,.19); }
+.rl-hero-total strong { font-size:clamp(52px,5vw,72px); line-height:1; font-weight:600;
+  letter-spacing:-.065em; font-variant-numeric:tabular-nums; }
+.rl-hero-total span { color:#C6D6D5; font-size:14px; line-height:1.35; max-width:8ch; }
+.rl-hero-metrics { display:grid; grid-template-columns:1fr 1fr; gap:13px 20px; padding:18px 0; }
+.rl-hero-metrics div { display:flex; flex-direction:column; gap:3px; }
+.rl-hero-metrics b { font-size:22px; font-weight:600; font-variant-numeric:tabular-nums; }
+.rl-hero-metrics span { color:#B8CCCB; font-size:12px; line-height:1.25; }
+.rl-hero-scope { border-top:1px solid rgba(229,241,239,.19); padding-top:12px;
+  color:#AFC6C8; font-size:12px; letter-spacing:.025em; }
+.rl-hero.compact { display:flex; justify-content:space-between; align-items:center; gap:20px;
+  padding:15px 23px; border-radius:11px; box-shadow:none; }
+.rl-hero.compact .brand { margin:0; }
+.rl-hero.compact .eyebrow { margin:0; }
+.rl-hero.compact .meta { display:flex; gap:22px; color:#C6D6D5; font-size:13px; }
+.rl-hero.compact .meta b { color:#FFFFFF; font-weight:600; }
 
-/* ---------- headings ---------- */
-.rl-h {{ font-size:19px; font-weight:800; margin: 2px 0 4px; color:var(--ink); letter-spacing:-0.2px; }}
-.rl-sub {{ font-size:14.5px; color:var(--ink-2); margin:0 0 12px; line-height:1.5; max-width:72ch; }}
-
-/* ---------- rounded surfaces ---------- */
-div[data-testid="stVerticalBlockBorderWrapper"] {{ border-radius:20px !important; }}
+/* Navigation and controls. */
+div[role="tablist"] { width:100%; max-width:100%; gap:23px; padding:0; margin:0 0 13px;
+  background:transparent; border-bottom:1px solid var(--line) !important; border-radius:0;
+  overflow-x:auto; }
+[data-testid="stTab"] { height:auto !important; padding:9px 1px 12px !important; margin:0 !important;
+  background:transparent !important; border-radius:0 !important; white-space:nowrap; }
+[data-testid="stTab"][aria-selected="true"] { box-shadow:inset 0 -2px var(--teal) !important; }
+[data-testid="stTab"] p { font-size:13px !important; font-weight:600 !important;
+  color:var(--muted) !important; }
+[data-testid="stTab"][aria-selected="true"] p { color:var(--deep) !important; }
+.react-aria-SelectionIndicator { display:none !important; }
+.stButton button, .stDownloadButton button, [data-testid="stFormSubmitButton"] button {
+  border-radius:8px !important; font-weight:600; padding-left:16px; padding-right:16px;
+  box-shadow:none; transition:border-color .16s ease, background-color .16s ease, transform .16s ease; }
+.stButton button:hover, .stDownloadButton button:hover { transform:translateY(-1px); }
+[data-testid="stBaseButton-primary"], [data-testid="stBaseButton-primaryFormSubmit"] {
+  background:var(--teal) !important; border-color:var(--teal) !important;
+}
+[data-testid="stBaseButton-primary"]:hover,
+[data-testid="stBaseButton-primaryFormSubmit"]:hover { background:#1C535F !important; }
+input, textarea, [data-baseweb="select"] { border-radius:8px !important; }
+div[data-testid="stVerticalBlockBorderWrapper"] { border-radius:12px !important; }
 .st-key-ai-panel, .st-key-decision-panel, .st-key-overview-progress, .st-key-overview-matrix,
-.st-key-overview-trust, .st-key-structure-ledger, div[class*="st-key-place-"], div[class*="st-key-draft-hit-"] {{
-    background:var(--card); border-radius:20px !important; border-color:var(--line) !important; }}
-.st-key-ai-panel {{ background: linear-gradient(180deg, var(--chart-soft) 0, #FFFFFF 120px) !important; }}
-.st-key-decision-panel [data-testid="stForm"] {{ border:none; padding:0; }}
-[data-testid="stAlert"] {{ border-radius:14px; }}
-.stButton button, .stDownloadButton button, [data-testid="stFormSubmitButton"] button {{ border-radius:999px !important;
-    padding-left:18px; padding-right:18px; font-weight:600; }}
+.st-key-overview-trust, .st-key-structure-ledger, div[class*="st-key-place-"],
+div[class*="st-key-draft-hit-"] { background:var(--paper); border-color:var(--line) !important; }
+.st-key-ai-panel { border-top:3px solid var(--teal) !important; }
+.st-key-decision-panel { border-top:3px solid var(--gold) !important; }
+.st-key-decision-panel [data-testid="stForm"] { border:none; padding:0; }
+[data-testid="stAlert"] { border-radius:9px; }
 
-/* tabs as soft pills */
-div[role="tablist"] {{ gap:4px; background:#E4E8EE; padding:5px; border-radius:999px; width:fit-content;
-                      max-width:100%; border:none !important; }}
-[data-testid="stTab"] {{ border-radius:999px !important; padding:6px 16px !important; height:auto !important;
-                         margin:0 !important; }}
-[data-testid="stTab"][aria-selected="true"] {{ background:#FFFFFF !important; box-shadow:0 1px 3px rgba(14,34,64,.14); }}
-[data-testid="stTab"][aria-selected="true"] p {{ color:var(--ink) !important; }}
-[data-testid="stTab"] p {{ font-weight:600 !important; }}
-.react-aria-SelectionIndicator {{ display:none !important; }}
+/* Section headings and evidence. */
+.rl-h { font-family:Georgia,serif; font-size:23px; font-weight:400; letter-spacing:-.02em;
+  margin:2px 0 6px; color:var(--ink); }
+.rl-sub { color:var(--muted); font-size:14px; line-height:1.55; max-width:78ch; margin:0 0 15px; }
+mark { color:inherit; background:#F6DFAC; padding:1px 2px; border-radius:2px; }
+.rl-text { background:#F5F7F5 !important; border:1px solid #E9EEEA !important;
+  border-radius:7px !important; }
 
-/* ---------- case cards ---------- */
-.rl-strip {{ display:grid; grid-template-columns: minmax(0,3.3fr) minmax(0,2.2fr) minmax(200px,1.2fr) 110px;
-            align-items:center; gap:18px; background:var(--card); border:1px solid var(--line);
-            border-radius:18px; padding:14px 18px; margin:3px 0; }}
-.rl-strip > div {{ min-width:0; }}
-.rl-strip .lane {{ display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600;
-                  color:var(--ink-2); margin-bottom:5px; }}
-.rl-strip .lane i {{ width:9px; height:9px; border-radius:50%; display:inline-block; }}
-.rl-strip .t {{ font-weight:600; font-size:15.5px; line-height:1.35; color:var(--ink);
-               overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }}
-.rl-strip .s {{ font-size:13px; color:var(--ink-2); margin-top:3px; }}
-.rl-strip .codes {{ font-size:13px; color:var(--ink-2); line-height:1.55; }}
-.rl-strip .codes span {{ display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }}
-.rl-strip.is-open {{ border-color: var(--chart); box-shadow: 0 0 0 2px var(--chart-soft); }}
-.rl-act {{ white-space:nowrap; display:inline-flex; align-items:center; gap:8px; background:var(--amber-soft);
-          color:#5A4300; font-weight:600; font-size:13.5px; padding:6px 13px; border-radius:999px; }}
-.rl-act b {{ font-size:15px; line-height:1; color:#8A6500; }}
-.rl-act.mand {{ background:var(--red-soft); color:#7A0A1C; }}
-.rl-status {{ display:inline-flex; align-items:center; gap:8px; font-size:13.5px; color:var(--ink); }}
-.rl-status i {{ width:9px; height:9px; border-radius:50%; display:inline-block; }}
-div[class*="st-key-open-case-"] button, div[class*="st-key-start-case-"] button {{ width:100%; }}
+/* Review queue: compact, scannable rows. */
+.rl-strip { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr) minmax(170px,1.1fr) 95px;
+  align-items:center; gap:20px; padding:13px 17px; margin:4px 0; background:var(--paper);
+  border:1px solid var(--line); border-left:3px solid var(--lane); border-radius:9px;
+  transition:border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+.rl-strip:hover { border-color:#A6C3BF; border-left-color:var(--lane);
+  box-shadow:0 6px 16px rgba(27,65,67,.07); transform:translateY(-1px); }
+.rl-strip.is-open { background:#FBFDFC; }
+.rl-strip > div { min-width:0; }
+.rl-strip .lane, .rl-card-head .lane { display:inline-flex; align-items:center; gap:7px;
+  font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.085em; }
+.rl-strip .lane i, .rl-card-head .lane i { width:7px; height:7px; border-radius:2px; display:inline-block; }
+.rl-strip .t { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+  overflow:hidden; margin-top:4px; color:var(--ink); font-size:15px; line-height:1.34; font-weight:600; }
+.rl-strip .s { margin-top:3px; color:var(--muted); font-size:12px; }
+.rl-strip .codes { color:var(--muted); font-size:12px; line-height:1.55;
+  border-left:1px dashed var(--line); padding-left:12px; }
+.rl-strip .codes span { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.rl-starter { min-height:105px; padding:13px 16px; margin:4px 0; background:var(--paper);
+  border:1px solid var(--line); border-left:3px solid var(--lane); border-radius:9px; }
+.rl-starter .t { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+  overflow:hidden; margin:5px 0 9px; color:var(--ink); font-size:15px; line-height:1.32;
+  font-weight:600; }
+.rl-starter .foot { display:flex; align-items:center; gap:13px; color:var(--muted); font-size:12px; }
+.rl-starter .lane { display:inline-flex; align-items:center; gap:7px; color:var(--muted);
+  text-transform:uppercase; letter-spacing:.085em; font-size:11px; font-weight:700; }
+.rl-starter .lane i { width:7px; height:7px; border-radius:2px; }
+.rl-act { display:inline-flex; align-items:center; gap:7px; width:fit-content; padding:5px 9px;
+  color:#79532E; background:#F8F2E8; border:1px solid #EAD9C0; border-radius:5px;
+  font-size:12px; font-weight:600; line-height:1.25; }
+.rl-act b { font-size:14px; color:#A2713C; }
+.rl-act.mand { color:#8D403C; background:#FBF0ED; border-color:#EACFC9; }
+.rl-act.mand b { color:#A64E49; }
+.rl-status { display:inline-flex; align-items:center; gap:7px; color:var(--ink);
+  font-size:12px; white-space:nowrap; }
+.rl-status i { width:7px; height:7px; border-radius:50%; display:inline-block; }
+div[class*="st-key-open-case-"] button, div[class*="st-key-start-case-"] button { width:100%; }
 
-/* ---------- case header ---------- */
-.rl-card-head {{ background:var(--card); border:1px solid var(--line); border-radius:24px; padding:24px 28px 22px;
-                margin: 6px 0 16px; }}
-.rl-card-head .lane {{ display:inline-flex; align-items:center; gap:8px; font-size:13.5px; font-weight:600;
-                      color:var(--ink-2); }}
-.rl-card-head .lane i {{ width:10px; height:10px; border-radius:50%; }}
-.rl-card-head h2 {{ font-size:26px; font-weight:800; line-height:1.25; margin:8px 0 14px; padding:0; color:var(--ink);
-                   letter-spacing:-0.3px; }}
-.rl-card-head .rec {{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:14px; }}
-.rl-card-head .why {{ font-size:16px; line-height:1.6; max-width:85ch; color:var(--ink); }}
-.rl-card-head .home {{ font-size:14px; color:var(--ink-2); background:#F2F4F7; padding:6px 13px; border-radius:999px; }}
-.rl-card-head .home b {{ color:var(--ink); font-weight:600; }}
-.rl-compare {{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin:6px 0 12px; }}
-.rl-compare .who {{ font-size:13px; color:var(--ink-2); margin-right:6px; }}
-.rl-compare > div {{ display:flex; align-items:center; }}
+/* Case dossier. */
+.rl-card-head { background:#FBFCFA; border:1px solid var(--line); border-left:4px solid var(--lane);
+  border-radius:10px; padding:23px 27px; margin:6px 0 18px; }
+.rl-card-head h2 { color:var(--ink); font-family:Georgia,serif; font-size:29px;
+  font-weight:400; line-height:1.2; letter-spacing:-.025em; margin:8px 0 14px; padding:0; }
+.rl-card-head .rec { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px; }
+.rl-card-head .home { color:var(--muted); font-size:13px; }
+.rl-card-head .home b { color:var(--ink); font-weight:600; }
+.rl-card-head .why { color:var(--ink); font-size:14px; line-height:1.55; max-width:90ch; }
+.rl-compare { display:flex; gap:17px; flex-wrap:wrap; align-items:center; margin:8px 0 14px; }
+.rl-compare > div { display:flex; align-items:center; gap:7px; }
+.rl-compare .who { color:var(--muted); font-size:12px; font-weight:600; }
 
-/* ---------- progress + ledger ---------- */
-.rl-bar {{ display:flex; gap:3px; height:12px; margin:12px 0 10px; }}
-.rl-bar span {{ display:block; height:100%; border-radius:999px; min-width:6px; }}
-.rl-legend {{ display:flex; flex-wrap:wrap; gap:6px 16px; font-size:13.5px; color:var(--ink); }}
-.rl-legend i {{ width:9px; height:9px; border-radius:50%; display:inline-block; margin-right:6px; }}
-.rl-big {{ font-size:40px; font-weight:800; line-height:1; color:var(--ink); font-variant-numeric:tabular-nums;
-          letter-spacing:-0.5px; }}
-.rl-big small {{ font-size:15px; font-weight:400; color:var(--ink-2); margin-left:8px; letter-spacing:0; }}
-.rl-ledger > div {{ display:grid; grid-template-columns: 104px 1fr; align-items:center; gap:14px; padding:8px 0; }}
-.rl-ledger .v {{ font-size:22px; font-weight:800; font-variant-numeric:tabular-nums; color:var(--chart);
-                 background:var(--chart-soft); border-radius:14px; padding:8px 0 6px; text-align:center; }}
-.rl-ledger .l {{ font-size:14.5px; color:var(--ink); line-height:1.4; }}
-.rl-paper {{ background:#FFFFFF; border:1px solid var(--line); border-radius:20px; padding:36px 48px;
-             max-width:760px; margin-top:8px; }}
-.rl-paper h3 {{ font-size:22px; font-weight:800; margin:0 0 14px; padding:0; }}
-.rl-paper p {{ font-size:14.5px; line-height:1.6; margin:0 0 10px; white-space:pre-wrap; max-width:72ch; }}
+/* Review summary and proposal documents. */
+.rl-bar { display:flex; gap:2px; height:7px; margin:13px 0 11px; background:#E8EEEB;
+  border-radius:7px; overflow:hidden; }
+.rl-bar span { display:block; height:100%; min-width:3px; }
+.rl-legend { display:flex; flex-wrap:wrap; gap:5px 15px; color:var(--muted); font-size:12px; }
+.rl-legend i { display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:5px; }
+.rl-big { color:var(--ink); font-size:42px; line-height:1; font-weight:600;
+  font-variant-numeric:tabular-nums; letter-spacing:-.05em; }
+.rl-big small { color:var(--muted); font-size:13px; font-weight:400; margin-left:8px; letter-spacing:0; }
+.rl-ledger > div { display:grid; grid-template-columns:115px 1fr; align-items:baseline;
+  gap:16px; padding:9px 0; border-bottom:1px solid var(--line); }
+.rl-ledger > div:last-child { border-bottom:none; }
+.rl-ledger .v { color:var(--teal); font-size:27px; font-weight:600; font-variant-numeric:tabular-nums; }
+.rl-ledger .l { color:var(--ink); font-size:13px; line-height:1.45; }
+.rl-paper { max-width:770px; padding:34px 40px; margin-top:8px; background:#FFFFFF;
+  border:1px solid var(--line); border-radius:9px; box-shadow:0 8px 18px rgba(27,65,67,.05); }
+.rl-paper h3 { color:var(--ink); font-family:Georgia,serif; font-size:25px;
+  font-weight:400; margin:0 0 14px; padding:0; }
+.rl-paper p { color:var(--ink); font-size:14px; line-height:1.6; margin:0 0 10px;
+  white-space:pre-wrap; max-width:72ch; }
 
-mark {{ background:#FFE38F; color:inherit; padding:1px 3px; border-radius:5px; }}
-.rl-text {{ background:#F8F9FB !important; border:none !important; border-radius:14px !important; }}
+@media (max-width: 950px) {
+  .rl-hero { grid-template-columns:1fr; gap:23px; padding:30px 28px; }
+  .rl-hero-side { border-left:0; border-top:1px solid rgba(229,241,239,.19);
+    padding:20px 0 0; }
+  .rl-strip { grid-template-columns:minmax(0,2fr) minmax(0,1fr); }
+  .rl-hero.compact { flex-wrap:wrap; }
+}
+@media (max-width: 600px) {
+  .block-container { padding-left:1rem; padding-right:1rem; }
+  .rl-hero { padding:25px 22px; }
+  .rl-hero h1 { font-size:35px; }
+  .rl-hero.compact .meta { gap:10px; flex-wrap:wrap; }
+  .rl-strip { grid-template-columns:1fr; gap:8px; }
+  .rl-card-head { padding:20px; }
+  .rl-card-head h2 { font-size:24px; }
+  .rl-paper { padding:22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rl-strip, .stButton button, .stDownloadButton button { transition:none; }
+  .rl-strip:hover, .stButton button:hover, .stDownloadButton button:hover { transform:none; }
+}
+</style>
+"""
 
-@media (max-width: 900px) {{
-  .rl-hero {{ padding:26px 22px 40px; border-radius:22px; }}
-  .rl-hero h1 {{ font-size:25px; }}
-  .rl-strip {{ grid-template-columns: 1fr; gap:10px; }}
-}}
-@media (prefers-reduced-motion: no-preference) {{
-  .rl-lights {{ animation: rl-run 6s linear infinite; }}
-  @keyframes rl-run {{ from {{ background-position: 0 50%; }} to {{ background-position: 34px 50%; }} }}
-}}
+
+DARK_CSS = """
+<style>
+:root {
+  --ink:#E6EFEC; --muted:#A9BFBD; --line:#365159; --deep:#1C414A;
+  --teal:#7CC8C1; --teal-soft:#203A3D; --sand:#101C21; --gold:#D9AD72;
+  --paper:#1B2C32; --red:#E28C80;
+  color-scheme:dark;
+}
+html, body, .stApp, [data-testid="stAppViewContainer"] {
+  background:var(--sand) !important; color:var(--ink) !important;
+}
+[data-testid="stHeader"] { background:var(--sand) !important; }
+[data-testid="stExpandSidebarButton"], [data-testid="stExpandSidebarButton"] span,
+[data-testid="stCollapseSidebarButton"], [data-testid="stCollapseSidebarButton"] span {
+  color:var(--ink) !important;
+}
+[data-testid="stSidebar"] { background:#15282E !important; border-color:var(--line) !important; }
+[data-testid="stSidebar"] *, [data-testid="stMarkdownContainer"],
+[data-testid="stWidgetLabel"], [data-testid="stCaptionContainer"] { color:var(--ink); }
+[data-testid="stSidebar"] [data-testid="stExpander"] details {
+  background:#1A2E35 !important; border-color:#4B666C !important;
+}
+[data-testid="stSidebar"] [data-testid="stExpander"] summary {
+  background:#233D45 !important; color:var(--ink) !important;
+}
+[data-testid="stSidebar"] [data-testid="stExpander"] summary:hover {
+  background:#2C4B53 !important;
+}
+[data-testid="stSidebar"] [data-testid="stExpander"] summary * { color:var(--ink) !important; }
+[data-testid="stSidebar"] [data-testid="stExpanderDetails"] {
+  background:#1A2E35 !important; border-color:#4B666C !important;
+}
+[data-testid="stSidebar"] .stMarkdown code {
+  background:#2D4750 !important; color:#E6EFEC !important;
+  border:1px solid #4B666C !important;
+}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+  opacity:1 !important; color:#B7C9C7 !important;
+}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] * {
+  color:#B7C9C7 !important;
+}
+[data-testid="stSidebar"] [data-testid="stSpinner"] *,
+[data-testid="stSidebar"] [data-testid="stSpinner"] svg {
+  color:var(--ink) !important;
+}
+[data-testid="stSidebar"] [data-testid="stSpinnerIcon"] {
+  border-top-color:var(--teal) !important;
+  border-right-color:rgba(124,200,193,.25) !important;
+  border-bottom-color:rgba(124,200,193,.25) !important;
+  border-left-color:rgba(124,200,193,.25) !important;
+}
+[data-testid="stFileUploaderDropzone"] {
+  background:#20353C !important; border-color:var(--line) !important;
+}
+[data-testid="stFileUploaderDropzone"] button {
+  background:#2A434A !important; color:var(--ink) !important; border-color:var(--line) !important;
+}
+[data-testid="stFileUploaderDropzone"] span, [data-testid="stFileUploaderDropzone"] p {
+  color:var(--muted) !important;
+}
+[data-testid="stCaptionContainer"] { opacity:1 !important; }
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] * { color:var(--muted) !important; }
+[data-testid="stExpander"] details, [data-testid="stExpander"] summary,
+[data-testid="stExpanderDetails"] {
+  background:var(--paper) !important; border-color:var(--line) !important;
+}
+[data-testid="stExpander"] summary:hover { background:#263F46 !important; }
+[data-testid="stExpander"] summary, [data-testid="stExpander"] summary * {
+  color:var(--ink) !important;
+}
+div[role="tablist"] { border-color:var(--line) !important; }
+[data-testid="stTab"][aria-selected="true"] p { color:var(--ink) !important; }
+.rl-hero { background:#1C414A; border-color:#31545C; box-shadow:0 14px 30px rgba(0,0,0,.18); }
+.rl-hero h1, .rl-hero .meta b { color:#F6F8F5; }
+.rl-hero p { color:#C9DBD8; }
+.rl-starter, .rl-strip, .rl-card-head, .rl-paper {
+  background:var(--paper); border-color:var(--line);
+}
+.rl-starter, .rl-strip, .rl-card-head { border-left-color:var(--lane); }
+.rl-strip:hover { border-color:#6FA5A5; border-left-color:var(--lane);
+  box-shadow:0 6px 18px rgba(0,0,0,.22); }
+.rl-strip.is-open { background:#233A40; }
+.rl-act { color:#F1CEA0; background:#3B332B; border-color:#70563B; }
+.rl-act b { color:#E0B67E; }
+.rl-act.mand { color:#F0B5AA; background:#3E2D2C; border-color:#76514B; }
+.rl-act.mand b { color:#F0B5AA; }
+.rl-text { background:#203238 !important; border-color:var(--line) !important; }
+mark { color:#18262B !important; background:#E5BF7D !important; }
+.rl-bar { background:#344B50; }
+.rl-ledger .v { color:#8DD0C9; }
+.rl-paper { box-shadow:0 8px 18px rgba(0,0,0,.16); }
+.rl-paper h3, .rl-paper p { color:var(--ink); }
+.st-key-ai-panel, .st-key-decision-panel, .st-key-overview-progress,
+.st-key-overview-matrix, .st-key-overview-trust, .st-key-structure-ledger,
+div[class*="st-key-place-"], div[class*="st-key-draft-hit-"],
+[data-testid="stVerticalBlockBorderWrapper"] {
+  background:var(--paper) !important; border-color:var(--line) !important;
+}
+.st-key-ai-panel { border-top-color:var(--teal) !important; }
+.st-key-decision-panel { border-top-color:var(--gold) !important; }
+.stButton button, .stDownloadButton button, [data-testid="stFormSubmitButton"] button,
+[data-testid="stPopover"] button {
+  background:#24383F !important; color:var(--ink) !important; border-color:var(--line) !important;
+}
+.stButton button:hover, .stDownloadButton button:hover,
+[data-testid="stFormSubmitButton"] button:hover { background:#2C474E !important; border-color:#6FA5A5 !important; }
+button[data-testid="stBaseButton-primary"]:not(:disabled),
+button[data-testid="stBaseButton-primaryFormSubmit"]:not(:disabled) {
+  background:#6FB7B2 !important; color:#10252B !important;
+  border-color:#6FB7B2 !important; }
+[data-testid="stBaseButton-primary"] *,
+[data-testid="stBaseButton-primaryFormSubmit"] * { color:#10252B !important; }
+button[data-testid="stBaseButton-primary"]:not(:disabled):hover,
+button[data-testid="stBaseButton-primaryFormSubmit"]:not(:disabled):hover {
+  background:#91D0C9 !important;
+}
+.stButton button:disabled, .stDownloadButton button:disabled,
+[data-testid="stFormSubmitButton"] button:disabled {
+  background:#1C2D33 !important; color:#7D9796 !important;
+  border-color:#31474E !important; cursor:not-allowed;
+}
+input, textarea, [data-testid="stTextInputRootElement"],
+[data-testid="stTextArea"] > div, .react-aria-ComboBox [role="group"],
+.react-aria-ComboBox button, [data-baseweb="select"] > div, [data-baseweb="base-input"] {
+  background:#23383F !important; color:var(--ink) !important; border-color:var(--line) !important;
+}
+input::placeholder, textarea::placeholder { color:#9EB6B4 !important; opacity:1; }
+[data-baseweb="select"] *, [data-baseweb="radio"] *, [data-baseweb="checkbox"] * {
+  color:var(--ink) !important;
+}
+[data-baseweb="popover"], [data-baseweb="menu"], [role="listbox"] {
+  background:#23383F !important; color:var(--ink) !important;
+}
+[role="listbox"] [role="option"], [role="listbox"] [role="option"] * {
+  color:var(--ink) !important;
+}
+[role="listbox"] [role="option"][data-focused="true"],
+[role="listbox"] [role="option"]:hover { background:#365159 !important; }
+[data-testid="stAlertContainer"], [data-testid^="stAlertContent"] {
+  background:#263B40 !important; color:var(--ink) !important;
+}
+[data-testid="stAlertContentSuccess"] { background:#234139 !important; }
+[data-testid="stAlertContentWarning"] { background:#453A2D !important; }
+[data-testid="stAlertContentError"] { background:#492F32 !important; }
+[data-testid^="stAlertContent"] * { color:var(--ink) !important; }
+[data-testid="stForm"] { background:var(--paper) !important; border-color:var(--line) !important; }
+.st-key-decision-panel [data-testid="stForm"] { background:transparent !important; border:0 !important; }
+[data-testid="stMetricDelta"] { background:#24443F !important; color:#A4E2CA !important; }
+[data-testid="stMetricDelta"]:has([data-testid="stMetricDeltaIcon-Down"]) {
+  background:#4A3034 !important; color:#F2B2AA !important;
+}
+[data-testid="stMetricDelta"] * { color:inherit !important; }
+[data-testid="stCode"] pre, [data-testid="stCode"] pre > div {
+  background:#203238 !important; color:var(--ink) !important;
+}
+[data-testid="stCode"] pre { border:1px solid var(--line) !important; }
+[data-testid="stCode"] code, [data-testid="stCode"] code span {
+  color:var(--ink) !important;
+}
+[data-testid="stJson"] .react-json-view {
+  background:#203238 !important; color:var(--ink) !important;
+  border:1px solid var(--line) !important; border-radius:7px;
+  padding:10px 12px;
+}
+[data-testid="stJson"] .react-json-view * { color:var(--ink) !important; }
+[data-testid="stElementToolbarButtonContainer"] {
+  background:#253C43 !important; color:var(--ink) !important;
+  border:1px solid var(--line) !important;
+}
+[data-testid="stElementToolbarButtonContainer"] button,
+[data-testid="stElementToolbarButtonContainer"] svg { color:var(--ink) !important; }
+/* Dataframe is inverted above; pre-invert its toolbar so the result stays dark. */
+[data-testid="stDataFrame"] [data-testid="stElementToolbarButtonContainer"] {
+  background:#F1F4F0 !important; color:#1D333A !important;
+  border:1px solid #DDE6E1 !important;
+}
+[data-testid="stDataFrame"] [data-testid="stElementToolbarButtonContainer"] button,
+[data-testid="stDataFrame"] [data-testid="stElementToolbarButtonContainer"] svg {
+  color:#1D333A !important;
+}
+[data-testid="stDataFrame"] [data-testid="search-input"] {
+  background:#F1F4F0 !important; color:#1D333A !important;
+  border-color:#DDE6E1 !important;
+}
+[data-testid="stDataFrameColumnVisibilityMenu"] {
+  background:#24383F !important; color:var(--ink) !important;
+  border:1px solid var(--line) !important;
+}
+[data-testid="stDataFrameColumnVisibilityMenu"] label,
+[data-testid="stDataFrameColumnVisibilityMenu"] label * {
+  color:var(--ink) !important;
+}
+[data-testid="stDataFrameColumnVisibilityMenu"] label:hover {
+  background:#2C474E !important;
+}
+[data-testid="stFullScreenFrame"] { background:var(--sand) !important; }
+.vg-tooltip, .vg-tooltip * {
+  background:#24383F !important; color:var(--ink) !important;
+  border-color:var(--line) !important;
+}
+[data-testid="stPopoverBody"], [data-testid="stTooltipContent"] {
+  background:#24383F !important; color:var(--ink) !important;
+  border:1px solid var(--line) !important;
+}
+[data-testid="stPopoverBody"] *, [data-testid="stTooltipContent"] * {
+  color:var(--ink) !important;
+}
+[data-testid="stTooltipIcon"] button { color:var(--muted) !important; }
+[data-testid="stTooltipIcon"] svg { stroke:var(--muted) !important; }
+[data-testid="stDataFrame"] { filter:invert(.88) hue-rotate(180deg); }
 </style>
 """
 
 
 def sign_array(lane_counts: Counter, n_articles: int, n_docs: int, compact: bool = False) -> str:
-    """The header: one sentence that carries the counts, on a night-apron panel with taxiway edge lights.
-    compact: a slim bar for working tabs, so the case stays near the top of the screen."""
-    d, r = lane_counts.get("definitions", 0), lane_counts.get("requirements", 0)
-    o, ref = lane_counts.get("obligations", 0), lane_counts.get("references", 0)
-    if compact:
-        return ('<div class="rl-hero compact"><div class="brand"><i></i>RegLens <span>for GCAA regulation review'
-                '</span></div><div class="chips">'
-                f'<span class="pill rep">{d:,} definitions</span><span class="pill rep">{r:,} requirements</span>'
-                f'<span class="pill con">{o:,} shall / should</span><span class="pill old">{ref:,} old references'
-                '</span></div><div class="rl-lights" aria-hidden="true"></div></div>')
-    return (
-        '<div class="rl-hero">'
-        '<div class="brand"><i></i>RegLens <span>for GCAA regulation review</span></div>'
-        f'<h1>In {n_docs} regulations, <span class="pill rep">{d:,} definitions</span> repeat CAR-DEF, '
-        f'<span class="pill rep">{r:,} requirements</span> appear more than once, and '
-        f'<span class="pill con">{o:,} rules</span> say ‘shall’ in one Part and ‘should’ in another.</h1>'
-        f'<p>RegLens read {n_articles:,} articles and recommends one fix per case, citing the regulation and '
-        f'article. Every quote is matched word for word against its PDF; {ref} outdated references are flagged too. '
-        'The expert decides. Official text is never changed.</p>'
-        '<div class="rl-lights" aria-hidden="true"></div>'
-        '</div>'
+    """A compact briefing header with the four review lanes and corpus scope."""
+    definitions = lane_counts.get("definitions", 0)
+    requirements = lane_counts.get("requirements", 0)
+    obligations = lane_counts.get("obligations", 0)
+    references = lane_counts.get("references", 0)
+    total = definitions + requirements + obligations + references
+    brand = (
+        '<div class="brand"><span class="brandmark" aria-hidden="true">'
+        '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">'
+        '<path d="M8 1.5h8l3.5 21h-15L8 1.5Z" fill="#173A43"/>'
+        '<path d="M12 4v2m0 3v2m0 3v2m0 3v1" stroke="#D5AD72" '
+        'stroke-width="1.5" stroke-linecap="round"/>'
+        '<path d="M6 19h2.5m7 0H18" stroke="#D5AD72" stroke-width="1.2"/>'
+        '</svg></span>RegLens <span>/ regulatory review</span></div>'
     )
+    if compact:
+        return (
+            '<div class="rl-hero compact">' + brand
+            + '<div class="meta">'
+            f'<span><b>{total:,}</b> review cases</span>'
+            f'<span><b>{n_docs:,}</b> loaded regulations</span>'
+            f'<span><b>{n_articles:,}</b> source entries</span>'
+            '</div></div>'
+        )
+    return (
+        '<div class="rl-hero"><div class="rl-hero-main">'
+        '<div class="eyebrow">UAE civil aviation / review workbench</div>'
+        + brand
+        + '<h1>Review the rules <em>in context.</em></h1>'
+        '<p>Compare the wording, follow the affected articles and prepare a proposal. '
+        'Each case points back to its loaded source text and recorded PDF page. '
+        'Official regulations stay untouched.</p></div>'
+        '<div class="rl-hero-side">'
+        f'<div class="rl-hero-total"><strong>{total:,}</strong><span>cases to examine</span></div>'
+        '<div class="rl-hero-metrics">'
+        f'<div><b>{definitions:,}</b><span>definition cases</span></div>'
+        f'<div><b>{requirements:,}</b><span>repeated requirements</span></div>'
+        f'<div><b>{obligations:,}</b><span>obligation differences</span></div>'
+        f'<div><b>{references:,}</b><span>references to check</span></div>'
+        '</div>'
+        f'<div class="rl-hero-scope">{n_articles:,} source entries across {n_docs:,} loaded regulations</div>'
+        '</div></div>'
+    )
+
 
 
 def action_sign(action: str, mandatory: bool = False) -> str:
@@ -247,7 +530,7 @@ def strip(case: dict, status: str, is_open: bool = False) -> str:
     if len(places) > 3:
         codes += f"<span>and {len(places) - 3} more</span>"
     return (
-        f'<div class="rl-strip{" is-open" if is_open else ""}">'
+        f'<div class="rl-strip{" is-open" if is_open else ""}" style="--lane:{color}">'
         f'<div><div class="lane"><i style="background:{color}"></i>{e(lane_name)}</div>'
         f'<div class="t">{e(case.get("title") or case.get("id"))}</div>'
         f'<div class="s">{e(case.get("label", ""))}</div></div>'
@@ -258,11 +541,26 @@ def strip(case: dict, status: str, is_open: bool = False) -> str:
     )
 
 
+def starter(case: dict) -> str:
+    """Short entry point for the overview; details live in the case dossier."""
+    color, lane_name = LANES.get(case.get("lane"), LANES["other"])
+    places = len(case.get("places") or [])
+    place_label = f"{places} place{'s' if places != 1 else ''}"
+    return (
+        f'<div class="rl-starter" style="--lane:{color}">'
+        f'<div class="lane"><i style="background:{color}"></i>{e(lane_name)}</div>'
+        f'<div class="t">{e(case.get("title") or case.get("id"))}</div>'
+        f'<div class="foot">{action_sign(case.get("action"), case.get("lane") == "obligations")}'
+        f'<span>{place_label}</span></div></div>'
+    )
+
+
 def card_head(case: dict, home_label: str) -> str:
     color, lane_name = LANES.get(case.get("lane"), LANES["other"])
     n = len(case.get("places") or [])
     return (
-        f'<div class="rl-card-head"><div class="lane"><i style="background:{color}"></i>{e(lane_name)}: '
+        f'<div class="rl-card-head" style="--lane:{color}"><div class="lane">'
+        f'<i style="background:{color}"></i>{e(lane_name)}: '
         f'{e(case.get("label", ""))}, in {n} place{"s" if n != 1 else ""}</div>'
         f'<h2>{e(case.get("title") or case.get("id"))}</h2>'
         f'<div class="rec">{action_sign(case.get("action"), case.get("lane") == "obligations")}'
@@ -309,7 +607,7 @@ def progress(status_counts: Counter, total: int) -> str:
         for s in order if status_counts.get(s, 0))
     legend = "".join(f'<span><i style="background:{STATUS[s][0]}"></i>{STATUS[s][1]} {status_counts.get(s, 0):,}</span>'
                      for s in order)
-    return (f'<div class="rl-big">{decided:,}<small>of {total:,} cases decided by the expert</small></div>'
+    return (f'<div class="rl-big">{decided:,}<small>of {total:,} cases with a recorded decision</small></div>'
             f'<div class="rl-bar" role="img" aria-label="{decided} of {total} decided">{bar}</div>'
             f'<div class="rl-legend">{legend}</div>')
 
@@ -319,7 +617,7 @@ def ledger(items: list[tuple[str, str]]) -> str:
         f'<div><div class="v">{e(v)}</div><div class="l">{e(label)}</div></div>' for v, label in items) + '</div>'
 
 
-def pair_matrix(cases: list[dict]):
+def pair_matrix(cases: list[dict], dark: bool = False):
     """Altair heatmap: how many cases link each pair of documents (lower triangle, diagonal = within one)."""
     import altair as alt
     import pandas as pd
@@ -352,17 +650,22 @@ def pair_matrix(cases: list[dict]):
         y=alt.Y("row:N", sort=present, title=None, axis=alt.Axis(labelPadding=8)),
         tooltip=[alt.Tooltip("tip:N", title="Repeated or conflicting")],
     )
-    cells = base.mark_rect(cornerRadius=10, stroke="#FFFFFF", strokeWidth=4).encode(
+    cells = base.mark_rect(cornerRadius=5, stroke="#1B2C32" if dark else "#FFFFFF", strokeWidth=4).encode(
         color=alt.condition(
             alt.datum.cases > 0,
-            alt.Color("cases:Q", scale=alt.Scale(range=["#CCE0F7", "#0E3D7E"], domain=[1, vmax], type="sqrt"),
+            alt.Color("cases:Q", scale=alt.Scale(range=["#355B60", "#82CAC2"] if dark
+                                                    else ["#DDEAE6", "#1D5A67"],
+                                                 domain=[1, vmax], type="sqrt"),
                       legend=None),
-            alt.value("#F2F4F7")),
+            alt.value("#283E44" if dark else "#EFF3F0")),
     )
-    labels = base.mark_text(fontSize=15, fontWeight=700, font="Overpass").encode(
+    labels = base.mark_text(fontSize=15, fontWeight=600, font="Segoe UI").encode(
         text=alt.condition(alt.datum.cases > 0, alt.Text("cases:Q"), alt.value("")),
-        color=alt.condition(alt.datum.cases > vmax * 0.35, alt.value("#FFFFFF"), alt.value(INK)),
+        color=alt.condition(alt.datum.cases > vmax * 0.35,
+                            alt.value("#10252B" if dark else "#FFFFFF"),
+                            alt.value("#E6EFEC" if dark else INK)),
     )
     return (cells + labels).properties(height=330).configure_view(stroke=None).configure_axis(
-        domain=False, ticks=False, labelFont="Overpass", labelFontSize=13, labelColor=INK,
+        domain=False, ticks=False, labelFont="Segoe UI", labelFontSize=13,
+        labelColor="#E6EFEC" if dark else INK,
         labelFontWeight=600).configure(background="transparent")
