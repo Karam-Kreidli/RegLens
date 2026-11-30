@@ -225,57 +225,123 @@ def _post(url: str, payload: dict, key: str, timeout: float) -> dict:
         return json.loads(response.read().decode("utf-8"))
 
 
-def _server_error(exc: urllib.error.HTTPError, key: str) -> RuntimeError:
-    """Report a bounded server explanation without exposing the configured key."""
-    try:
-        body = exc.read(2048).decode("utf-8", errors="replace")
-        parsed = json.loads(body)
-        detail = parsed.get("error", parsed) if isinstance(parsed, dict) else body
-        if isinstance(detail, dict):
-            detail = detail.get("message") or detail.get("type") or ""
-        detail = " ".join(str(detail).split())
-    except (OSError, ValueError):
-        detail = ""
-    finally:
-        exc.close()
-    if key:
-        detail = detail.replace(key, "[redacted]")
-    return RuntimeError(f"Model server returned HTTP {exc.code}"
-                        + (f": {detail[:300]}" if detail else " (no explanation supplied)"))
+_SERVER_INFO: dict = {}
+
+
+def _server_models(base: str, key: str, timeout: float) -> list[dict]:
+    if base not in _SERVER_INFO:
+        request = urllib.request.Request(f"{base}/models",
+                                         headers={"Authorization": f"Bearer {key}"} if key else {})
+        with urllib.request.urlopen(request, timeout=min(timeout, 15)) as response:
+            _SERVER_INFO[base] = json.loads(response.read().decode("utf-8")).get("data") or []
+    return _SERVER_INFO[base]
 
 
 def _served_model(base: str, key: str, timeout: float) -> str:
-    request = urllib.request.Request(f"{base}/models",
-                                     headers={"Authorization": f"Bearer {key}"} if key else {})
-    with urllib.request.urlopen(request, timeout=min(timeout, 15)) as response:
-        models = json.loads(response.read().decode("utf-8")).get("data") or []
+    models = _server_models(base, key, timeout)
     if not models:
         raise ValueError(f"no model served at {base}")
     return models[0]["id"]
 
 
+def _server_context(base: str, key: str, timeout: float, model: str) -> int | None:
+    """vLLM lists max_model_len for each served model; use it instead of guessing the context size."""
+    try:
+        models = _server_models(base, key, timeout)
+    except Exception:  # noqa: BLE001
+        return None
+    for m in models:
+        if not model or m.get("id") == model:
+            n = m.get("max_model_len")
+            return int(n) if isinstance(n, int) and n > 0 else None
+    return None
+
+
+def _int_setting(name: str, default: int) -> int:
+    try:
+        return int(_setting(name) or default)
+    except ValueError:
+        return default
+
+
+def _estimate_tokens(messages: list[dict]) -> int:
+    """Rough token count for planning only (regulation English ≈ 3.3 characters per token, plus overhead)."""
+    return int(sum(len(m.get("content") or "") for m in messages) / 3.3) + 40 * len(messages)
+
+
+def _answer_budget(messages: list[dict], server_context: int | None = None) -> int:
+    """Leave room for the prompt inside the model's context: the server's own max_model_len when it
+    reports one, else REGLENS_LLM_CONTEXT (default 8,192)."""
+    context = server_context or _int_setting("REGLENS_LLM_CONTEXT", 8192)
+    wanted = _int_setting("REGLENS_LLM_MAX_TOKENS", 1800)
+    return max(256, min(wanted, context - _estimate_tokens(messages) - 256))
+
+
+def _http_error_text(exc: urllib.error.HTTPError) -> str:
+    try:
+        body = exc.read().decode("utf-8", "replace")
+    except Exception:  # noqa: BLE001
+        return str(exc)
+    try:
+        err = json.loads(body)
+        msg = err.get("message") or err.get("error") or body
+        if isinstance(msg, dict):
+            msg = msg.get("message") or json.dumps(msg)
+        return str(msg)
+    except ValueError:
+        return body[:500]
+
+
+def _fit_after_overflow(text: str) -> int | None:
+    """vLLM explains an overflow, e.g. 'maximum context length is 8192 tokens ... your prompt contains at least
+    5693 input tokens' or '(6500 in the messages, 2500 in the completion)'. Return an answer budget that fits."""
+    low = text.lower()
+    if "context length" not in low and "too long" not in low and "maximum" not in low:
+        return None
+    limit = re.search(r"maximum context length is (\d+)", low)
+    prompt = (re.search(r"(\d+) input tokens", low) or re.search(r"\((\d+) in the messages", low)
+              or re.search(r"prompt (?:contains|has) (?:at least )?(\d+)", low))
+    if not (limit and prompt):
+        return None
+    room = int(limit.group(1)) - int(prompt.group(1)) - 64
+    return room if room >= 300 else 0
+
+
 def _call_endpoint(messages: list[dict]) -> tuple[str, str]:
-    """One chat completion on an OpenAI-compatible endpoint (vLLM, Ollama, LM Studio)."""
+    """One chat completion on an OpenAI-compatible endpoint (vLLM, Ollama, LM Studio).
+
+    400s are handled by cause: an over-long request is retried with an answer budget that fits the
+    model's context; a server that rejects JSON mode or template options is retried without them.
+    Any other failure raises with the server's own message, so the app can show it."""
     base, model, key, timeout = _endpoint()
     model = model or _served_model(base, key, timeout)
-    payload = {"model": model, "messages": messages, "temperature": 0, "max_tokens": 2500,
+    context = None if _setting("REGLENS_LLM_CONTEXT") else _server_context(base, key, timeout, model)
+    payload = {"model": model, "messages": messages, "temperature": 0,
+               "max_tokens": _answer_budget(messages, context),
                "response_format": {"type": "json_object"}}
     if _setting("REGLENS_LLM_THINKING").lower() not in {"on", "1", "true", "yes"}:
         payload["chat_template_kwargs"] = {"enable_thinking": False}  # Qwen 3.x on vLLM; ignored elsewhere
-    try:
-        data = _post(f"{base}/chat/completions", payload, key, timeout)
-    except urllib.error.HTTPError as exc:
-        if exc.code not in (400, 422):
-            raise _server_error(exc, key) from exc
-        # some servers reject JSON mode or template options: retry with the plain request
-        exc.close()
-        payload.pop("response_format", None)
-        payload.pop("chat_template_kwargs", None)
+    last = ""
+    for _attempt in range(3):
         try:
             data = _post(f"{base}/chat/completions", payload, key, timeout)
-        except urllib.error.HTTPError as retry_exc:
-            raise _server_error(retry_exc, key) from retry_exc
-    return data.get("model") or model, data["choices"][0]["message"].get("content") or ""
+            return data.get("model") or model, data["choices"][0]["message"].get("content") or ""
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (400, 413, 422):
+                raise
+            last = _http_error_text(exc)
+            room = _fit_after_overflow(last)
+            if room == 0:
+                raise ValueError(f"this case is too long for the model's context window ({last})") from None
+            if room:
+                payload["max_tokens"] = min(payload["max_tokens"], room)
+                continue
+            if "response_format" in payload or "chat_template_kwargs" in payload:
+                payload.pop("response_format", None)
+                payload.pop("chat_template_kwargs", None)
+                continue
+            raise ValueError(f"the model server refused the request: {last}") from None
+    raise ValueError(f"the model server refused the request: {last}")
 
 
 def _call_model(prompt: str, retry_note: str = "") -> tuple[str, str]:
@@ -447,6 +513,7 @@ def ping() -> dict:
         name, raw = _call_endpoint([{"role": "system", "content": _SYSTEM},
                                     {"role": "user", "content": 'Return {"ok": true} as JSON.'}])
         return {"ok": bool(_parse_json(raw).get("ok")), "model": name, "endpoint": base,
+                "context_tokens": _server_context(base, key, timeout, model or name),
                 "seconds": round(time.perf_counter() - started, 2)}
     except Exception as exc:
         return {"ok": False, "endpoint": base, "model": model, "error": f"{type(exc).__name__}: {exc}",

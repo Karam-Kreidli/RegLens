@@ -128,9 +128,10 @@ import threading
 class _FakeServer:
     """Minimal OpenAI-compatible server: GET /v1/models, POST /v1/chat/completions."""
 
-    def __init__(self, replies, reject_json_mode=False, reject_all=False):
+    def __init__(self, replies, reject_json_mode=False, overflow_above=None, always_400=None):
         self.replies, self.requests, self.authorizations, self.reject = list(replies), [], [], reject_json_mode
-        self.reject_all = reject_all
+        self.overflow_above, self.always_400 = overflow_above, always_400
+        self.max_model_len = 8192
         outer = self
 
         class Handler(http.server.BaseHTTPRequestHandler):
@@ -146,14 +147,20 @@ class _FakeServer:
                 self.wfile.write(data)
 
             def do_GET(self):
-                self._send(200, {"data": [{"id": "fake-qwen"}]})
+                self._send(200, {"data": [{"id": "fake-qwen", "max_model_len": outer.max_model_len}]})
 
             def do_POST(self):
                 body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
                 outer.requests.append(body)
                 outer.authorizations.append(self.headers.get("Authorization"))
-                if outer.reject_all:
-                    return self._send(400, {"error": {"message": "Maximum context length exceeded"}})
+                if outer.always_400:
+                    return self._send(400, {"object": "error", "message": outer.always_400, "code": 400})
+                if outer.overflow_above and body.get("max_tokens", 0) > outer.overflow_above:
+                    prompt = 8192 - outer.overflow_above
+                    return self._send(400, {"object": "error", "type": "BadRequestError", "code": 400, "message":
+                        f"This model's maximum context length is 8192 tokens. However, you requested "
+                        f"{body['max_tokens']} output tokens and your prompt contains at least {prompt} input "
+                        f"tokens, for a total of at least {prompt + body['max_tokens']} tokens."})
                 if outer.reject and "response_format" in body:
                     return self._send(400, {"error": "response_format not supported"})
                 content = outer.replies.pop(0) if outer.replies else "{}"
@@ -174,6 +181,7 @@ class EndpointTests(DraftTests):
         return patch.object(ai_assist, "_setting", side_effect=lambda name: values.get(name, ""))
 
     def _serve(self, replies, **kw):
+        ai_assist._SERVER_INFO.clear()
         server = _FakeServer(replies, **kw)
         self.addCleanup(server.close)
         return server
@@ -204,6 +212,42 @@ class EndpointTests(DraftTests):
             changed = ai_assist.draft_case(case, self.articles)
         self.assertEqual(changed["mode"], "api")
         self.assertEqual(server.requests[1]["model"], "another-served-alias")
+
+    def test_context_overflow_retries_with_a_budget_that_fits(self):
+        case = self.cases[0]
+        server = self._serve([self._fake(case)], overflow_above=900)
+        with self._settings(server.url):
+            got = ai_assist.draft_case(case, self.articles)
+        self.assertEqual(got["mode"], "api")
+        self.assertGreater(server.requests[0]["max_tokens"], 900)       # first try overflowed
+        self.assertLessEqual(server.requests[-1]["max_tokens"], 900 - 64)  # retried inside the context
+        self.assertIn("response_format", server.requests[-1])           # JSON mode kept
+
+    def test_budget_leaves_room_for_a_long_prompt(self):
+        long = [{"role": "user", "content": "x" * 20000}]
+        with patch.object(ai_assist, "_setting", side_effect=lambda n: ""):
+            self.assertLessEqual(ai_assist._estimate_tokens(long) + ai_assist._answer_budget(long), 8192)
+            self.assertEqual(ai_assist._answer_budget([{"role": "user", "content": "short"}]), 1800)
+
+    def test_budget_follows_the_servers_own_context(self):
+        case = self.cases[0]
+        server = self._serve([self._fake(case)])
+        server.max_model_len = 4096
+        ai_assist._SERVER_INFO.clear()
+        with self._settings(server.url):
+            ai_assist.draft_case(case, self.articles)
+        sent = server.requests[0]
+        est = ai_assist._estimate_tokens(sent["messages"])
+        self.assertLessEqual(est + sent["max_tokens"], 4096)
+
+    def test_other_400_shows_the_server_message(self):
+        case = self.cases[0]
+        server = self._serve([], always_400="Unknown chat template argument")
+        with self._settings(server.url):
+            got = ai_assist.draft_case(case, self.articles)
+        self.assertEqual(got["mode"], "error")
+        self.assertIn("Unknown chat template argument", got["error"])
+        self.assertTrue(got.get("prompt"))
 
     def test_retry_once_on_invalid_answer(self):
         case = self.cases[1]
