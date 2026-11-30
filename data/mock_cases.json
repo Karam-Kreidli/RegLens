@@ -1,0 +1,144 @@
+[
+ {
+  "id": "case:definitions:apron",
+  "lane": "definitions",
+  "title": "'apron' is defined in CAR-BR and in CAR-DEF",
+  "label": "Same meaning, different words",
+  "places": [
+   {
+    "article_id": "CAR-DEF|Apron (APN)",
+    "quote": "A defined area, on a land aerodrome, intended to accommodate aircraft for purposes of loading or unloading passengers, mail or cargo, fuelling, parking or maintenance.",
+    "page": 20,
+    "role": "home"
+   },
+   {
+    "article_id": "CAR-BR|3",
+    "quote": "(18) ‘apron’ means a defined area of an aerodrome intended to accommo date aircraft for\npurposes of loading or unloading passengers, baggage, mail or cargo, fuelling, parking or\nmaintenance;",
+    "page": 5,
+    "role": "copy"
+   }
+  ],
+  "action": "cross_reference",
+  "home": "CAR-DEF|Apron (APN)",
+  "reason": "CAR-BR Art. 3(18) defines 'apron' with the same meaning as CAR-DEF 'Apron (APN)' (CAR-BR adds 'baggage'); keep one definition in CAR-DEF and refer to it from CAR-BR.",
+  "impact": [],
+  "finding_ids": [
+   "duplicate_definition:CAR-BR|3+CAR-DEF|Apron (APN)"
+  ],
+  "extra": {
+   "similarity": 0.83,
+   "term": "apron"
+  }
+ },
+ {
+  "id": "case:definitions:apronmanagementservice",
+  "lane": "definitions",
+  "title": "'apron management service' is defined in CAR-BR and in CAR-DEF",
+  "label": "Same wording",
+  "places": [
+   {
+    "article_id": "CAR-DEF|Apron management service",
+    "quote": "A service provided to regulate the activities and the movement of aircraft and vehicles on an apron.",
+    "page": 21,
+    "role": "home"
+   },
+   {
+    "article_id": "CAR-BR|3",
+    "quote": "(19) ‘apron management service (AMS)’ means a service provided to regulate the activities and\nthe movement of aircraft and vehicles on an apron;",
+    "page": 5,
+    "role": "copy"
+   }
+  ],
+  "action": "cross_reference",
+  "home": "CAR-DEF|Apron management service",
+  "reason": "CAR-BR Art. 3(19) repeats the CAR-DEF definition of 'Apron management service' word for word; refer to CAR-DEF instead of repeating it.",
+  "impact": [],
+  "finding_ids": [
+   "duplicate_definition:CAR-BR|3+CAR-DEF|Apron management service"
+  ],
+  "extra": {
+   "similarity": 0.95,
+   "term": "apron management service (AMS)"
+  }
+ },
+ {
+  "id": "case:obligations:CAR-AGA-PART-ADR|CS ADR-DSN.M.750+CAR-AGA-PART-VFI|CS VPT-DSN.C.340",
+  "lane": "obligations",
+  "title": "Floodlight location: 'shall' for aerodrome aprons, 'should' for VCA stands",
+  "label": "Contradicts (shall vs should)",
+  "places": [
+   {
+    "article_id": "CAR-AGA-PART-ADR|CS ADR-DSN.M.750",
+    "quote": "(c) Location: Apron floodlights shall be located so as to provide adequate illumination on all apron\nservice areas, with a minimum of glare to pilots of aircraft in flight and on the ground,\naerodrome and apron controllers, and personnel on the apron.",
+    "page": 699,
+    "role": "home"
+   },
+   {
+    "article_id": "CAR-AGA-PART-VFI|CS VPT-DSN.C.340",
+    "quote": "(c) Location:\nVCA stand floodlights should be located so as to provide adequate illumination, with a minimum of glare to the pilot of a VCA in flight and on\nthe ground, and to personnel on the stand.",
+    "page": 293,
+    "role": "variant"
+   }
+  ],
+  "action": "harmonize_wording",
+  "home": "CAR-AGA-PART-ADR|CS ADR-DSN.M.750",
+  "reason": "CAR-AGA Part-ADR CS ADR-DSN.M.750(c) makes floodlight location mandatory ('shall'); Part-VFI CS VPT-DSN.C.340(c) states the same requirement as a recommendation ('should'); the expert decides which obligation is intended.",
+  "impact": [],
+  "finding_ids": [],
+  "extra": {
+   "kind": "obligation_strength",
+   "modal_a": "shall",
+   "modal_b": "should"
+  }
+ },
+ {
+  "id": "case:requirements:CAR-AGA-PART-ACM|ACM.OPS.CERT.G.005+CAR-AGA-PART-ADR|ADR.OPS.B.070",
+  "lane": "requirements",
+  "title": "Airfield work permit system required in Part-ACM and Part-ADR",
+  "label": "Repeated requirement",
+  "places": [
+   {
+    "article_id": "CAR-AGA-PART-ADR|ADR.OPS.B.070",
+    "quote": "(c) airfield work permit system is established and implemented involving all relevant stake holders.",
+    "page": 346,
+    "role": "home"
+   },
+   {
+    "article_id": "CAR-AGA-PART-ACM|ACM.OPS.CERT.G.005",
+    "quote": "(3) airfield work permit system is established and implemented involving all relevant stake\nholders.",
+    "page": 616,
+    "role": "copy"
+   }
+  ],
+  "action": "cross_reference",
+  "home": "CAR-AGA-PART-ADR|ADR.OPS.B.070",
+  "reason": "Part-ACM ACM.OPS.CERT.G.005 repeats the airfield work permit requirement of Part-ADR ADR.OPS.B.070(c) (both titled 'Aerodrome works safety'); keep it in Part-ADR and refer to it from Part-ACM.",
+  "impact": [],
+  "finding_ids": [],
+  "extra": {
+   "similarity": 0.87
+  }
+ },
+ {
+  "id": "case:references:CAR-DEF|Aerodrome certificate",
+  "lane": "references",
+  "title": "CAR-DEF 'Aerodrome certificate' cites 'Civil Aviation Regulation Part IX'",
+  "label": "Outdated reference",
+  "places": [
+   {
+    "article_id": "CAR-DEF|Aerodrome certificate",
+    "quote": "A certificate issued by the Authority under Civil Aviation Regulation Part IX, for the operation of an aerodrome.",
+    "page": 7,
+    "role": "copy"
+   }
+  ],
+  "action": "correct_reference",
+  "home": "CAR-DEF|Aerodrome certificate",
+  "reason": "CAR-DEF 'Aerodrome certificate' refers to 'Civil Aviation Regulation Part IX', which is now published as several documents (CAR-AGA Part-ADR, ACM, TRG, VFI; CAR-ADR); the expert confirms which current document is meant.",
+  "impact": [],
+  "finding_ids": [],
+  "extra": {
+   "old_reference": "Civil Aviation Regulation Part IX"
+  }
+ }
+]

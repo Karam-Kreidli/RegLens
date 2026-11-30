@@ -140,3 +140,58 @@ FIXTURE data/mock_findings.json (fictional, for UI/AI testing only; already in t
 ]
 === END CONTRACT ===
 ```
+
+---
+
+# Contract v3 additions: Case, AiDraft, Decision (end-to-end workbench)
+
+v2 (Article, Finding, Review) still holds. v3 adds the objects the workbench is built on.
+Until `cases.py` lands, build against `data/mock_cases.json` (5 real cases, exact quotes from
+`data/articles.json`) and `data/mock_ai_cases.json` (one hand-written sample draft, clearly labelled).
+
+```text
+Case {                                   # data/cases.json (list)
+  id:          "case:<lane>:<key>"       # deterministic, e.g. case:definitions:apron
+  lane:        definitions | requirements | obligations | references | other
+  title:       plain-language one-liner
+  label:       "Same wording" | "Same meaning, different words" | "Different meaning" |
+               "Contradicts (shall vs should)" | "Repeated requirement" | "Partly repeated" | "Outdated reference"
+  places:      [{article_id, quote, page, role: home | copy | variant}]   # quote = exact substring of Article.text
+  action:      cross_reference | move_to_common | harmonize_wording | keep_with_justification | correct_reference
+  home:        article_id, or "CAR-DEF (new term)"
+  reason:      one plain sentence citing regulation + article
+  impact:      [article_id]              # other places that refer to or repeat it
+  finding_ids: [finding id]              # traceability to detectors
+  extra:       {}                        # similarity, term, kind, modal_a/modal_b ...
+}
+
+AiDraft {                                # data/ai_cases.json (dict keyed by case id)
+  case_id, mode: api | cached | manual | error, model,
+  action, agrees_with_tool, justification, proposed_text (always a DRAFT),
+  placement, changes_per_place: [{article_id, change}], expert_checks: [str],
+  citations: [{article_id, quote}], citations_verified: bool, unverified: [..],
+  evidence_hash, created_at
+}
+
+Decision {                               # data/decisions.json (dict keyed by case id)
+  decision: accepted | modified | rejected, final_action, final_home, final_text,
+  note (required if rejected), reviewer, timestamp, pinned: bool
+}
+```
+
+Function signatures:
+
+```text
+cases.build_cases(findings, articles, config=None) -> list[Case]
+ai_assist.draft_case(case, articles, kind="recommend") -> AiDraft      # never raises
+ai_assist.verify_draft(draft, articles) -> AiDraft                      # sets citations_verified / unverified
+package.build_package(cases, decisions, ai_drafts, articles, out_dir) -> list[path]
+detect_similarity.check_draft(text, articles, config=None) -> list[Finding]
+```
+
+Deterministic action rules (cases.py): same wording as CAR-DEF → cross_reference (home = CAR-DEF term);
+same meaning, different words → harmonize_wording (home CAR-DEF); different meaning → keep_with_justification;
+term in 2+ regulations but not CAR-DEF → move_to_common ("CAR-DEF (new term)"); requirement in 3+ parts →
+move_to_common; in 2 parts → cross_reference, home = the more general part (Part-ADR over VFI/ACM/TRG,
+CAR-BR over any Part); shall vs should → harmonize_wording; outdated reference → correct_reference.
+The expert can change action, home and wording in the case card. Official text is never edited.
