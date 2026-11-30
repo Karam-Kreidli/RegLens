@@ -128,8 +128,9 @@ import threading
 class _FakeServer:
     """Minimal OpenAI-compatible server: GET /v1/models, POST /v1/chat/completions."""
 
-    def __init__(self, replies, reject_json_mode=False):
+    def __init__(self, replies, reject_json_mode=False, reject_all=False):
         self.replies, self.requests, self.authorizations, self.reject = list(replies), [], [], reject_json_mode
+        self.reject_all = reject_all
         outer = self
 
         class Handler(http.server.BaseHTTPRequestHandler):
@@ -151,6 +152,8 @@ class _FakeServer:
                 body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
                 outer.requests.append(body)
                 outer.authorizations.append(self.headers.get("Authorization"))
+                if outer.reject_all:
+                    return self._send(400, {"error": {"message": "Maximum context length exceeded"}})
                 if outer.reject and "response_format" in body:
                     return self._send(400, {"error": "response_format not supported"})
                 content = outer.replies.pop(0) if outer.replies else "{}"
@@ -232,6 +235,16 @@ class EndpointTests(DraftTests):
             result = ai_assist.draft_case(case, self.articles)
         self.assertEqual(result["mode"], "api")
         self.assertNotIn("response_format", server.requests[-1])
+
+    def test_server_rejection_shows_reason_without_key(self):
+        case = self.cases[2]
+        server = self._serve([], reject_all=True)
+        with self._settings(server.url, REGLENS_LLM_API_KEY="sample-key"):
+            result = ai_assist.draft_case(case, self.articles, force=True)
+        self.assertEqual(result["mode"], "error")
+        self.assertIn("HTTP 400: Maximum context length exceeded", result["error"])
+        self.assertNotIn("sample-key", result["error"])
+        self.assertEqual(len(server.requests), 2)
 
     def test_endpoint_down_returns_error_with_prompt(self):
         with self._settings("http://127.0.0.1:9/v1", REGLENS_LLM_TIMEOUT="2"):

@@ -225,6 +225,25 @@ def _post(url: str, payload: dict, key: str, timeout: float) -> dict:
         return json.loads(response.read().decode("utf-8"))
 
 
+def _server_error(exc: urllib.error.HTTPError, key: str) -> RuntimeError:
+    """Report a bounded server explanation without exposing the configured key."""
+    try:
+        body = exc.read(2048).decode("utf-8", errors="replace")
+        parsed = json.loads(body)
+        detail = parsed.get("error", parsed) if isinstance(parsed, dict) else body
+        if isinstance(detail, dict):
+            detail = detail.get("message") or detail.get("type") or ""
+        detail = " ".join(str(detail).split())
+    except (OSError, ValueError):
+        detail = ""
+    finally:
+        exc.close()
+    if key:
+        detail = detail.replace(key, "[redacted]")
+    return RuntimeError(f"Model server returned HTTP {exc.code}"
+                        + (f": {detail[:300]}" if detail else " (no explanation supplied)"))
+
+
 def _served_model(base: str, key: str, timeout: float) -> str:
     request = urllib.request.Request(f"{base}/models",
                                      headers={"Authorization": f"Bearer {key}"} if key else {})
@@ -247,11 +266,15 @@ def _call_endpoint(messages: list[dict]) -> tuple[str, str]:
         data = _post(f"{base}/chat/completions", payload, key, timeout)
     except urllib.error.HTTPError as exc:
         if exc.code not in (400, 422):
-            raise
+            raise _server_error(exc, key) from exc
         # some servers reject JSON mode or template options: retry with the plain request
+        exc.close()
         payload.pop("response_format", None)
         payload.pop("chat_template_kwargs", None)
-        data = _post(f"{base}/chat/completions", payload, key, timeout)
+        try:
+            data = _post(f"{base}/chat/completions", payload, key, timeout)
+        except urllib.error.HTTPError as retry_exc:
+            raise _server_error(retry_exc, key) from retry_exc
     return data.get("model") or model, data["choices"][0]["message"].get("content") or ""
 
 
