@@ -48,7 +48,7 @@ def run_demo_path(folder: Path) -> dict:
     assert saved["decision"] == "modified" and saved["reviewer"] == "Demo expert"
 
     t = time.time()
-    next(b for b in at.button if b.label.startswith("Example: a works-safety")).click().run()
+    next(b for b in at.button if b.label.startswith("Try: a works-safety")).click().run()
     next(b for b in at.button if b.label == "Check draft").click().run()
     timings["draft check"] = time.time() - t
     assert not at.exception, [e.value for e in at.exception]
