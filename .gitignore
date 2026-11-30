@@ -5,3 +5,5 @@
 __pycache__/
 _stub_*.py
 data/reviews.json
+data/ai_cases.json
+data/decisions.json
