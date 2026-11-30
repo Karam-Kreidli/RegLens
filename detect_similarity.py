@@ -54,6 +54,9 @@ _ARABIC = re.compile(
     r"^\s*(?:[-–•]|\(?[0-9٠-٩a-zأ-ي]{1,3}[\).])?\s*"
     r"([^:\n]{2,40}?)\s*:\s+(.{10,})$",
 )
+# A quoted term alone at the start of a line, followed by its definition (no "means"):
+#   ‘Aerodrome Land Reserves’\nLand currently adjacent to an aerodrome ...
+_HEADED = re.compile(r"^[ \t]*(?:\(\w{1,3}\)\s*)?[‘“\"']([^’”\"'\n]{2,80})[’”\"'][ \t]*(?:\n|[:\-–][ \t]*)(?=\s*[A-Z(])", re.M)
 _ABBREVIATION = re.compile(r"\s*\(([A-Z][A-Z0-9 /-]{1,14})\)\s*$")
 _MODAL = re.compile(
     r"(?<!\w)(?P<prefix>لا\s+)?(?P<modal>is required to|is recommended(?: to)?|"
@@ -74,11 +77,12 @@ def _norm(text: str) -> str:
 def _term_key(term: str) -> str:
     term = _ABBREVIATION.sub("", term)
     acronym = term.strip('"“”‘’\'«» ').isupper()
-    words = re.findall(r"[^\W\d_]+", _norm(term))
+    words = re.findall(r"[^\W_]+", _norm(term))  # keep digits: 'Class 2' != 'Class 3' (DET-2)
     for i, word in enumerate(words):
         if word.startswith("ال") and len(word) >= 5:
             words[i] = word[2:]
-        elif not acronym and len(word) >= 5 and word.isascii() and word.endswith("s"):
+        elif (not acronym and len(word) >= 5 and word.isascii() and word.endswith("s")
+              and not word.endswith(("ss", "us", "is"))):  # 'class', 'status', 'basis' keep their s
             words[i] = word[:-1]
     return "".join(words)
 
@@ -122,12 +126,21 @@ def _definitions(articles: list[Article]) -> list[_Definition]:
         # Record offsets in original text: PDF wraps remain in evidence spans.
         markers = []
         for match in _QUOTED.finditer(text):
+            # "the (generic) term 'aerodrome' refers to ..." in guidance is an explanation, not a definition (DET-2)
+            if (not article.get("is_definitions", False)
+                    and re.search(r"\bterms?\s*$", text[max(0, match.start() - 25):match.start()], re.I)):
+                continue
             line_start = text.rfind("\n", 0, match.start()) + 1
             start = line_start if not markers or markers[-1][2] <= line_start else match.start()
             numbered = re.search(r"\(\d+\)\s*$", text[:match.start()])
             if numbered:
                 start = numbered.start()
             markers.append((start, match.group(1).strip(), match.end(), True))
+        if article.get("is_definitions", False):
+            taken = {m[0] for m in markers}
+            for match in _HEADED.finditer(text):
+                if match.start() not in taken and not any(m[0] <= match.start() < m[2] for m in markers):
+                    markers.append((match.start(), match.group(1).strip(), match.end(), True))
         offset = 0
         for line in text.splitlines(keepends=True):
             match = _UNQUOTED.fullmatch(line.rstrip("\r\n"))
@@ -987,6 +1000,26 @@ def _self_test(mock_articles: list[Article]) -> bool:
             finding = run([article("CAR-A", text), article("CAR-B", text.replace("all audits", "periodic audits"))])[0]
             self.assertTrue(all("shall" in ev["quote"] for ev in finding["evidence"]))
             self.assertTrue(all(len(ev["quote"].split()) >= 5 for ev in finding["evidence"]))
+
+        def test_det2_term_keys_keep_numbers_and_class(self):
+            self.assertNotEqual(_term_key("Performance Class 2 helicopter"), _term_key("Performance Class 3 helicopter"))
+            self.assertEqual(_term_key("class"), "class")
+            self.assertEqual(_term_key("Airframes"), _term_key("Airframe"))
+            self.assertEqual(_term_key("Apron (APN)"), _term_key("apron"))
+
+        def test_det2_headed_definition_list_splits_per_term(self):
+            text = ("‘Aerodrome Elevation’\nThe elevation of the highest point of the landing area.\n"
+                    "‘Aerodrome Identification Sign’ means a sign placed on an aerodrome to aid in identifying the aerodrome\nfrom air.\n"
+                    "‘Aerodrome Land Reserves’\nLand currently adjacent to an aerodrome that needs securing and protecting.")
+            defs = {d.term: d for d in _definitions([article("CAR-AGA", text, definitions=True)])}
+            self.assertEqual(set(defs), {"Aerodrome Elevation", "Aerodrome Identification Sign", "Aerodrome Land Reserves"})
+            self.assertNotIn("Land Reserves", defs["Aerodrome Identification Sign"].quote)
+            for d in defs.values():
+                self.assertIn(d.quote, text)
+
+        def test_det2_generic_term_note_is_not_a_definition(self):
+            note = 'Unless otherwise specified, the generic term "aerodrome" refers to all aerodromes and heliports.'
+            self.assertEqual(_definitions([article("CAR-TRG", note)]), [])
 
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(SimilarityTests)
     return unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()
