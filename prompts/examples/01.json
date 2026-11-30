@@ -1,0 +1,100 @@
+{
+  "case_id": "case:definitions:apron",
+  "title": "'apron' is defined in CAR-BR, Part-ADR and CAR-DEF",
+  "tool_action": "cross_reference",
+  "recommend": {
+    "case_id": "case:definitions:apron",
+    "mode": "cached",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "harmonize_wording",
+    "agrees_with_tool": false,
+    "justification": "The definition of 'apron' in CAR-BR Art. 3(18) includes 'baggage' in the list of items for loading/unloading, whereas CAR-DEF 'Apron (APN)' and CAR-AGA-PART-ADR ADR.DEF.A.005 omit 'baggage'. Additionally, CAR-BR uses 'a defined area of an aerodrome' while the others specify 'on a land aerodrome'. To ensure regulatory consistency, the wording should be harmonized, likely by adopting the more specific CAR-DEF/Part-ADR phrasing or explicitly resolving the 'baggage' discrepancy, with CAR-DEF serving as the central definition referenced by other parts.",
+    "proposed_text": "DRAFT — A defined area, on a land aerodrome, intended to accommodate aircraft for purposes of loading or unloading passengers, mail or cargo, fuelling, parking or maintenance. [Expert to confirm if 'baggage' should be included based on operational intent]",
+    "placement": "CAR-DEF|Apron (APN)",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-DEF|Apron (APN)",
+        "change": "Retain as primary definition, subject to expert confirmation on 'baggage' inclusion."
+      },
+      {
+        "article_id": "CAR-BR|3",
+        "change": "Replace local definition with a cross-reference to CAR-DEF 'Apron (APN)' or harmonize wording to match CAR-DEF (removing 'baggage' if not intended, or adding it to CAR-DEF if intended)."
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "change": "Replace local definition with a cross-reference to CAR-DEF 'Apron (APN)' or harmonize wording to match CAR-DEF."
+      }
+    ],
+    "expert_checks": [
+      "Determine if 'baggage' is intentionally included in CAR-BR Art. 3(18) but omitted in CAR-DEF and Part-ADR, or if it is an inconsistency to be corrected.",
+      "Confirm if 'land aerodrome' is the correct scope for all regulations, as CAR-BR uses the broader 'aerodrome'.",
+      "Decide whether to maintain local definitions for specific parts (Part-ADR) or consolidate all references to CAR-DEF."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-DEF|Apron (APN)",
+        "quote": "A defined area, on a land aerodrome, intended to accommodate aircraft for purposes of loading or unloading passengers, mail or cargo, fuelling, parking or maintenance."
+      },
+      {
+        "article_id": "CAR-BR|3",
+        "quote": "(18) ‘apron’ means a defined area of an aerodrome intended to accommo date aircraft for\npurposes of loading or unloading passengers, baggage, mail or cargo, fuelling, parking or\nmaintenance;"
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "quote": "‘Apron’\nA defined area, on a land aerodrome intended to accommodate aircraft for purposes of loading or\nunloading passengers, mail or cargo, fuelling, parking, or maintenance."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "fc6e7b623f75a5849c53060c13bf6de714c967cd6028318d7241e54b2a9e947c",
+    "created_at": "2026-11-30T16:32:11.782563+00:00"
+  },
+  "unify_wording": {
+    "case_id": "case:definitions:apron",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The definition of 'apron' in CAR-BR Art. 3(18) and Part-ADR ADR.DEF.A.005 is substantively identical to the definition in CAR-DEF 'Apron (APN)'. To avoid redundancy and ensure a single source of truth, the definitions in CAR-BR and Part-ADR should be replaced with cross-references to CAR-DEF. Note: CAR-BR includes 'baggage' in the list of items loaded/unloaded, whereas CAR-DEF and Part-ADR do not. This minor discrepancy should be resolved by the expert before finalizing the cross-reference, or the CAR-DEF definition should be updated to include 'baggage' if that is the intended scope.",
+    "proposed_text": "DRAFT — 'apron' has the meaning given to 'Apron (APN)' in CAR-DEF.",
+    "placement": "CAR-BR|3 and CAR-AGA-PART-ADR|ADR.DEF.A.005",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-BR|3",
+        "change": "Replace the text of paragraph (18) with a cross-reference to CAR-DEF 'Apron (APN)'. Expert to confirm if 'baggage' should be added to the CAR-DEF definition to match CAR-BR's current scope."
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "change": "Replace the definition text with a cross-reference to CAR-DEF 'Apron (APN)'."
+      }
+    ],
+    "expert_checks": [
+      "Confirm that the omission of 'baggage' in the CAR-DEF and Part-ADR definitions is intentional or if CAR-DEF should be updated to include 'baggage' to align with CAR-BR.",
+      "Approve the replacement of the full definitions in CAR-BR and Part-ADR with cross-references to CAR-DEF.",
+      "Verify that no other regulations rely on the specific wording of the CAR-BR or Part-ADR definitions in a way that would be affected by the change."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-DEF|Apron (APN)",
+        "quote": "A defined area, on a land aerodrome, intended to accommodate aircraft for purposes of loading or unloading passengers, mail or cargo, fuelling, parking or maintenance."
+      },
+      {
+        "article_id": "CAR-BR|3",
+        "quote": "(18) ‘apron’ means a defined area of an aerodrome intended to accommo date aircraft for\npurposes of loading or unloading passengers, baggage, mail or cargo, fuelling, parking or\nmaintenance;"
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "quote": "‘Apron’\nA defined area, on a land aerodrome intended to accommodate aircraft for purposes of loading or\nunloading passengers, mail or cargo, fuelling, parking, or maintenance."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "166b8b4346965dcbe469f2760a9bd2d29571ced13cb05c64e982d02ce683c0b7",
+    "created_at": "2026-11-30T16:34:10.422757+00:00"
+  },
+  "consistency_actions": [
+    "harmonize_wording",
+    "harmonize_wording",
+    "harmonize_wording"
+  ]
+}

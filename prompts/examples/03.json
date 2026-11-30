@@ -1,0 +1,78 @@
+{
+  "case_id": "case:obligations:CAR-AGA-PART-ADR|CS ADR-DSN.M.750+CAR-AGA-PART-VFI|CS VPT-DSN.C.340",
+  "title": "Apron floodlighting: 'shall' in Part-ADR, 'should' in Part-VFI",
+  "tool_action": "harmonize_wording",
+  "recommend": {
+    "case_id": "case:obligations:CAR-AGA-PART-ADR|CS ADR-DSN.M.750+CAR-AGA-PART-VFI|CS VPT-DSN.C.340",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "keep_with_justification",
+    "agrees_with_tool": false,
+    "justification": "The provisions address different infrastructure types with distinct operational contexts. CAR-AGA-PART-ADR|CS ADR-DSN.M.750 governs fixed-wing aprons where 'shall' indicates a mandatory safety requirement for shadow minimization. CAR-AGA-PART-VFI|CS VPT-DSN.C.340 governs Vertical Flight Infrastructure (VFI) for VTOL aircraft, where 'should' is used consistently throughout the article (e.g., 'VCA stand floodlighting should be provided', 'floodlights should be located'). This suggests a deliberate regulatory choice to provide flexibility in VFI design, possibly due to the different operational constraints of VTOL stands compared to fixed-wing aprons. Harmonizing the wording would ignore this intentional distinction in obligation level between the two parts.",
+    "proposed_text": "",
+    "placement": "N/A",
+    "changes_per_place": [],
+    "expert_checks": [
+      "Confirm that the use of 'should' in Part-VFI is intentional to allow flexibility for VTOL stand design, unlike the mandatory 'shall' in Part-ADR for fixed-wing aprons.",
+      "Verify if there are specific operational or safety reasons why VCA stands do not require the same mandatory shadow minimization as fixed-wing aircraft stands."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|CS ADR-DSN.M.750",
+        "quote": "The arrangement and aiming of\nfloodlights shall be such that an aircraft stand receives light from two or more directions to\nminimise shadows."
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|CS VPT-DSN.C.340",
+        "quote": "The arrangement and aiming of floodlights should be such that a VCA stand receives  light from\ntwo or more directions to minimise shadows."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "7023ffd21d3b661088090628941818e0b1a483c372777d5b019bd164870f9ff8",
+    "created_at": "2026-11-30T16:38:48.686625+00:00"
+  },
+  "unify_wording": {
+    "case_id": "case:obligations:CAR-AGA-PART-ADR|CS ADR-DSN.M.750+CAR-AGA-PART-VFI|CS VPT-DSN.C.340",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "keep_with_justification",
+    "agrees_with_tool": false,
+    "justification": "The sources use different obligation strengths ('shall' in Part-ADR vs 'should' in Part-VFI) and different scopes (apron/aircraft stand vs VCA stand). Part-ADR CS ADR-DSN.M.750(c) mandates the arrangement with 'shall', while Part-VFI CS VPT-DSN.C.340(c) uses 'should'. These differences may reflect distinct regulatory intents or safety criticalities for fixed-wing aprons versus vertical flight infrastructure. Harmonizing the wording without expert confirmation would risk altering the legal obligation or ignoring sector-specific distinctions. Therefore, the current wording is preserved pending expert decision on whether the difference in obligation strength is intentional.",
+    "proposed_text": "DRAFT — No change proposed. Current text retained in both locations pending expert review of obligation strength and scope differences.",
+    "placement": "No change",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|CS ADR-DSN.M.750",
+        "change": "No change"
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|CS VPT-DSN.C.340",
+        "change": "No change"
+      }
+    ],
+    "expert_checks": [
+      "Confirm if the difference in obligation strength ('shall' in Part-ADR vs 'should' in Part-VFI) is intentional based on the different operational contexts (apron vs VCA stand).",
+      "Determine if the scope difference (aircraft stand vs VCA stand) justifies the different wording or if a unified obligation is required.",
+      "Approve or reject any future harmonization of the obligation strength."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|CS ADR-DSN.M.750",
+        "quote": "The arrangement and aiming of\nfloodlights shall be such that an aircraft stand receives light from two or more directions to\nminimise shadows."
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|CS VPT-DSN.C.340",
+        "quote": "The arrangement and aiming of floodlights should be such that a VCA stand receives  light from\ntwo or more directions to minimise shadows."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "42c1cdbc6bdbbe34261d7ab05e8391af7d34590ef6641d4d93fcb0b913be8f3f",
+    "created_at": "2026-11-30T16:39:06.447846+00:00"
+  },
+  "consistency_actions": [
+    "keep_with_justification",
+    "keep_with_justification",
+    "keep_with_justification"
+  ]
+}

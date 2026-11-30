@@ -1,0 +1,98 @@
+{
+  "case_id": "case:requirements:CAR-AGA-PART-ADR|AMC1 ADR.OR.A.025+CAR-AGA-PART-ADR|AMC1 ADR.OR.A.030+CAR-AGA-PART-VFI|AMC1 VFI.OR.A.025+CAR-AGA-PART-VFI|AMC1 VFI.OR.A.035",
+  "title": "Repeated in Part-ADR and Part-VFI: Personnel requirements- Certified Aerodromes",
+  "tool_action": "cross_reference",
+  "recommend": {
+    "case_id": "case:requirements:CAR-AGA-PART-ADR|AMC1 ADR.OR.A.025+CAR-AGA-PART-ADR|AMC1 ADR.OR.A.030+CAR-AGA-PART-VFI|AMC1 VFI.OR.A.025+CAR-AGA-PART-VFI|AMC1 VFI.OR.A.035",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "keep_with_justification",
+    "agrees_with_tool": false,
+    "justification": "The tool's recommendation to cross-reference is rejected because the provisions are not exact duplicates. While the core requirement in paragraph (b) is identical, paragraph (a) in each article specifies a different responsible entity ('Aerodrome Operator' in Part-ADR vs. 'operator' or 'PAO' in Part-VFI) and context. Replacing the entire AMC with a cross-reference would remove the specific role definitions necessary for the Vertical Flight Infrastructure (VFI) context. The repetition is intentional to ensure the specific operator roles are clearly defined within their respective regulatory parts.",
+    "proposed_text": "",
+    "placement": "No change",
+    "changes_per_place": [],
+    "expert_checks": [
+      "Verify if the distinction between 'Aerodrome Operator' (Part-ADR) and 'operator'/'PAO' (Part-VFI) in paragraph (a) is intentional and requires separate articulation in each Part.",
+      "Confirm that the identical wording in paragraph (b) is acceptable as a general system requirement applicable to all operator types without needing a central definition."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.025",
+        "quote": "(b) The system should have a mechanism to verify that the information has reached the intended\nrecipient."
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.030",
+        "quote": "(b) The system should have a mechanism to verify that the information has reached the intended\nrecipient."
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|AMC1 VFI.OR.A.025",
+        "quote": "(b) The system should have a mechanism to verify that the information has reached the intended recipient."
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|AMC1 VFI.OR.A.035",
+        "quote": "(b) The system should have a mechanism to verify that the information has reached the intended recipient."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "1c9e8f4b33ef5219da42be3736ba67d74138219baaf39b92994a3cac6b6bddc0",
+    "created_at": "2026-11-30T16:48:37.613836+00:00"
+  },
+  "unify_wording": {
+    "case_id": "case:requirements:CAR-AGA-PART-ADR|AMC1 ADR.OR.A.025+CAR-AGA-PART-ADR|AMC1 ADR.OR.A.030+CAR-AGA-PART-VFI|AMC1 VFI.OR.A.025+CAR-AGA-PART-VFI|AMC1 VFI.OR.A.035",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The requirement in paragraph (b) is identical across all four articles. The tool proposes to retain the text in the Part-ADR home article and replace the repeated text in the other three articles with a cross-reference. This action requires expert approval to ensure that the cross-reference is appropriate for the specific contexts of Part-VFI and the other Part-ADR articles, and that no sector-specific nuances are lost by removing the explicit text.",
+    "proposed_text": "DRAFT — (b) The system should have a mechanism to verify that the information has reached the intended recipient. [Note: For copy locations, replace with: 'See CAR-AGA-PART-ADR AMC1 ADR.OR.A.025(b).']",
+    "placement": "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.025",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.025",
+        "change": "No change (Home location)"
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.030",
+        "change": "Replace paragraph (b) with cross-reference to CAR-AGA-PART-ADR AMC1 ADR.OR.A.025(b)"
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|AMC1 VFI.OR.A.025",
+        "change": "Replace paragraph (b) with cross-reference to CAR-AGA-PART-ADR AMC1 ADR.OR.A.025(b)"
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|AMC1 VFI.OR.A.035",
+        "change": "Replace paragraph (b) with cross-reference to CAR-AGA-PART-ADR AMC1 ADR.OR.A.025(b)"
+      }
+    ],
+    "expert_checks": [
+      "Confirm that the cross-reference from Part-VFI to Part-ADR is acceptable for Vertical Flight Infrastructure regulations.",
+      "Verify that the actor differences in paragraph (a) (Aerodrome Operator vs. Operator vs. PAO) do not imply a different scope for the verification mechanism in paragraph (b) that would preclude a cross-reference.",
+      "Approve the specific wording of the cross-reference."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.025",
+        "quote": "(b) The system should have a mechanism to verify that the information has reached the intended\nrecipient."
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.030",
+        "quote": "(b) The system should have a mechanism to verify that the information has reached the intended\nrecipient."
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|AMC1 VFI.OR.A.025",
+        "quote": "(b) The system should have a mechanism to verify that the information has reached the intended recipient."
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|AMC1 VFI.OR.A.035",
+        "quote": "(b) The system should have a mechanism to verify that the information has reached the intended recipient."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "ab30bd7bdb6b0c95a531f487fdadfc80f9a64a69e256ad2a6ddc5f4b537c14e9",
+    "created_at": "2026-11-30T16:48:57.848379+00:00"
+  },
+  "consistency_actions": []
+}

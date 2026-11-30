@@ -1,0 +1,75 @@
+{
+  "case_id": "case:requirements:CAR-AGA-PART-ADR|ADR.OR.J.020+CAR-AGA-PART-VFI|VFI.OR.J.020",
+  "title": "Repeated in Part-ADR and Part-VFI: Findings and corrective actions",
+  "tool_action": "cross_reference",
+  "recommend": {
+    "case_id": "case:requirements:CAR-AGA-PART-ADR|ADR.OR.J.020+CAR-AGA-PART-VFI|VFI.OR.J.020",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The provision in CAR-AGA-PART-VFI|VFI.OR.J.020 is a verbatim repetition of the requirement in CAR-AGA-PART-ADR|ADR.OR.J.020, differing only in the subject ('the operator' vs 'the Aerodrome Operator'). Since the substantive obligation regarding corrective action plans is identical, the VFI part should reference the ADR part to avoid redundancy, provided the scope of 'operator' in VFI is intended to align with the ADR standard.",
+    "proposed_text": "DRAFT — (c) provide a corrective action plan that meets the acceptance of the GCAA, in accordance with ADR.OR.J.020(c);",
+    "placement": "CAR-AGA-PART-VFI|VFI.OR.J.020",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-VFI|VFI.OR.J.020",
+        "change": "Replace the text of paragraph (c) with a cross-reference to ADR.OR.J.020(c)."
+      }
+    ],
+    "expert_checks": [
+      "Verify that the term 'operator' in Part-VFI is legally equivalent to or covered by the 'Aerodrome Operator' definition in Part-ADR for the purpose of this specific corrective action requirement.",
+      "Confirm that Part-ADR is the appropriate regulatory home for this generic audit finding procedure, or if a common part (e.g., Part-GEN or Part-ORG) would be more suitable for both."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.OR.J.020",
+        "quote": "(c) provide a corrective action plan that meets the acceptance of the GCAA;"
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|VFI.OR.J.020",
+        "quote": "(c) provide a corrective action plan that meets the acceptance of the GCAA;"
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "c09efed69ca0b61d501bed6509f98bfd8e6c9c6a1d31127507a3ad4de42e4b8c",
+    "created_at": "2026-11-30T16:45:03.298167+00:00"
+  },
+  "unify_wording": {
+    "case_id": "case:requirements:CAR-AGA-PART-ADR|ADR.OR.J.020+CAR-AGA-PART-VFI|VFI.OR.J.020",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The requirement in Part-VFI VFI.OR.J.020(c) is textually identical to Part-ADR ADR.OR.J.020(c). However, the surrounding context differs slightly in the actor definition ('Aerodrome Operator' vs 'the operator') and the specific infrastructure scope. While the core obligation is the same, the tool proposes a cross-reference. To ensure regulatory precision, the draft replaces the repeated text in Part-VFI with a reference to Part-ADR, assuming the 'operator' in VFI falls under the same corrective action standards as the Aerodrome Operator. The expert must verify if 'the operator' in VFI is legally distinct enough to require separate wording or if the cross-reference is appropriate.",
+    "proposed_text": "DRAFT — (c) provide a corrective action plan that meets the acceptance of the GCAA, in accordance with CAR-AGA Part-ADR ADR.OR.J.020(c);",
+    "placement": "CAR-AGA-PART-VFI|VFI.OR.J.020",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-VFI|VFI.OR.J.020",
+        "change": "Replace paragraph (c) with a cross-reference to CAR-AGA Part-ADR ADR.OR.J.020(c)."
+      }
+    ],
+    "expert_checks": [
+      "Confirm that 'the operator' in Part-VFI is subject to the same corrective action plan acceptance criteria as the 'Aerodrome Operator' in Part-ADR.",
+      "Verify that the cross-reference does not create a circular dependency or ambiguity regarding which specific GCAA acceptance criteria apply to VFI operators.",
+      "Ensure that the remaining paragraphs (a), (b), and (d) in Part-VFI remain consistent with the referenced Part-ADR requirements or are intentionally distinct."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.OR.J.020",
+        "quote": "(c) provide a corrective action plan that meets the acceptance of the GCAA;"
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|VFI.OR.J.020",
+        "quote": "(c) provide a corrective action plan that meets the acceptance of the GCAA;"
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "29896777274641ed5f5d449c64ac2e4cdc0ca0d6030936afbebf0f2105c0bb1f",
+    "created_at": "2026-11-30T16:45:22.313082+00:00"
+  },
+  "consistency_actions": []
+}

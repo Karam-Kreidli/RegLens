@@ -1,0 +1,66 @@
+{
+  "case_id": "case:references:CAR-AGA-PART-ADR|ADR.OPS.D.080",
+  "title": "Part-ADR ADR.OPS.D.080 cites 'Civil Aviation Regulation (CAR) Part I'",
+  "tool_action": "correct_reference",
+  "recommend": {
+    "case_id": "case:references:CAR-AGA-PART-ADR|ADR.OPS.D.080",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "correct_reference",
+    "agrees_with_tool": true,
+    "justification": "The citation 'Civil Aviation Regulation (CAR) Part I – Definitions' in CAR-AGA-PART-ADR|ADR.OPS.D.080 refers to a legacy document structure. In the current GCAA regulatory framework, definitions are typically consolidated in CAR-DEF or specific parts like CAR-BR. The tool's action to correct the reference is appropriate to ensure the citation points to the currently valid and accessible regulatory text for definitions.",
+    "proposed_text": "",
+    "placement": "CAR-AGA-PART-ADR|ADR.OPS.D.080",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.OPS.D.080",
+        "change": "Update reference from 'Civil Aviation Regulation (CAR) Part I – Definitions' to the current applicable definition document (e.g., CAR-DEF or CAR-BR) as confirmed by the expert."
+      }
+    ],
+    "expert_checks": [
+      "Confirm which current GCAA regulation (e.g., CAR-DEF, CAR-BR) currently holds the definitions referenced in this context.",
+      "Verify if 'CAR Part I' is an obsolete title that has been fully superseded or if it still exists in a specific legacy context."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.OPS.D.080",
+        "quote": "(21) Civil Aviation Regulation (CAR) Part I – Definitions."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "e4407c5a7b1dc2df402fe531862691974d129d79e2f220c8811dee428ce492c5",
+    "created_at": "2026-11-30T16:52:38.524299+00:00"
+  },
+  "unify_wording": {
+    "case_id": "case:references:CAR-AGA-PART-ADR|ADR.OPS.D.080",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "correct_reference",
+    "agrees_with_tool": true,
+    "justification": "The current reference to 'Civil Aviation Regulation (CAR) Part I – Definitions' is outdated. The tool identifies that this content is now published under CAR-DEF and CAR-BR. The expert must confirm which specific current document (CAR-DEF or CAR-BR) is intended for the definition of terms in this context to ensure the cross-reference is accurate and current.",
+    "proposed_text": "DRAFT — (21) [EXPERT TO CONFIRM: CAR-DEF or CAR-BR] – Definitions.",
+    "placement": "CAR-AGA-PART-ADR|ADR.OPS.D.080",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.OPS.D.080",
+        "change": "Replace 'Civil Aviation Regulation (CAR) Part I – Definitions.' with the confirmed current document reference (e.g., 'Civil Aviation Regulation (CAR) DEF – Definitions.' or 'Civil Aviation Regulation (CAR) BR – Definitions.')."
+      }
+    ],
+    "expert_checks": [
+      "Confirm whether the intended reference is CAR-DEF (Definitions) or CAR-BR (Basic Requirements) or another specific current CAR part.",
+      "Verify that the new reference accurately reflects the location of the definitions cited in ADR.OPS.D.080."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.OPS.D.080",
+        "quote": "(21) Civil Aviation Regulation (CAR) Part I – Definitions."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "7f6fe2702e31c2b8f091cc8c12cb894b3f996d2d2196210d073141b2eecbbe0d",
+    "created_at": "2026-11-30T16:52:53.036806+00:00"
+  },
+  "consistency_actions": []
+}

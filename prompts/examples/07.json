@@ -1,0 +1,74 @@
+{
+  "case_id": "case:definitions:aerodromemappingdatabase",
+  "title": "'Aerodrome Mapping Database (AMDB)' is defined in Part-ADR and CAR-DEF",
+  "tool_action": "cross_reference",
+  "recommend": {
+    "case_id": "case:definitions:aerodromemappingdatabase",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The definition of 'Aerodrome Mapping Database (AMDB)' in CAR-AGA-PART-ADR ADR.DEF.A.005 is identical to the definition in CAR-DEF. According to the hierarchy of regulations, specific parts (like Part-ADR) should refer to the common definitions in CAR-DEF rather than duplicating them, unless a specific override is intended. Since the text is word-for-word identical, no substantive conflict exists, and the appropriate action is to replace the duplicate definition in Part-ADR with a cross-reference to CAR-DEF.",
+    "proposed_text": "DRAFT — ‘Aerodrome Mapping Database (AMDB)’\nAs defined in CAR-DEF.",
+    "placement": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "change": "Replace the full definition text with a cross-reference to CAR-DEF."
+      }
+    ],
+    "expert_checks": [
+      "Confirm that no specific operational nuance in Part-ADR requires a distinct definition for AMDB that differs from the general CAR-DEF definition.",
+      "Verify that the cross-reference format aligns with GCAA drafting standards for Part-ADR definitions."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-DEF|Aerodrome mapping database (AMDB)",
+        "quote": "A collection of aerodrome mapping data organized and arranged as a structured data set."
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "quote": "‘Aerodrome Mapping Database (AMDB)’\nA collection of aerodrome mapping data organized and arranged as a structured data set."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "283899c1746ac70cea02f37ef15e05d6b9cb28453f7ccf21fa97a362fac88b13",
+    "created_at": "2026-11-30T16:43:55.807902+00:00"
+  },
+  "unify_wording": {
+    "case_id": "case:definitions:aerodromemappingdatabase",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The definition of 'Aerodrome Mapping Database (AMDB)' in CAR-AGA-PART-ADR ADR.DEF.A.005 is identical to the definition in CAR-DEF. To avoid redundancy and ensure a single source of truth, the definition in Part-ADR should be replaced with a cross-reference to CAR-DEF, provided the expert confirms that CAR-DEF is the intended authoritative source for this term across all regulations.",
+    "proposed_text": "DRAFT — ‘Aerodrome Mapping Database (AMDB)’\nAs defined in CAR-DEF.",
+    "placement": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "change": "Replace the full definition text with a cross-reference to CAR-DEF."
+      }
+    ],
+    "expert_checks": [
+      "Confirm that CAR-DEF is the designated home for the definition of 'Aerodrome Mapping Database (AMDB)' and that Part-ADR should not maintain its own independent definition.",
+      "Verify that no other regulations rely on the specific formatting or context of the Part-ADR definition that would be lost by cross-referencing."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-DEF|Aerodrome mapping database (AMDB)",
+        "quote": "A collection of aerodrome mapping data organized and arranged as a structured data set."
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "quote": "‘Aerodrome Mapping Database (AMDB)’\nA collection of aerodrome mapping data organized and arranged as a structured data set."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "82b6b0127e0c282569ec317f4e7353f57df6baf0f557c1042f01299acd3b225e",
+    "created_at": "2026-11-30T16:44:13.601698+00:00"
+  },
+  "consistency_actions": []
+}

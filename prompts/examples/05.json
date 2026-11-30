@@ -1,0 +1,70 @@
+{
+  "case_id": "case:references:CAR-DEF|Aerodrome certificate",
+  "title": "CAR-DEF 'Aerodrome certificate' cites 'Civil Aviation Regulation Part IX'",
+  "tool_action": "correct_reference",
+  "recommend": {
+    "case_id": "case:references:CAR-DEF|Aerodrome certificate",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "correct_reference",
+    "agrees_with_tool": true,
+    "justification": "The definition in CAR-DEF|Aerodrome certificate cites 'Civil Aviation Regulation Part IX'. According to the tool's reasoning, this legacy reference corresponds to current regulations such as CAR-ADR. The action is to update the citation to the current valid regulation identifier.",
+    "proposed_text": "DRAFT — A certificate issued by the Authority under CAR-ADR, for the operation of an aerodrome.",
+    "placement": "CAR-DEF|Aerodrome certificate",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-DEF|Aerodrome certificate",
+        "change": "Replace 'Civil Aviation Regulation Part IX' with the current regulation identifier (e.g., CAR-ADR) confirmed by the expert."
+      }
+    ],
+    "expert_checks": [
+      "Confirm which specific current regulation (e.g., CAR-ADR, CAR-AGA-PART-ADR, etc.) is the correct successor to 'Civil Aviation Regulation Part IX' for the definition of Aerodrome certificate.",
+      "Verify if the definition text requires any other updates to align with the current regulatory framework."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-DEF|Aerodrome certificate",
+        "quote": "A certificate issued by the Authority under Civil Aviation Regulation Part IX, for the operation of an aerodrome."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "2966d4208a7b2607d93e554c78fcf7c64b3b3720721c316a02d3b74e3562c5af",
+    "created_at": "2026-11-30T16:42:16.026271+00:00"
+  },
+  "unify_wording": {
+    "case_id": "case:references:CAR-DEF|Aerodrome certificate",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "correct_reference",
+    "agrees_with_tool": true,
+    "justification": "The current reference to 'Civil Aviation Regulation Part IX' is outdated. The tool identifies that this part has been superseded by a suite of CAR-AGA documents (CAR-ADR, CAR-AGA-PART-ADR, CAR-AGA-PART-ACM, CAR-AGA-PART-TRG, CAR-AGA-PART-VFI). As the specific successor document governing the issuance of the Aerodrome Certificate is not explicitly defined in the provided source text, the reference cannot be automatically corrected to a single specific document without expert confirmation. The draft preserves the original wording but flags the reference for expert resolution to ensure the correct current regulation is cited.",
+    "proposed_text": "DRAFT — A certificate issued by the Authority under [EXPERT TO CONFIRM: CAR-ADR / CAR-AGA-PART-ADR / etc.], for the operation of an aerodrome.",
+    "placement": "CAR-DEF|Aerodrome certificate",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-DEF|Aerodrome certificate",
+        "change": "Replace 'Civil Aviation Regulation Part IX' with the confirmed current regulation identifier."
+      }
+    ],
+    "expert_checks": [
+      "Confirm which specific current document (e.g., CAR-ADR, CAR-AGA-PART-ADR, etc.) is the correct legal basis for the issuance of the Aerodrome Certificate.",
+      "Verify if the definition requires a specific part or section number within the confirmed document."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-DEF|Aerodrome certificate",
+        "quote": "A certificate issued by the Authority under Civil Aviation Regulation Part IX, for the operation of an aerodrome."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "d8eb7553bad7394679496b9c18838db653b70c264143cab74161d89ae23af642",
+    "created_at": "2026-11-30T16:42:29.117372+00:00"
+  },
+  "consistency_actions": [
+    "correct_reference",
+    "correct_reference",
+    "correct_reference"
+  ]
+}

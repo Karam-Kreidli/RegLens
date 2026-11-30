@@ -1,0 +1,75 @@
+{
+  "case_id": "case:requirements:CAR-AGA-PART-ADR|AMC1 ADR.OPS.B.024(c)+CAR-AGA-PART-TRG|ADR.OPS.B.024(c)",
+  "title": "Repeated in Part-ADR and Part-TRG",
+  "tool_action": "cross_reference",
+  "recommend": {
+    "case_id": "case:requirements:CAR-AGA-PART-ADR|AMC1 ADR.OPS.B.024(c)+CAR-AGA-PART-TRG|ADR.OPS.B.024(c)",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The text in CAR-AGA-PART-TRG article ADR.OPS.B.024(c) (specifically item (l)(1)) is a verbatim repetition of the guidance found in CAR-AGA-PART-ADR article AMC1 ADR.OPS.B.024(c) (item (l)(1)). Since Part-TRG is a training regulation that references the operational standards defined in Part-ADR, the specific operational instruction regarding portable radios while driving should be maintained in the operational part (Part-ADR) and referenced in the training part (Part-TRG) to avoid redundancy and ensure a single source of truth for the operational requirement.",
+    "proposed_text": "DRAFT — Replace the specific text in CAR-AGA-PART-TRG article ADR.OPS.B.024(c) item (l)(1) with a reference: \"(1) local instructions regarding the use of portable radios and hand-held microphones while driving a vehicle, as specified in CAR-AGA-PART-ADR AMC1 ADR.OPS.B.024(c)(l)(1);\"",
+    "placement": "CAR-AGA-PART-TRG|ADR.OPS.B.024(c)",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-TRG|ADR.OPS.B.024(c)",
+        "change": "Replace the verbatim text of item (l)(1) with a cross-reference to CAR-AGA-PART-ADR AMC1 ADR.OPS.B.024(c)(l)(1)."
+      }
+    ],
+    "expert_checks": [
+      "Verify that the training curriculum in Part-TRG does not require the explicit text for standalone training material purposes, which would justify keeping the duplicate.",
+      "Confirm that the reference to Part-ADR is legally valid within the context of Part-TRG's scope."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|AMC1 ADR.OPS.B.024(c)",
+        "quote": "(1) local instructions regarding the use of portable radios and hand-held microphones while\ndriving a vehicle;"
+      },
+      {
+        "article_id": "CAR-AGA-PART-TRG|ADR.OPS.B.024(c)",
+        "quote": "(1) local instructions regarding the use of portable radios and hand-held microphones while\ndriving a vehicle;"
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "d52a97d7793efeb320b043ff7de0e4293d3d3408dbcda446ea7ff47a6d65625f",
+    "created_at": "2026-11-30T16:47:53.303373+00:00"
+  },
+  "unify_wording": {
+    "case_id": "case:requirements:CAR-AGA-PART-ADR|AMC1 ADR.OPS.B.024(c)+CAR-AGA-PART-TRG|ADR.OPS.B.024(c)",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The text in CAR-AGA-PART-TRG article ADR.OPS.B.024(c) is a verbatim repetition of the content found in CAR-AGA-PART-ADR AMC1 ADR.OPS.B.024(c). To avoid redundancy and ensure a single source of truth for the training content, the Part-TRG provision should reference the Part-ADR AMC rather than repeating the full list.",
+    "proposed_text": "DRAFT — The training content for radiotelephony shall be as specified in CAR-AGA-PART-ADR AMC1 ADR.OPS.B.024(c).",
+    "placement": "CAR-AGA-PART-TRG|ADR.OPS.B.024(c)",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-TRG|ADR.OPS.B.024(c)",
+        "change": "Replace the detailed list of radiotelephony training topics (items a through l) with a cross-reference to CAR-AGA-PART-ADR AMC1 ADR.OPS.B.024(c)."
+      }
+    ],
+    "expert_checks": [
+      "Confirm that CAR-AGA-PART-ADR AMC1 ADR.OPS.B.024(c) is the correct and current home for this training content.",
+      "Verify that the scope of 'drivers who are expected to operate on the manoeuvring area' in Part-TRG is fully covered by the reference to Part-ADR AMC1.",
+      "Ensure that no sector-specific distinctions exist between the Part-ADR and Part-TRG contexts that would require separate wording."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|AMC1 ADR.OPS.B.024(c)",
+        "quote": "(1) local instructions regarding the use of portable radios and hand-held microphones while\ndriving a vehicle;"
+      },
+      {
+        "article_id": "CAR-AGA-PART-TRG|ADR.OPS.B.024(c)",
+        "quote": "(1) local instructions regarding the use of portable radios and hand-held microphones while\ndriving a vehicle;"
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "4ebda1c72e28268dc6ed519af2ab837c5a41a3ffe46ea41e73ce94a0ab1f9b0e",
+    "created_at": "2026-11-30T16:48:16.541874+00:00"
+  },
+  "consistency_actions": []
+}

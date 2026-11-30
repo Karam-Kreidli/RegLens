@@ -99,6 +99,22 @@ class DraftTests(unittest.TestCase):
         self.assertEqual(self.articles, original)
         self.assertNotIn("citations_verified", draft)
 
+    def test_large_article_context_fits_small_model_and_keeps_quote(self):
+        prompt = ai_assist.build_case_prompt(self.cases[0], self.articles)
+        self.assertLess(len(prompt), 10000)
+        for place in self.cases[0]["places"]:
+            self.assertIn(place["quote"], prompt)
+
+    def test_recommend_and_wording_have_separate_cached_drafts(self):
+        case = self.cases[0]
+        with patch.object(ai_assist, "_setting", side_effect=lambda n: "fake" if n == "ANTHROPIC_API_KEY" else ""), \
+             patch.object(ai_assist, "_call_model", return_value=("fake-model", self._fake(case))) as call:
+            ai_assist.draft_case(case, self.articles)
+            ai_assist.draft_case(case, self.articles, "unify_wording")
+            self.assertEqual(ai_assist.draft_case(case, self.articles)["mode"], "cached")
+            self.assertEqual(ai_assist.draft_case(case, self.articles, "unify_wording")["mode"], "cached")
+        self.assertEqual(call.call_count, 2)
+
 
 if __name__ == "__main__":
     unittest.main()
