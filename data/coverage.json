@@ -1,0 +1,92 @@
+[
+  {
+    "reg_a": "CAR-AGA-PART-ACM",
+    "reg_b": "CAR-AGA-PART-ADR",
+    "articles_a": 307,
+    "articles_b": 942,
+    "duplicates": 0,
+    "overlaps": 12,
+    "share_of_a_with_a_match": 0.04234527687296417
+  },
+  {
+    "reg_a": "CAR-AGA-PART-ACM",
+    "reg_b": "CAR-AGA-PART-TRG",
+    "articles_a": 307,
+    "articles_b": 81,
+    "duplicates": 8,
+    "overlaps": 11,
+    "share_of_a_with_a_match": 0.048859934853420196
+  },
+  {
+    "reg_a": "CAR-AGA-PART-ACM",
+    "reg_b": "CAR-AGA-PART-VFI",
+    "articles_a": 307,
+    "articles_b": 500,
+    "duplicates": 2,
+    "overlaps": 8,
+    "share_of_a_with_a_match": 0.03257328990228013
+  },
+  {
+    "reg_a": "CAR-AGA-PART-ACM",
+    "reg_b": "CAR-BR",
+    "articles_a": 307,
+    "articles_b": 20,
+    "duplicates": 0,
+    "overlaps": 0,
+    "share_of_a_with_a_match": 0.0
+  },
+  {
+    "reg_a": "CAR-AGA-PART-ADR",
+    "reg_b": "CAR-AGA-PART-TRG",
+    "articles_a": 942,
+    "articles_b": 81,
+    "duplicates": 1,
+    "overlaps": 3,
+    "share_of_a_with_a_match": 0.004246284501061571
+  },
+  {
+    "reg_a": "CAR-AGA-PART-ADR",
+    "reg_b": "CAR-AGA-PART-VFI",
+    "articles_a": 942,
+    "articles_b": 500,
+    "duplicates": 71,
+    "overlaps": 89,
+    "share_of_a_with_a_match": 0.13588110403397027
+  },
+  {
+    "reg_a": "CAR-AGA-PART-ADR",
+    "reg_b": "CAR-BR",
+    "articles_a": 942,
+    "articles_b": 20,
+    "duplicates": 0,
+    "overlaps": 0,
+    "share_of_a_with_a_match": 0.0
+  },
+  {
+    "reg_a": "CAR-AGA-PART-TRG",
+    "reg_b": "CAR-AGA-PART-VFI",
+    "articles_a": 81,
+    "articles_b": 500,
+    "duplicates": 0,
+    "overlaps": 0,
+    "share_of_a_with_a_match": 0.0
+  },
+  {
+    "reg_a": "CAR-AGA-PART-TRG",
+    "reg_b": "CAR-BR",
+    "articles_a": 81,
+    "articles_b": 20,
+    "duplicates": 0,
+    "overlaps": 0,
+    "share_of_a_with_a_match": 0.0
+  },
+  {
+    "reg_a": "CAR-AGA-PART-VFI",
+    "reg_b": "CAR-BR",
+    "articles_a": 500,
+    "articles_b": 20,
+    "duplicates": 0,
+    "overlaps": 0,
+    "share_of_a_with_a_match": 0.0
+  }
+]

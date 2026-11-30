@@ -1,0 +1,32 @@
+{
+ "case:definitions:aeroplane": {
+  "decision": "accepted",
+  "final_action": "cross_reference",
+  "final_home": "CAR-DEF|Aeroplane",
+  "final_text": "",
+  "note": "team test — sample decision, not a GCAA decision",
+  "reviewer": "RegLens team (test)",
+  "timestamp": "2026-11-30T17:00:00+00:00",
+  "pinned": false
+ },
+ "case:requirements:CAR-AGA-PART-ADR|GM2 ADR.OR.D.010(h)+CAR-AGA-PART-VFI|GM3 VFI.OR.C2.010(h)+CAR-AGA-PART-VFI|GM4 VFI.OR.K.015": {
+  "decision": "modified",
+  "final_action": "cross_reference",
+  "final_home": "CAR-AGA-PART-ADR|GM2 ADR.OR.D.010(h)",
+  "final_text": "DRAFT — refer to the Part-ADR guidance instead of repeating it in Part-VFI.",
+  "note": "team test — sample decision, not a GCAA decision",
+  "reviewer": "RegLens team (test)",
+  "timestamp": "2026-11-30T17:01:00+00:00",
+  "pinned": false
+ },
+ "case:references:CAR-AGA-PART-ACM|ACM.DEF.A.001": {
+  "decision": "rejected",
+  "final_action": "",
+  "final_home": "",
+  "final_text": "",
+  "note": "team test — the expert confirms the intended document name first",
+  "reviewer": "RegLens team (test)",
+  "timestamp": "2026-11-30T17:02:00+00:00",
+  "pinned": false
+ }
+}
