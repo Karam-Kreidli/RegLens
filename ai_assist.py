@@ -119,19 +119,21 @@ def _evidence_hash(case: dict, articles: list[dict], kind: str) -> str:
     by_id = _article_map(articles)
     source = {
         "kind": kind,
-        "model_config": {
-            "base_url": _setting("REGLENS_LLM_BASE_URL"),
-            "model": _setting("REGLENS_LLM_MODEL"),
-            "provider": _setting("REGLENS_AI_PROVIDER"),
-            "anthropic_model": _setting("REGLENS_ANTHROPIC_MODEL"),
-            "openai_model": _setting("REGLENS_OPENAI_MODEL"),
-        },
         "case": {k: case.get(k) for k in ("id", "title", "label", "action", "home", "reason", "places")},
         "articles": {p.get("article_id"): by_id.get(p.get("article_id"), {}).get("text")
                      for p in case.get("places") or []},
         "prompt": (PROMPTS / f"{kind}.md").read_text(encoding="utf-8"),
     }
     return hashlib.sha256(json.dumps(source, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def _model_changed(entry: dict) -> bool:
+    """A saved draft is reused on any machine (the hash covers the evidence only). It is redrafted only
+    when a model is explicitly configured here and differs from the model that wrote it."""
+    wanted = _setting("REGLENS_LLM_MODEL") or _setting("REGLENS_ANTHROPIC_MODEL") or _setting("REGLENS_OPENAI_MODEL")
+    if not wanted or entry.get("mode") == "pasted":
+        return False
+    return bool(entry.get("model")) and entry.get("model") != wanted
 
 
 def verify_draft(draft: dict, articles: list[dict]) -> dict:
@@ -331,6 +333,7 @@ def draft_case(case: dict, articles: list[dict], kind: str = "recommend", *, for
         cache = _read_cache()
         entry = cache.get(cache_key)
         if (not force and isinstance(entry, dict) and entry.get("evidence_hash") == digest
+                and not _model_changed(entry)
                 and entry.get("mode") in {"api", "cached", "pasted"}
                 and (case.get("lane") != "definitions"
                      or entry.get("action") == "keep_with_justification"

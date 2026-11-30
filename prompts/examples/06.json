@@ -33,7 +33,7 @@
     ],
     "citations_verified": true,
     "unverified": [],
-    "evidence_hash": "6a5c0021fe1a32fcf6497aff734ca1da865cbf30562ead2255865a60cf459cdf",
+    "evidence_hash": "6c2df77910d10e5f8537833882af8c097ecbaeee28c55d274941e91ef1ca21d2",
     "created_at": "2026-11-30T16:43:24.554355+00:00"
   },
   "unify_wording": {
@@ -67,7 +67,7 @@
     ],
     "citations_verified": true,
     "unverified": [],
-    "evidence_hash": "ff9b3f1c0b32b3b3eb9dd794b782459662e9076437cf6a582105936e8ad1e384",
+    "evidence_hash": "ee59a4cadcafa2057bde89b8d1ec2bbee91b3d03ad5fa3d2cb19ff4a5e404b30",
     "created_at": "2026-11-30T16:43:40.138372+00:00"
   },
   "consistency_actions": []
