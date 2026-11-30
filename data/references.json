@@ -1,0 +1,1282 @@
+[
+ {
+  "from": "CAR-AGA-PART-ACM|ACM.DEF.A.001",
+  "to_regulation": "CAR-ADR-PART-ACM",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(1) The regulation specific to the discipline (CAR-ADR PART ACM);",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ACM|ACM.DEF.A.005",
+  "to_regulation": "CAR-DEF",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(a) Notwithstanding the definitions already contained in CAR DEF, CAR AGA and CAR SMS, the",
+  "resolved_regulation": "CAR-DEF"
+ },
+ {
+  "from": "CAR-AGA-PART-ACM|ACM.DEF.A.005",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(a) Notwithstanding the definitions already contained in CAR DEF, CAR AGA and CAR SMS, the",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ACM|ACM.DEF.A.005",
+  "to_regulation": "CAR-SMS",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(a) Notwithstanding the definitions already contained in CAR DEF, CAR AGA and CAR SMS, the",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ACM|ACM.OPS.CERT.D.005",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "accordance with aerodrome certification requirements stated in CAR AGA PART ADR, that",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-ACM|ACM.OPS.CERT.E.025",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(a) An aerodrome operator shall, in accordance with CAR AGA PART ADR ADR.OR.H.",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-ACM|ACM.OPS.CERT.G.005",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(a) In accordance with CAR AGA PART ADR ADR.OPS.B.070, an aerodrome operator shall",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-ACM|ACM.OPS.LAA.B.005(a)",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "aerodrome certification requirements stated in CAR AGA PART ADR;",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-ACM|ACM.OPS.LAA.E.005",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "In accordance with CAR AGA PART ADR ADR.OPS.B.070, an aerodrome operator  shall",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-ACM|ACM.OR.A.005",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "comply with applicable organisational requirements stated in CAR AGA PART ADR.",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-ACM|ACM.OR.A.005",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "operator shall comply with applicable organisational requirements stated in CAR AGA PART",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ACM|AMC1 ACM.OPS.CERT.G.005(a)",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(a) General requirements on aerodrome works safety is detailed in CAR AGA AMC1",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ACM|AMC6 ACM.OPS.CERT.E.020(a)",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "aerodrome, in accordance with CAR AGA PART ADR ADR.OR.H.070 requirements.",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-ACM|GM ACM.OPS.CERT.E.025(a)",
+  "to_regulation": "CAR-AGA-PART-TRG",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "specified in CAR AGA PART TRAINING.",
+  "resolved_regulation": "CAR-AGA-PART-TRG"
+ },
+ {
+  "from": "CAR-AGA-PART-ACM|GM ACM.OPS.LAA.C.025(a)",
+  "to_regulation": "CAR-AGA-PART-TRG",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "specified in CAR AGA PART TRAINING.",
+  "resolved_regulation": "CAR-AGA-PART-TRG"
+ },
+ {
+  "from": "CAR-AGA-PART-ACM|GM AMC1 ACM.OPS.CERT.A.005(b)",
+  "to_regulation": "CAR-SMS",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "Guidance on establishing and implementing safety oversight can refer to CAR SMS.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ACM|GM AMC1 ACM.OPS.CERT.E.025(a)",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "accordance with CAR AGA PART ADR Post Holders.",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-ACM|GM AMC1 ACM.OPS.LAA.C.005(b)",
+  "to_regulation": "CAR-SMS",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(a) Guidance on establishing and implementing safety oversight can refer to CAR SMS.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ACM|GM AMC2 ACM.OPS.LAA.C.025(a)",
+  "to_regulation": "CAR-AGA-PART-TRG",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "Refer to CAR AGA PART TRAINING for the detailed requirements on training and proficiency",
+  "resolved_regulation": "CAR-AGA-PART-TRG"
+ },
+ {
+  "from": "CAR-AGA-PART-ACM|GM1 ACM.OPS.CERT.D.005(a)",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "acceptance, in accordance with CAR AGA PART ADR Certification Requirements.",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-ACM|GM2 AMC6 ACM.OPS.CERT.D.005(a)",
+  "to_regulation": "CAR-FAP",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "to Civil Aviation Regulations Family Assistance Plan (CAR FAP).",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ACM|GM2 AMC6 ACM.OPS.CERT.D.005(a)",
+  "to_regulation": "CAR-PWP",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "Programme (CAR PWP).",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|ADR.DEF.A.001",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "The definitions within this part shall be applicable within CAR AGA.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "A certificate/lisence  issued by the Competent Authority under Civil Aviation Regulation (CAR AGA) for the",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|ADR.OPS.B.005",
+  "to_regulation": "CAR-AGA-PART-ACM",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(d) comply with all relevant CAR AGA PART ACM requirements.",
+  "resolved_regulation": "CAR-AGA-PART-ACM"
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|ADR.OPS.B.010",
+  "to_regulation": "CAR-AGA-PART-ACM",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(f) comply with all relevant CAR AGA PART ACM requirements.",
+  "resolved_regulation": "CAR-AGA-PART-ACM"
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|ADR.OPS.B.024",
+  "to_regulation": "CAR-AGA-PART-TRG",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "included in  CAR AGA PART TRG;",
+  "resolved_regulation": "CAR-AGA-PART-TRG"
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|ADR.OPS.B.075",
+  "to_regulation": "CAR-ASP-PART-ASSP",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "described in CAR ASP PART ASSP.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|ADR.OPS.C.005",
+  "to_regulation": "CAR-ANS-PART-CNS",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "accordance with the requirements of the CAR ANS PART CNS.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|ADR.OPS.C.011",
+  "to_regulation": "CAR-ANS-PART-AIS",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "promulgation and validity shall be in accordance with CAR ANS PART AIS.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|ADR.OPS.D.030",
+  "to_regulation": "CAR-ASP-PART-ROA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "signals in accordance with CAR ASP PART ROA.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|ADR.OPS.D.080",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(c) As the Competent Authority, the GCAA has implemented CAR AGA for the provision of",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|ADR.OPS.D.080",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(d) The CAR AGA is divided into the following parts:",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|ADR.OPS.D.080",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "CAR AGA Issue 01",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|ADR.OPS.D.080",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "CAR AGA PART ADR 2 Issue",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|ADR.OR.C.010",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "requirements of CAR AGA PART ADR, their formal arrangements for safeguarding of area within the",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|ADR.OR.D.010",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "requirements of CAR AGA, their arrangements for safeguarding of area within the OLS and beyond.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|ADR.OR.F.005",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(1) CAR AGA and other relevant publications by the GCAA including but not limiting to Safety",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|ADR.OR.F.005",
+  "to_regulation": "CAR-ANS-PART-MET",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(3) for meteorology services as stated in CAR ANS- PART MET- AERONAUTICAL METEOROLOGY",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|ADR.OR.F.005",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "with, and the adequacy of CAR AGA ,and for the continued improvement of safety levels.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|ADR.OR.F.030",
+  "to_regulation": "CAR-OCR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "reporting of safety events to the GCAA and adhere to the requirements established in CAR  OCR.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|ADR.OR.F.030",
+  "to_regulation": "CAR-OCR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "In accordance with CAR OCR.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|ADR.OR.F.030",
+  "to_regulation": "CAR-SMS",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(d) Aerodrome operators shall establish procedures to carry out investigation as defined in CAR SMS.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|ADR.OR.F.040",
+  "to_regulation": "CAR-AGA-PART-ACM",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(5) comply with all relevant requirements of CAR AGA PART ACM.",
+  "resolved_regulation": "CAR-AGA-PART-ACM"
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|ADR.OR.G.005",
+  "to_regulation": "CAR-SMS",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "of CAR SMS and their Quality Assurance System.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|ADR.OR.G.017",
+  "to_regulation": "CAR-AGA-PART-TRG",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "See CAR AGA PART TRG",
+  "resolved_regulation": "CAR-AGA-PART-TRG"
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|AMC1 ADR.OPS.A.015(a)(4)",
+  "to_regulation": "CAR-ASP-PART-ASSP",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "should be kept up to date by periodic survey as mentioned in CAR ASP PART ASSP.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|AMC1 ADR.OPS.B.024(c)",
+  "to_regulation": "CAR-AGA-PART-TRG",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "In addition to the requirements of CAR AGA  PART TRG , drivers who are expected to operate on the",
+  "resolved_regulation": "CAR-AGA-PART-TRG"
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|AMC1 ADR.OPS.B.075(d)",
+  "to_regulation": "CAR-ASP-PART-ASSP",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "in CAR ASP PART ASSP.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|AMC1 ADR.OPS.B.075(f)",
+  "to_regulation": "CAR-ANS",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(a) ILS critical and sensitive area should be protected as required in  CAR ANS, P ART  CNS, AMC3",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|AMC1 ADR.OR.C.010(e)(g)",
+  "to_regulation": "CAR-SMS",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "manual as required by CAR SMS ,including the SMS manual checklist;",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|AMC1 ADR.OR.D.010(d)(f)",
+  "to_regulation": "CAR-SMS",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "manual as required by CAR SMS ,including a SMS manual checklist;",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|AMC1 ADR.OR.F.030-2",
+  "to_regulation": "CAR-OCR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "The Aerodrome Operator should submit all reportable occurrences as defined in CAR OCR or unless",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|AMC1 ADR.OR.F.030-2",
+  "to_regulation": "CAR-OCR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "defined in CAR OCR, unless otherwise instructed by the GCAA.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|AMC1 ADR.OR.G.005(b)(11)",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "Aerodrome Operator  to monitor compliance with the relevant requirements of CAR AGA, as",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|AMC1 ADR.OR.G.005(b)(11)",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "as required in CAR AGA,  including those which have been subcontracted;",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|AMC3 ADR.OR.A.025(c)",
+  "to_regulation": "CAR-SMS",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "oversight of the organisation in accordance with these regulations and CAR SMS;",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|AMC3 ADR.OR.A.025(c)",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "applicable requirements of CAR AGA;",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|AMC3 ADR.OR.A.025(c)",
+  "to_regulation": "CAR-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "accuracy and timeliness of the quality assurance requirements in accordance with CAR  ADR",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|AMC3 ADR.OR.C.010(e)",
+  "to_regulation": "CAR-ANS-PART-MET",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "For Meteorological requirements refer to CAR ANS- PART MET- AERONAUTICAL METEOROLOGY SERVICE",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|AMC3 ADR.OR.D.010(d)",
+  "to_regulation": "CAR-ANS-PART-MET",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "For Meteorological requirements refer to CAR ANS- PART MET- AERONAUTICAL METEOROLOGY SERVICE",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|AMC3 ADR.OR.H.065",
+  "to_regulation": "CAR-SMS",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "Notwithstanding the requirements of CAR SMS,",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|GM1 ADR-DSN.H.405-2",
+  "to_regulation": "CAR-ANS-PART-AIS",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "contained in CAR ANS PART AIS.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|GM1 ADR-DSN.S.875",
+  "to_regulation": "CAR-ANS-PART-CNS",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "communications systems are provided in CAR ANS Part CNS.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|GM1 ADR-DSN.T.921",
+  "to_regulation": "CAR-ANS-PART-AIS",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "are given in CAR ANS PART AIS, Aeronautical Information Services.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|GM1 ADR.OPS.A.005",
+  "to_regulation": "CAR-ANS-PART-AIS",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(b) Implementation of CAR ANS PART AIS, concerning the availability of obstacle data according to Area",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|GM1 ADR.OPS.A.015",
+  "to_regulation": "CAR-ANS-PART-AIS",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(a) Detailed specifications concerning the AIRAC system are contained in CAR ANS PART AIS.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|GM1 ADR.OPS.A.070",
+  "to_regulation": "CAR-ANS-PART-AIS",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "CAR ANS PART AIS  protocols provide an appropriate means of notifying aerodrome users of EVS when",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|GM1 ADR.OPS.B.024(c)",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "CAR AGA, Part – TRG requires  the provision of training following the completion of the initial training, as",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|GM1 ADR.OR.C.010",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "• Compliance Matrix based on the CS in CAR AGA",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|GM1 ADR.OR.D.010(h)",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "• Compliance Matrix based on the CS in CAR AGA",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|GM1 ADR.OR.H.065",
+  "to_regulation": "CAR-CS",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "CAR CS-DSN reference",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|GM1 ADR.OR.H.065",
+  "to_regulation": "CAR-CS",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "CAR CS-DSN.D.### Except on a",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|GM2 ADR.OPS.B.024(d)",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "training and assessments should be based on requirements of CAR AGA, Part- TRG .",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|GM2 ADR.OPS.B.090",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "impact of the proposed changes involves deviations to CAR AGA, CAR ACM  and present alternative",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|GM2 ADR.OPS.B.090",
+  "to_regulation": "CAR-ACM",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "impact of the proposed changes involves deviations to CAR AGA, CAR ACM  and present alternative",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|GM2 ADR.OR.C.010(i)",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "demonstrated compliance with CAR AGA and that all regulatory and critical safety matters have",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|GM4 ADR.OPS.B.070(a)(b)",
+  "to_regulation": "CAR-AGA-PART-ACM",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(d) Refer to CAR AGA PART ACM for guidance on hot work requirements.",
+  "resolved_regulation": "CAR-AGA-PART-ACM"
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|WCS-ADR-WDSN.B.100",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(3) are marked, in accordance with CAR AGA Part ADR;",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|WCS-ADR-WDSN.B.105",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(3) lighted in accordance with CAR AGA, Part ADR.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-ADR|WCS-ADR-WDSN.B.160",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(c) The colour and form of marking displayed on objects shall be in accordance with CAR AGA, Part",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-TRG|GM1 AMC1 TRG.OR.A.005",
+  "to_regulation": "CAR-SMS",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "Refer to CAR SMS for guidance on establishing and implementing safety oversight.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|AMC1 VFI.OR.F.030-2",
+  "to_regulation": "CAR-OCR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "The operator should su bmit all reportable occurrences as defined in CAR OCR or unless specific alternative provisions are requested by the",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|AMC1 VFI.OR.F.030-2",
+  "to_regulation": "CAR-OCR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "Reports should be made as soon as possible and in any case within the relevant notification period defined in CAR OCR, unless  otherwise",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|AMC1 VFI.OR.K.040(a)",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(4) comprehensive knowledge of the applicable requirements of CAR AGA and associated ICAO documents.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|AMC2 VFI.OR.H.065(a)(b)",
+  "to_regulation": "CAR-VFI",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(l) Where specifically mentioned in this CAR VFI.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|AMC2 VFI.OR.K.040",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "requirements of CAR AGA, as well as any  other applicable regulatory requirements, or requirements established by them and to that",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|AMC3 VFI.EMR.C.A.025",
+  "to_regulation": "CAR-AGA-PART-TRG",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "requirements detailed in CAR AGA PART TRG.",
+  "resolved_regulation": "CAR-AGA-PART-TRG"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|AMC3 VFI.OR.A.035(c)",
+  "to_regulation": "CAR-SMS",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "performance, effectiveness and oversight of the organisation in accordance with these regulations and CAR SMS;",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|AMC3 VFI.OR.A.035(c)",
+  "to_regulation": "CAR-AGA-PART-VFI",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(1) should be responsible for overseeing that the helideck and its operations comply with the requirements of CAR AGA Part- VFI;",
+  "resolved_regulation": "CAR-AGA-PART-VFI"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|AMC3 VFI.OR.C2.010(f)(g)",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(1) the facilities, services, equipment and systems are in accordance with the CAR AGA , and further to review, inspection or certificate",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|AMC7 VFI.OR.A.035(b)(c)",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "CAR AGA, Part VFI.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|CS HPT-DSN.C.150",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "As indicated in CAR AGA PART ADR",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|CS HPT-DSN.D.305",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "The specifications of taxiway center line lights and taxiway edge lights in CAR AGA PART ADR, CS ADR-DSN are applicable to taxiways intended for",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|CS HPT-DSN.D.310",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(a) Arrangements for an aeronautical study of objects outside the obstacle limitation surface and for other objects are addressed in CAR AGA",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|CS VPT-DSN.C.310",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(2) The characteristics of the PAPI and APAPI system should correspond to those specifi ed in CAR AGA  PART ADR, except that the angular",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|CS VPT-DSN.C.325",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(6) The chromaticity and luminance of colours of ASPSL/LPs should conform to CAR AGA PART ADR, CS ADR-DSN.",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|CS VPT-DSN.C.325",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "Solid state lights and filament light sources should conform to the chromaticity of CAR AGA PART ADR, CS ADR-",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|CS VPT-DSN.C.355",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(see the certification specifications in CAR AGA PART",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|CS.HVI-DSN.016",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "runway is designed for as required in CAR AGA PART ADR.",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM AMC2 VFI.EMR.B.015",
+  "to_regulation": "CAR-AGA-PART-ACM",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "Guidance on testing of the emergency plan can be refer to CAR AGA PART ACM – Emergency Planning or ICAO Doc 9137, Part 7 - Airport Emergency",
+  "resolved_regulation": "CAR-AGA-PART-ACM"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM AMC2 VFI.EMR.C.A.010",
+  "to_regulation": "CAR-AGA-PART-ACM",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(c) Guidance on foam performance testing is given at CAR AGA PART ACM or Chapter 8, ICAO Doc 9137, Airport Services Manual Part I — Rescue",
+  "resolved_regulation": "CAR-AGA-PART-ACM"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM AMC2 VFI.EMR.C.A.025",
+  "to_regulation": "CAR-AGA-PART-ACM",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(e) Detailed guidance on fitness requirements for RFF personnel can refer to CAR AGA PART ACM – RESCUE AND FIREFIGHTING.",
+  "resolved_regulation": "CAR-AGA-PART-ACM"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM AMC3 VFI.EMR.C.A.025",
+  "to_regulation": "CAR-AGA-PART-TRG",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(c) Detailed guidance on detailed training and proficiency checks programmes for RFF personnel are given at CAR AGA PART TRG.",
+  "resolved_regulation": "CAR-AGA-PART-TRG"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM VFI.EMR.D.010",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "As indicated in CAR AGA PART ADR",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM VFI.EMR.D.010",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(a) CAR AGA Part ADR requirements concerning specifications on screening of non -aeronautical ground lights, and design of elevated and inset",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM VFI.EMR.D.010",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(e) The specifications for marking and lighting of obstacles included in CAR AGA PART ADR are equally applicable to heliports and winching areas.",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM VFI.EMR.D.010",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(g) The chromaticity and luminance of colours of LPs should conform to CAR AGA , Part ADR requirements.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM VFI.EMR.D.010",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "It is recommended that the specifications of taxiway center line lights and taxiway edge lights in CAR AGA PART ADR, CS ADR-DSN are applicable to",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM VFI.EMR.D.010",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(a) Arrangements for an aeronautical study of objects outside the obstacle limitation surface and for other objects are addressed in CAR AGA",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM VFI.EMR.D.010",
+  "to_regulation": "CAR-AGA-PART-AERODROMES",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "See CAR AGA PART AERODROMES.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM VFI.EMR.D.010",
+  "to_regulation": "CAR-ASP-PART-ROA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "shown in CAR ASP  PART ROA.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM1 CS VPT-DSN.A.065",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "aerodrome design rules (namely, CAR AGA PART ADR – ADR.DSN - Size of aprons).",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM1 CS VPT-DSN.B.125",
+  "to_regulation": "CAR-AIR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(b) Further guidance on how to protect airspace and surrounding during the backup procedure of VCA is provided in the CAR AIR OPS Regulation,",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM1 CS VPT-DSN.C.310",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(d) The characteristics of the lights are specified in CAR AGA PART ADR.",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM1 CS VPT-DSN.C.320",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "Solid state lights and filament light sources should conform to the chromaticity specifications in CAR AGA PART ADR.",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM1 CS VPT-DSN.C.350",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(a) Arrangements for a safety assessment of objects outside the OLSs (obstacle -free volume) and for other objects are addressed in CAR AGA",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM1 CS VPT-DSN.C.350",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(b) For obstacle marking and lighting specifications, refer to CAR AGA PART ADR.",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM1 CS.HVI-DSN.016",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(c) For further guidance refer CAR AGA PART ADR - GM1 ADR.OR.H.",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM1 CS.HVI-DSN.017",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(c) For further guidance refer CAR AGA PART ADR - GM1 ADR.OR.H.",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM1 HPT-DSN.D.260",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(a) CAR AGA Part ADR requirements  concerning specifications on screening of non-aeronautical ground lights, and design of elevated and inset",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM1 HPT-DSN.D.260",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(e) The specifications for marking and lighting of obstacles included in CAR AGA PART ADR are equally applicable to heliports and winching areas.",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM1 HPT-DSN.D.300",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(g) The chromaticity and luminance of colours of LPs should conform  to  CAR AGA , Part ADR requirements.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM1 VFI.EMR.C.A.005",
+  "to_regulation": "CAR-AGA-PART-AERODROMES",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "See CAR AGA PART AERODROMES.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM1 VFI.OR.E.010(b)",
+  "to_regulation": "CAR-AIR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "operations to these temporary operating sites will be subject to the requirements of CAR AIR OPS.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM1 VFI.OR.E.010(e)",
+  "to_regulation": "CAR-AIR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(c) Refer CAR AIR OPS - PART SPA, as amended / superseded for more details.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM1 VFI.OR.H.065",
+  "to_regulation": "CAR-SMS",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "Ref to CAR SMS for guidance on management of change.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM1.OR.C1.010",
+  "to_regulation": "CAR-AGA-PART-VFI",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "Operators of /applicants for Heliport Certificate of Registration should refer to Annex (1) of this CAR AGA PART VFI for guidance on the applicable",
+  "resolved_regulation": "CAR-AGA-PART-VFI"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM2 CS VPT-DSN.C.285",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(a) See CAR AGA PART ADR  concerning specifications on screening of non-aeronautical ground lights, and design of elevated and inset lights.",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM2 CS VPT-DSN.C.285",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(e) The specifications for marking and lighting of obstacles included in CAR AGA , PART ADR , are equally applicable to vertiports.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM2 VFI.OR.C2.010(h)",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(d) In the event of non -compliance with the requirements of this CAR AGA or unresolved safety defic iencies/concerns, the GCAA may refuse to",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM2 VFI.OR.C2.025(b)",
+  "to_regulation": "CAR-AGA-PART-ADR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "Refer CAR AGA PART ADR - GM3 ADR.OPS.",
+  "resolved_regulation": "CAR-AGA-PART-ADR"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM3 VFI.OPS.E.045",
+  "to_regulation": "CAR-ASP-PART-ROA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "shown  CAR ASP PART ROA.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|GM3 VFI.OR.K.015",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(c) In the event of non-compliance with the requirements of CAR AGA or unresolved safety deficiencies/concerns, the GCAA may refuse to grant",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|VFI.OR.C1.010",
+  "to_regulation": "CAR-AGA-PART-VFI",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "accordance with SECTION C2 - CERTIFICATION (VFI.OR.C2), in which case the applicable requirements of CAR AGA PART VFI  shall be met and",
+  "resolved_regulation": "CAR-AGA-PART-VFI"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|VFI.OR.C2.010",
+  "to_regulation": "CAR-AGA-PART-VFI",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(g) Applicant for certificate shall demonstrate to the GCAA their compliance to the applicable requirements of CAR AGA PART VFI.",
+  "resolved_regulation": "CAR-AGA-PART-VFI"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|VFI.OR.C2.020",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(1) the operator remaining in compliance with the relevant requirements of this CAR AGA and other applicable regulations and the",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|VFI.OR.C2.035",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(c) The proposed transferee shall meet the requirements set out in this CAR AGA.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|VFI.OR.E.010",
+  "to_regulation": "CAR-AIR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "operations to these locations shall comply with the requirements of CAR AIR OPS.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|VFI.OR.E.010",
+  "to_regulation": "CAR-AGA-PART-VFI",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "and obtain a Heliport Certificate of Registration as required by CAR AGA PART VFI.",
+  "resolved_regulation": "CAR-AGA-PART-VFI"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|VFI.OR.E.010",
+  "to_regulation": "CAR-AGA-PART-VFI",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "requirements of CAR AGA PART VFI and obtain a Certificate of Registration.",
+  "resolved_regulation": "CAR-AGA-PART-VFI"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|VFI.OR.E.010",
+  "to_regulation": "CAR-AIR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(d) Public interest site (PIS): As described in CAR AIR OPS – PART SPA, as amended/superseded.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|VFI.OR.F.005",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(1) CAR AGA and other relevant publications by the GCAA including but not limiting to Safety Decisions, Safety Alerts and any other relevant",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|VFI.OR.F.005",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "with the specification in this CAR AGA and other relevant CARs.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|VFI.OR.F.030",
+  "to_regulation": "CAR-OCR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "requirements established in CAR OCR.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|VFI.OR.F.030",
+  "to_regulation": "CAR-OCR",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "In accordance with CAR OCR.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|VFI.OR.F.040",
+  "to_regulation": "CAR-AGA-PART-VFI",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(5) comply with all relevant requirements of CAR AGA PART VFI.",
+  "resolved_regulation": "CAR-AGA-PART-VFI"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|VFI.OR.G.017",
+  "to_regulation": "CAR-AGA-PART-TRG",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "The  operator shall establish and implement a training and proficiency check programme as provided in CAR AGA PART TRG (TRG.OR.B.005 Training",
+  "resolved_regulation": "CAR-AGA-PART-TRG"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|VFI.OR.K.015-2",
+  "to_regulation": "CAR-AGA-PART-VFI",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(1) the PAO remaining in compliance with the relevant requirements of CAR AGA PART VFI and other applicable regulations;",
+  "resolved_regulation": "CAR-AGA-PART-VFI"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|VFI.OR.K.015-2",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "of access, to determine continued compliance with the relevant requirements of CAR AGA;",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|VFI.OR.K.037",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(a) establish an internal quality assurance system to ensure compliance with, and the adequacy of CAR AGA, and for the continued improvement",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|VFI.OR.K.037",
+  "to_regulation": "CAR-AGA-PART-VFI",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "CAR AGA PART VFI, before considering the helideck for operations and can only be operated when it meets the requirement of (e).",
+  "resolved_regulation": "CAR-AGA-PART-VFI"
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|VFI.OR.K.037",
+  "to_regulation": "CAR-AGA",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(g) Ensure that helideck operators under their overview demonstrate compliance to the relevant requirements of CAR AGA.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-AGA-PART-VFI|VFI.OR.K.038",
+  "to_regulation": "CAR-AGA-PART-VFI",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "(b) Ensure that the Heliport design and operations is fully compliant with CAR AGA PART VFI requirements;",
+  "resolved_regulation": "CAR-AGA-PART-VFI"
+ },
+ {
+  "from": "CAR-BR|11",
+  "to_regulation": "CAR-PART",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "CAR PART VIII and CAR PART IX.",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-BR|20",
+  "to_regulation": "CAR-M",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "continuing airworthiness management that must meet requirements of CAR-M or CAR-",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-BR|20",
+  "to_regulation": "CAR-M",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "This organisation shall meet the requirements of CAR-M or CAR-",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-DEF|Maintenance organisation’s exposition/ manual",
+  "to_regulation": "CAR-145",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "It contains the information specified by CAR 145.70 or CAR M 604 as applicable",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-DEF|Maintenance organisation’s exposition/ manual",
+  "to_regulation": "CAR-M",
+  "to_article": "604",
+  "resolved_id": null,
+  "quote": "It contains the information specified by CAR 145.70 or CAR M 604 as applicable",
+  "resolved_regulation": null
+ },
+ {
+  "from": "CAR-DEF|Maintenance programme",
+  "to_regulation": "CAR-21",
+  "to_article": null,
+  "resolved_id": null,
+  "quote": "A document approved by the Authority which establishes compliance with instructions issued by the Authority, the relevant CAR 21 organisation and any other approved instructions issued by the CAMO.",
+  "resolved_regulation": null
+ }
+]

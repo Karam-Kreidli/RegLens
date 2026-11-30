@@ -359,7 +359,7 @@ def _add_impact(cases, findings, references, cfg, articles_by_id=None):
     for c in cases:
         own = {p["article_id"] for p in c["places"]}
         imp = []
-        for a in own:
+        for a in sorted(own):
             # A definitions article holds hundreds of terms: its other findings are not this case's impact.
             near = [] if a in defs else sorted(touches.get(a, ()))
             for x in sorted(cited_by.get(a, ())) + near:

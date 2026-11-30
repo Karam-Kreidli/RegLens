@@ -128,6 +128,8 @@ def run(articles_path, config=None):
     if unverified:
         print(f"  WARNING: {unverified} findings have quotes not found in source text")
 
+    build_case_file(findings, articles)
+
     labels = os.path.join(DATA, "expert_labels.csv")
     if os.path.exists(labels):
         ev = _load_module("evaluate")
@@ -140,11 +142,58 @@ def run(articles_path, config=None):
     return findings
 
 
+def build_case_file(findings, articles):
+    """findings → data/cases.json (CORE-3). Never fails the pipeline."""
+    cases_mod = _load_module("cases")
+    if not cases_mod:
+        return None
+    refs = None
+    ref_path = os.path.join(DATA, "references.json")
+    if os.path.exists(ref_path):
+        with open(ref_path, encoding="utf-8") as fh:
+            refs = json.load(fh)
+    built = _step("cases.build_cases",
+                  lambda: cases_mod.build_cases(findings, articles, references=refs), None)
+    if built is not None:
+        _dump("cases.json", built)
+        print(f"\n[pipeline] wrote {len(built)} cases to {DATA}/cases.json")
+        print(cases_mod.stats(built))
+    return built
+
+
+def draft_top(cases, articles, top, kinds=("recommend",)):
+    """AI drafts for the top cases (demo cases first), only when a model endpoint is configured.
+    Cached drafts with unchanged evidence are reused; manual/error results are not saved."""
+    ai = _load_module("ai_assist")
+    if not ai or not hasattr(ai, "draft_case"):
+        print("[pipeline] ai_assist not available: no drafts")
+        return {}
+    if not (ai._setting("REGLENS_LLM_BASE_URL") if hasattr(ai, "_setting") else os.environ.get("REGLENS_LLM_BASE_URL")):
+        print("[pipeline] no REGLENS_LLM_BASE_URL in .env: skipping AI drafts (the app still offers manual mode)")
+        return {}
+    order = sorted(cases, key=lambda c: (not (c.get("extra") or {}).get("pinned"),
+                                          c.get("lane") == "other", -len(c.get("places") or [])))
+    picked = [c for c in order if c.get("lane") != "other"][:top]
+    got = Counter()
+    for i, c in enumerate(picked, 1):
+        kind = "obligation" if c.get("lane") == "obligations" else "recommend"
+        d = ai.draft_case(c, articles, kind=kind)
+        got[d.get("mode")] += 1
+        ok = "citations ok" if d.get("citations_verified") else "CHECK citations"
+        print(f"  [{i}/{len(picked)}] {d.get('mode'):<7} {ok:<15} {c['id'][:70]}")
+    print(f"[pipeline] drafts: " + ", ".join(f"{k} {v}" for k, v in got.items()))
+    return got
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mock", action="store_true", help="use data/mock_articles.json")
     ap.add_argument("--articles", default=os.path.join(DATA, "articles.json"))
     ap.add_argument("--config", help="optional JSON file with detector config (thresholds, icao_current, def_regulation)")
+    ap.add_argument("--cases-only", action="store_true",
+                    help="rebuild data/cases.json from the existing data/findings.json (seconds)")
+    ap.add_argument("--drafts", type=int, metavar="N", default=0,
+                    help="also draft AI recommendations for the top N cases (needs the model endpoint in .env)")
     args = ap.parse_args()
     path = os.path.join(DATA, "mock_articles.json") if args.mock else args.articles
     if not os.path.exists(path):
@@ -156,7 +205,22 @@ def main():
     elif os.path.exists("config.json"):
         with open("config.json", encoding="utf-8") as fh:
             config = json.load(fh)
-    run(path, config)
+    if args.cases_only:
+        with open(path, encoding="utf-8") as fh:
+            articles = json.load(fh)
+        with open(os.path.join(DATA, "findings.json"), encoding="utf-8") as fh:
+            findings = json.load(fh)
+        built = build_case_file(findings, articles)
+    else:
+        run(path, config)
+        with open(path, encoding="utf-8") as fh:
+            articles = json.load(fh)
+        built = None
+    if args.drafts:
+        if built is None:
+            with open(os.path.join(DATA, "cases.json"), encoding="utf-8") as fh:
+                built = json.load(fh)
+        draft_top(built, articles, args.drafts)
 
 
 if __name__ == "__main__":

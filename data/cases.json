@@ -6742,8 +6742,8 @@
   "home": "CAR-AGA-PART-ADR|AMC1 ADR.OR.D.010(e)",
   "reason": "Part-VFI AMC1 VFI.OR.K.015(d) repeats the requirement of Part-ADR AMC1 ADR.OR.D.010(e); keep it in Part-ADR AMC1 ADR.OR.D.010(e) and refer to it instead of repeating it.",
   "impact": [
-   "CAR-AGA-PART-ADR|AMC1 ADR.OR.C.010(f)",
-   "CAR-AGA-PART-VFI|AMC1 VFI.OR.C2.010(e)"
+   "CAR-AGA-PART-VFI|AMC1 VFI.OR.C2.010(e)",
+   "CAR-AGA-PART-ADR|AMC1 ADR.OR.C.010(f)"
   ],
   "finding_ids": [
    "duplicate_requirement:CAR-AGA-PART-ADR|AMC1 ADR.OR.D.010(e)+CAR-AGA-PART-VFI|AMC1 VFI.OR.K.015(d)"
@@ -6984,8 +6984,8 @@
   "home": "CAR-AGA-PART-ADR|GM1 ADR.OR.D.010(h)-2",
   "reason": "Part-VFI GM3 VFI.OR.K.015 repeats the requirement of Part-ADR GM1 ADR.OR.D.010(h)-2; keep it in Part-ADR GM1 ADR.OR.D.010(h)-2 and refer to it instead of repeating it.",
   "impact": [
-   "CAR-AGA-PART-ADR|GM1 ADR.OR.C.010(i)",
-   "CAR-AGA-PART-VFI|GM2 VFI.OR.C2.010(h)"
+   "CAR-AGA-PART-VFI|GM2 VFI.OR.C2.010(h)",
+   "CAR-AGA-PART-ADR|GM1 ADR.OR.C.010(i)"
   ],
   "finding_ids": [
    "duplicate_requirement:CAR-AGA-PART-ADR|GM1 ADR.OR.D.010(h)-2+CAR-AGA-PART-VFI|GM3 VFI.OR.K.015"
@@ -7634,8 +7634,8 @@
   "home": "CAR-AGA-PART-ADR|ADR.OR.C.030",
   "reason": "Part-VFI VFI.OR.C1.030(b) repeats the requirement of Part-ADR ADR.OR.C.030(b); keep it in Part-ADR ADR.OR.C.030(b) and refer to it instead of repeating it.",
   "impact": [
-   "CAR-AGA-PART-ADR|ADR.OR.D.030",
-   "CAR-AGA-PART-VFI|VFI.OR.C2.030"
+   "CAR-AGA-PART-VFI|VFI.OR.C2.030",
+   "CAR-AGA-PART-ADR|ADR.OR.D.030"
   ],
   "finding_ids": [
    "partial_overlap:CAR-AGA-PART-ADR|ADR.OR.C.030+CAR-AGA-PART-VFI|VFI.OR.C1.030"
@@ -7799,8 +7799,8 @@
   "home": "CAR-AGA-PART-ADR|GM1 ADR.OPS.B.001",
   "reason": "Part-ACM GM ACM.OPS.CERT.A.005(a) repeats the requirement of Part-ADR GM1 ADR.OPS.B.001(b); keep it in Part-ADR GM1 ADR.OPS.B.001(b) and refer to it instead of repeating it.",
   "impact": [
-   "CAR-AGA-PART-ACM|GM ACM.OPS.LAA.A.005(a)",
-   "CAR-AGA-PART-TRG|GM1 TRG.OR.A.005"
+   "CAR-AGA-PART-TRG|GM1 TRG.OR.A.005",
+   "CAR-AGA-PART-ACM|GM ACM.OPS.LAA.A.005(a)"
   ],
   "finding_ids": [
    "partial_overlap:CAR-AGA-PART-ACM|GM ACM.OPS.CERT.A.005(a)+CAR-AGA-PART-ADR|GM1 ADR.OPS.B.001"
@@ -7841,8 +7841,8 @@
   "home": "CAR-AGA-PART-ADR|GM1 ADR.OPS.B.001",
   "reason": "Part-ACM GM ACM.OPS.LAA.A.005(a) repeats the requirement of Part-ADR GM1 ADR.OPS.B.001(b); keep it in Part-ADR GM1 ADR.OPS.B.001(b) and refer to it instead of repeating it.",
   "impact": [
-   "CAR-AGA-PART-ACM|GM ACM.OPS.CERT.A.005(a)",
-   "CAR-AGA-PART-TRG|GM1 TRG.OR.A.005"
+   "CAR-AGA-PART-TRG|GM1 TRG.OR.A.005",
+   "CAR-AGA-PART-ACM|GM ACM.OPS.CERT.A.005(a)"
   ],
   "finding_ids": [
    "partial_overlap:CAR-AGA-PART-ACM|GM ACM.OPS.LAA.A.005(a)+CAR-AGA-PART-ADR|GM1 ADR.OPS.B.001"
@@ -8415,8 +8415,8 @@
   "home": "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.030(c)",
   "reason": "Part-VFI AMC1 VFI.OR.A.025(c) and Part-ADR AMC1 ADR.OR.A.030(c) share part of a requirement; align the shared wording and keep any difference in scope, or record why they differ.",
   "impact": [
-   "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.025(c)",
-   "CAR-AGA-PART-VFI|AMC1 VFI.OR.A.035(c)"
+   "CAR-AGA-PART-VFI|AMC1 VFI.OR.A.035(c)",
+   "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.025(c)"
   ],
   "finding_ids": [
    "partial_overlap:CAR-AGA-PART-ADR|AMC1 ADR.OR.A.030(c)+CAR-AGA-PART-VFI|AMC1 VFI.OR.A.025(c)"
@@ -8581,8 +8581,8 @@
   "home": "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.025(b)",
   "reason": "Part-VFI AMC1 VFI.OR.A.035(b) repeats the requirement of Part-ADR AMC1 ADR.OR.A.025(b); keep it in Part-ADR AMC1 ADR.OR.A.025(b) and refer to it instead of repeating it.",
   "impact": [
-   "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.030(b)",
-   "CAR-AGA-PART-VFI|AMC1 VFI.OR.A.025(b)"
+   "CAR-AGA-PART-VFI|AMC1 VFI.OR.A.025(b)",
+   "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.030(b)"
   ],
   "finding_ids": [
    "partial_overlap:CAR-AGA-PART-ADR|AMC1 ADR.OR.A.025(b)+CAR-AGA-PART-VFI|AMC1 VFI.OR.A.035(b)"
@@ -9078,8 +9078,8 @@
   "home": "CAR-AGA-PART-ADR|GM1 ADR.OR.C.006-2",
   "reason": "Part-VFI GM1 VFI.OR.K.010(b) repeats the requirement of Part-ADR GM1 ADR.OR.C.006-2(b); keep it in Part-ADR GM1 ADR.OR.C.006-2(b) and refer to it instead of repeating it.",
   "impact": [
-   "CAR-AGA-PART-ADR|GM1 ADR.OR.C.006",
-   "CAR-AGA-PART-VFI|GM1 VFI.OR.C2.006"
+   "CAR-AGA-PART-VFI|GM1 VFI.OR.C2.006",
+   "CAR-AGA-PART-ADR|GM1 ADR.OR.C.006"
   ],
   "finding_ids": [
    "partial_overlap:CAR-AGA-PART-ADR|GM1 ADR.OR.C.006-2+CAR-AGA-PART-VFI|GM1 VFI.OR.K.010"
@@ -9200,8 +9200,8 @@
   "home": "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.030(c)",
   "reason": "Part-VFI AMC1 VFI.OR.A.035(c) and Part-ADR AMC1 ADR.OR.A.030(c) share part of a requirement; align the shared wording and keep any difference in scope, or record why they differ.",
   "impact": [
-   "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.025(c)",
-   "CAR-AGA-PART-VFI|AMC1 VFI.OR.A.025(c)"
+   "CAR-AGA-PART-VFI|AMC1 VFI.OR.A.025(c)",
+   "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.025(c)"
   ],
   "finding_ids": [
    "partial_overlap:CAR-AGA-PART-ADR|AMC1 ADR.OR.A.030(c)+CAR-AGA-PART-VFI|AMC1 VFI.OR.A.035(c)"
@@ -9444,8 +9444,8 @@
   "home": "CAR-AGA-PART-ADR|ADR.OR.D.030",
   "reason": "Part-VFI VFI.OR.C1.030(b) repeats the requirement of Part-ADR ADR.OR.D.030; keep it in Part-ADR ADR.OR.D.030 and refer to it instead of repeating it.",
   "impact": [
-   "CAR-AGA-PART-ADR|ADR.OR.C.030",
-   "CAR-AGA-PART-VFI|VFI.OR.C2.030"
+   "CAR-AGA-PART-VFI|VFI.OR.C2.030",
+   "CAR-AGA-PART-ADR|ADR.OR.C.030"
   ],
   "finding_ids": [
    "partial_overlap:CAR-AGA-PART-ADR|ADR.OR.D.030+CAR-AGA-PART-VFI|VFI.OR.C1.030"
@@ -9940,8 +9940,8 @@
   "home": "CAR-AGA-PART-ACM|GM AMC2 ACM.OPS.LAA.C.025(a)",
   "reason": "Part-VFI AMC3 VFI.EMR.C.A.025 and Part-ACM GM AMC2 ACM.OPS.LAA.C.025(a) share part of a requirement; align the shared wording and keep any difference in scope, or record why they differ.",
   "impact": [
-   "CAR-AGA-PART-ACM|AMC2 ACM.OPS.LAA.C.025(a)",
-   "CAR-AGA-PART-TRG|TRG.OR.B.005-2"
+   "CAR-AGA-PART-TRG|TRG.OR.B.005-2",
+   "CAR-AGA-PART-ACM|AMC2 ACM.OPS.LAA.C.025(a)"
   ],
   "finding_ids": [
    "partial_overlap:CAR-AGA-PART-ACM|GM AMC2 ACM.OPS.LAA.C.025(a)+CAR-AGA-PART-VFI|AMC3 VFI.EMR.C.A.025"
@@ -10062,8 +10062,8 @@
   "home": "CAR-AGA-PART-ADR|AMC1 ADR.OR.D.010(e)",
   "reason": "Part-VFI AMC1 VFI.OR.C2.010(e) repeats the requirement of Part-ADR AMC1 ADR.OR.D.010(e); keep it in Part-ADR AMC1 ADR.OR.D.010(e) and refer to it instead of repeating it.",
   "impact": [
-   "CAR-AGA-PART-ADR|AMC1 ADR.OR.C.010(f)",
-   "CAR-AGA-PART-VFI|AMC1 VFI.OR.K.015(d)"
+   "CAR-AGA-PART-VFI|AMC1 VFI.OR.K.015(d)",
+   "CAR-AGA-PART-ADR|AMC1 ADR.OR.C.010(f)"
   ],
   "finding_ids": [
    "partial_overlap:CAR-AGA-PART-ADR|AMC1 ADR.OR.D.010(e)+CAR-AGA-PART-VFI|AMC1 VFI.OR.C2.010(e)"
@@ -10104,8 +10104,8 @@
   "home": "CAR-AGA-PART-ADR|GM1 ADR.OR.C.006-2",
   "reason": "Part-VFI GM1 VFI.OR.C2.006 repeats the requirement of Part-ADR GM1 ADR.OR.C.006-2; keep it in Part-ADR GM1 ADR.OR.C.006-2 and refer to it instead of repeating it.",
   "impact": [
-   "CAR-AGA-PART-ADR|GM1 ADR.OR.C.006",
-   "CAR-AGA-PART-VFI|GM1 VFI.OR.K.010"
+   "CAR-AGA-PART-VFI|GM1 VFI.OR.K.010",
+   "CAR-AGA-PART-ADR|GM1 ADR.OR.C.006"
   ],
   "finding_ids": [
    "partial_overlap:CAR-AGA-PART-ADR|GM1 ADR.OR.C.006-2+CAR-AGA-PART-VFI|GM1 VFI.OR.C2.006"
@@ -10393,8 +10393,8 @@
   "home": "CAR-AGA-PART-ACM|ACM.OPS.LAA.C.025",
   "reason": "Part-TRG TRG.OR.E.005(2) and Part-ACM ACM.OPS.LAA.C.025 share part of a requirement; align the shared wording and keep any difference in scope, or record why they differ.",
   "impact": [
-   "CAR-AGA-PART-ACM|ACM.OPS.CERT.E.025",
-   "CAR-AGA-PART-TRG|TRG.OR.D.005"
+   "CAR-AGA-PART-TRG|TRG.OR.D.005",
+   "CAR-AGA-PART-ACM|ACM.OPS.CERT.E.025"
   ],
   "finding_ids": [
    "partial_overlap:CAR-AGA-PART-ACM|ACM.OPS.LAA.C.025+CAR-AGA-PART-TRG|TRG.OR.E.005"
@@ -10435,8 +10435,8 @@
   "home": "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.030(b)",
   "reason": "Part-VFI AMC1 VFI.OR.A.035(b) repeats the requirement of Part-ADR AMC1 ADR.OR.A.030(b); keep it in Part-ADR AMC1 ADR.OR.A.030(b) and refer to it instead of repeating it.",
   "impact": [
-   "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.025(b)",
-   "CAR-AGA-PART-VFI|AMC1 VFI.OR.A.025(b)"
+   "CAR-AGA-PART-VFI|AMC1 VFI.OR.A.025(b)",
+   "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.025(b)"
   ],
   "finding_ids": [
    "partial_overlap:CAR-AGA-PART-ADR|AMC1 ADR.OR.A.030(b)+CAR-AGA-PART-VFI|AMC1 VFI.OR.A.035(b)"
@@ -10518,8 +10518,8 @@
   "home": "CAR-AGA-PART-ACM|ACM.OPS.CERT.E.025",
   "reason": "Part-TRG TRG.OR.E.005(1) and Part-ACM ACM.OPS.CERT.E.025(4) share part of a requirement; align the shared wording and keep any difference in scope, or record why they differ.",
   "impact": [
-   "CAR-AGA-PART-ACM|ACM.OPS.LAA.C.025",
-   "CAR-AGA-PART-TRG|TRG.OR.D.005"
+   "CAR-AGA-PART-TRG|TRG.OR.D.005",
+   "CAR-AGA-PART-ACM|ACM.OPS.LAA.C.025"
   ],
   "finding_ids": [
    "partial_overlap:CAR-AGA-PART-ACM|ACM.OPS.CERT.E.025+CAR-AGA-PART-TRG|TRG.OR.E.005"
@@ -10718,8 +10718,8 @@
   "home": "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.025(b)",
   "reason": "Part-VFI AMC1 VFI.OR.A.025(b) repeats the requirement of Part-ADR AMC1 ADR.OR.A.025(b); keep it in Part-ADR AMC1 ADR.OR.A.025(b) and refer to it instead of repeating it.",
   "impact": [
-   "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.030(b)",
-   "CAR-AGA-PART-VFI|AMC1 VFI.OR.A.035(b)"
+   "CAR-AGA-PART-VFI|AMC1 VFI.OR.A.035(b)",
+   "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.030(b)"
   ],
   "finding_ids": [
    "partial_overlap:CAR-AGA-PART-ADR|AMC1 ADR.OR.A.025(b)+CAR-AGA-PART-VFI|AMC1 VFI.OR.A.025(b)"
@@ -10882,8 +10882,8 @@
   "home": "CAR-AGA-PART-ACM|ACM.OPS.CERT.E.025",
   "reason": "Part-TRG TRG.OR.D.005(2) repeats the requirement of Part-ACM ACM.OPS.CERT.E.025(5); keep it in Part-ACM ACM.OPS.CERT.E.025(5) and refer to it instead of repeating it.",
   "impact": [
-   "CAR-AGA-PART-ACM|ACM.OPS.LAA.C.025",
-   "CAR-AGA-PART-TRG|TRG.OR.E.005"
+   "CAR-AGA-PART-TRG|TRG.OR.E.005",
+   "CAR-AGA-PART-ACM|ACM.OPS.LAA.C.025"
   ],
   "finding_ids": [
    "partial_overlap:CAR-AGA-PART-ACM|ACM.OPS.CERT.E.025+CAR-AGA-PART-TRG|TRG.OR.D.005"
@@ -11539,8 +11539,8 @@
   "home": "CAR-AGA-PART-ADR|AMC2 ADR.OR.C.010(e)",
   "reason": "Part-VFI VFI.OR.C1.015 repeats the requirement of Part-ADR AMC2 ADR.OR.C.010(e); keep it in Part-ADR AMC2 ADR.OR.C.010(e) and refer to it instead of repeating it.",
   "impact": [
-   "CAR-AGA-PART-ADR|AMC2 ADR.OR.D.010(d)",
-   "CAR-AGA-PART-VFI|AMC1 VFI.OR.C2.010(d)"
+   "CAR-AGA-PART-VFI|AMC1 VFI.OR.C2.010(d)",
+   "CAR-AGA-PART-ADR|AMC2 ADR.OR.D.010(d)"
   ],
   "finding_ids": [
    "partial_overlap:CAR-AGA-PART-ADR|AMC2 ADR.OR.C.010(e)+CAR-AGA-PART-VFI|VFI.OR.C1.015"
@@ -11829,8 +11829,8 @@
   "home": "CAR-AGA-PART-ADR|ADR.OR.C.025",
   "reason": "Part-VFI VFI.OR.K.025(a) repeats the requirement of Part-ADR ADR.OR.C.025(a); keep it in Part-ADR ADR.OR.C.025(a) and refer to it instead of repeating it.",
   "impact": [
-   "CAR-AGA-PART-ADR|ADR.OR.D.025",
-   "CAR-AGA-PART-VFI|VFI.OR.C2.025"
+   "CAR-AGA-PART-VFI|VFI.OR.C2.025",
+   "CAR-AGA-PART-ADR|ADR.OR.D.025"
   ],
   "finding_ids": [
    "partial_overlap:CAR-AGA-PART-ADR|ADR.OR.C.025+CAR-AGA-PART-VFI|VFI.OR.K.025"
