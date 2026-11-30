@@ -266,6 +266,39 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
 [data-testid="stSidebar"] { background:#15282E !important; border-color:var(--line) !important; }
 [data-testid="stSidebar"] *, [data-testid="stMarkdownContainer"],
 [data-testid="stWidgetLabel"], [data-testid="stCaptionContainer"] { color:var(--ink); }
+[data-testid="stSidebar"] [data-testid="stExpander"] details {
+  background:#1A2E35 !important; border-color:#4B666C !important;
+}
+[data-testid="stSidebar"] [data-testid="stExpander"] summary {
+  background:#233D45 !important; color:var(--ink) !important;
+}
+[data-testid="stSidebar"] [data-testid="stExpander"] summary:hover {
+  background:#2C4B53 !important;
+}
+[data-testid="stSidebar"] [data-testid="stExpander"] summary * { color:var(--ink) !important; }
+[data-testid="stSidebar"] [data-testid="stExpanderDetails"] {
+  background:#1A2E35 !important; border-color:#4B666C !important;
+}
+[data-testid="stSidebar"] .stMarkdown code {
+  background:#2D4750 !important; color:#E6EFEC !important;
+  border:1px solid #4B666C !important;
+}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+  opacity:1 !important; color:#B7C9C7 !important;
+}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] * {
+  color:#B7C9C7 !important;
+}
+[data-testid="stSidebar"] [data-testid="stSpinner"] *,
+[data-testid="stSidebar"] [data-testid="stSpinner"] svg {
+  color:var(--ink) !important;
+}
+[data-testid="stSidebar"] [data-testid="stSpinnerIcon"] {
+  border-top-color:var(--teal) !important;
+  border-right-color:rgba(124,200,193,.25) !important;
+  border-bottom-color:rgba(124,200,193,.25) !important;
+  border-left-color:rgba(124,200,193,.25) !important;
+}
 [data-testid="stFileUploaderDropzone"] {
   background:#20353C !important; border-color:var(--line) !important;
 }
