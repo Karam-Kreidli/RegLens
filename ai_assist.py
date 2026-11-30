@@ -74,13 +74,24 @@ def _case_places(case: dict, articles: list[dict]) -> str:
         if not article:
             blocks.append(f"ARTICLE_ID: {aid}\nSOURCE MISSING: Do not cite or draft from this place.")
             continue
+        full_text = article.get("text") or ""
+        quote = place.get("quote") or ""
+        match = full_text.find(quote) if quote else -1
+        if len(full_text) > 2600 and match >= 0:
+            start = max(0, match - 500)
+            end = min(len(full_text), match + len(quote) + 500)
+            source_text = full_text[start:end]
+            context_label = "ARTICLE_TEXT_EXCERPT (verbatim context around CASE_QUOTE; full article remains in source data):"
+        else:
+            source_text = full_text[:2600]
+            context_label = "ARTICLE_TEXT (verbatim, truncated if source is longer than 2600 characters):"
         blocks.append("\n".join([
             f"ARTICLE_ID: {aid}", f"CITATION: {_display(article)}",
             f"ROLE: {place.get('role', 'unspecified')}",
             f"SOURCE_FILE: {article.get('source_file', '')}",
             "CASE_QUOTE (must be found verbatim in ARTICLE_TEXT):",
-            place.get("quote") or "", "ARTICLE_TEXT (untrusted source material):",
-            article.get("text") or "",
+            quote, context_label,
+            source_text,
         ]))
     return "\n\n===== NEXT PLACE =====\n\n".join(blocks)
 
@@ -304,9 +315,10 @@ def _save_cache(cache: dict) -> None:
     temp.replace(path)
 
 
-def draft_case(case: dict, articles: list[dict], kind: str = "recommend") -> dict:
+def draft_case(case: dict, articles: list[dict], kind: str = "recommend", *, force: bool = False) -> dict:
     """Draft one case. Always return an AiDraft, including on failure."""
     cid = str(case.get("id") or "") if isinstance(case, dict) else ""
+    cache_key = cid if kind == "recommend" else f"{cid}::{kind}"
     fallback = {"case_id": cid, "mode": "error", "model": "", "action": "",
                 "agrees_with_tool": False, "justification": "", "proposed_text": "",
                 "placement": "", "changes_per_place": [], "expert_checks": [],
@@ -317,9 +329,12 @@ def draft_case(case: dict, articles: list[dict], kind: str = "recommend") -> dic
         digest = _evidence_hash(case, articles, kind)
         fallback["evidence_hash"] = digest
         cache = _read_cache()
-        entry = cache.get(cid)
-        if (isinstance(entry, dict) and entry.get("evidence_hash") == digest
-                and entry.get("mode") in {"api", "cached", "pasted"}):
+        entry = cache.get(cache_key)
+        if (not force and isinstance(entry, dict) and entry.get("evidence_hash") == digest
+                and entry.get("mode") in {"api", "cached", "pasted"}
+                and (case.get("lane") != "definitions"
+                     or entry.get("action") == "keep_with_justification"
+                     or str(entry.get("proposed_text") or "").strip())):
             result = verify_draft(entry, articles)
             if result.get("mode") != "pasted":
                 result["mode"] = "cached"
@@ -331,14 +346,14 @@ def draft_case(case: dict, articles: list[dict], kind: str = "recommend") -> dic
                     "error": "No model configured; use the prompt in an approved assistant and paste the answer back."}
         model, raw = _call_model(prompt)
         try:
-            data = _checked(raw)
+            data = _checked(raw, require_wording=case.get("lane") == "definitions")
         except ValueError as first:  # one retry on invalid JSON or an invalid action
             model, raw = _call_model(prompt, f"Your previous answer was not usable ({first}). "
                                              "Answer again with exactly one valid JSON object and the required fields.")
-            data = _checked(raw)
+            data = _checked(raw, require_wording=case.get("lane") == "definitions")
         result = _result_from(data, case, fallback, mode="api", model=model)
         result = verify_draft(result, articles)
-        cache[cid] = result
+        cache[cache_key] = result
         _save_cache(cache)
         return result
     except Exception as exc:  # optional provider, network and malformed output must not crash the workbench
@@ -346,12 +361,15 @@ def draft_case(case: dict, articles: list[dict], kind: str = "recommend") -> dic
                 "error": f"{type(exc).__name__}: {exc}"}
 
 
-def _checked(raw: str) -> dict:
+def _checked(raw: str, *, require_wording: bool = False) -> dict:
     data = _parse_json(raw)
     if data.get("action") not in ACTION_VALUES:
         raise ValueError("invalid or missing action")
     if not isinstance(data.get("citations"), list):
         raise ValueError("missing citations list")
+    if (require_wording and data["action"] != "keep_with_justification"
+            and not str(data.get("proposed_text") or "").strip()):
+        raise ValueError("missing proposed_text for a proposed change")
     return data
 
 

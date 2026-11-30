@@ -99,6 +99,22 @@ class DraftTests(unittest.TestCase):
         self.assertEqual(self.articles, original)
         self.assertNotIn("citations_verified", draft)
 
+    def test_large_article_context_fits_small_model_and_keeps_quote(self):
+        prompt = ai_assist.build_case_prompt(self.cases[0], self.articles)
+        self.assertLess(len(prompt), 10000)
+        for place in self.cases[0]["places"]:
+            self.assertIn(place["quote"], prompt)
+
+    def test_recommend_and_wording_have_separate_cached_drafts(self):
+        case = self.cases[0]
+        with patch.object(ai_assist, "_setting", side_effect=lambda n: "fake" if n == "ANTHROPIC_API_KEY" else ""), \
+             patch.object(ai_assist, "_call_model", return_value=("fake-model", self._fake(case))) as call:
+            ai_assist.draft_case(case, self.articles)
+            ai_assist.draft_case(case, self.articles, "unify_wording")
+            self.assertEqual(ai_assist.draft_case(case, self.articles)["mode"], "cached")
+            self.assertEqual(ai_assist.draft_case(case, self.articles, "unify_wording")["mode"], "cached")
+        self.assertEqual(call.call_count, 2)
+
 
 if __name__ == "__main__":
     unittest.main()
@@ -194,6 +210,20 @@ class EndpointTests(DraftTests):
         self.assertEqual(result["mode"], "api")
         self.assertEqual(len(server.requests), 2)
         self.assertIn("not usable", server.requests[1]["messages"][-1]["content"])
+
+    def test_missing_proposed_wording_retries_and_replaces_incomplete_cache(self):
+        case = self.cases[1]
+        incomplete = json.loads(self._fake(case))
+        incomplete["proposed_text"] = ""
+        server = self._serve([json.dumps(incomplete), self._fake(case)])
+        with self._settings(server.url, REGLENS_LLM_MODEL="Qwen/Qwen3.8-27B-FP8"):
+            old = {"case_id": case["id"], "mode": "api", "action": case["action"],
+                   "proposed_text": "", "evidence_hash": ai_assist._evidence_hash(case, self.articles, "recommend")}
+            ai_assist._save_cache({case["id"]: old})
+            result = ai_assist.draft_case(case, self.articles)
+        self.assertEqual(result["mode"], "api")
+        self.assertTrue(result["proposed_text"].startswith("DRAFT"))
+        self.assertEqual(len(server.requests), 2)
 
     def test_server_without_json_mode_falls_back(self):
         case = self.cases[2]

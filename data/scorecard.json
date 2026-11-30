@@ -1,0 +1,56 @@
+{
+  "ai3": {
+    "sample_size": 20,
+    "target": 20,
+    "drafts": 40,
+    "citations_verified": 40,
+    "citations_flagged": 0,
+    "agreement_count": 17,
+    "agreement_denominator": 20,
+    "demo_consistency": {
+      "case:definitions:apron": {
+        "actions": [
+          "harmonize_wording",
+          "harmonize_wording",
+          "harmonize_wording"
+        ],
+        "same_action_3_of_3": true
+      },
+      "case:definitions:apronmanagementservice": {
+        "actions": [
+          "cross_reference",
+          "cross_reference",
+          "cross_reference"
+        ],
+        "same_action_3_of_3": true
+      },
+      "case:obligations:CAR-AGA-PART-ADR|CS ADR-DSN.M.750+CAR-AGA-PART-VFI|CS VPT-DSN.C.340": {
+        "actions": [
+          "keep_with_justification",
+          "keep_with_justification",
+          "keep_with_justification"
+        ],
+        "same_action_3_of_3": true
+      },
+      "case:requirements:CAR-AGA-PART-ACM|ACM.OPS.CERT.G.005+CAR-AGA-PART-ADR|ADR.OPS.B.070": {
+        "actions": [
+          "cross_reference",
+          "cross_reference",
+          "cross_reference"
+        ],
+        "same_action_3_of_3": true
+      },
+      "case:references:CAR-DEF|Aerodrome certificate": {
+        "actions": [
+          "correct_reference",
+          "correct_reference",
+          "correct_reference"
+        ],
+        "same_action_3_of_3": true
+      }
+    },
+    "agreement_percent": 85.0,
+    "consistent_demo_cases": 5,
+    "model": "Qwen/Qwen3.8-27B-FP8"
+  }
+}

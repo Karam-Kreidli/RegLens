@@ -1,0 +1,57 @@
+{
+  "case_id": "case:other:CAR-AGA-PART-ACM|ACM.DEF.A.005",
+  "title": "Part-ACM ACM.DEF.A.005 cites CAR-SMS (not loaded)",
+  "tool_action": "keep_with_justification",
+  "recommend": {
+    "case_id": "case:other:CAR-AGA-PART-ACM|ACM.DEF.A.005",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "keep_with_justification",
+    "agrees_with_tool": true,
+    "justification": "The provision ACM.DEF.A.005 explicitly states that the definitions apply 'Notwithstanding the definitions already contained in CAR DEF, CAR AGA and CAR SMS'. This is a standard legal drafting technique to establish a specific hierarchy where local definitions override general ones. The reference to CAR-SMS is intentional and contextually necessary to clarify that these specific Aerodrome Crisis Management definitions take precedence over the general Safety Management System definitions. Since the source text for CAR-SMS is not loaded, RegLens cannot verify if the name is outdated, but the internal logic of the article supports the reference as a valid override clause. Therefore, the reference should be kept unless the expert confirms that 'CAR SMS' is an obsolete designation for the current SMS regulation.",
+    "proposed_text": "",
+    "placement": "CAR-AGA-PART-ACM|ACM.DEF.A.005",
+    "changes_per_place": [],
+    "expert_checks": [
+      "Verify if 'CAR SMS' is the current and correct regulatory identifier for the Safety Management System regulations in the GCAA framework.",
+      "Confirm that the intent of the 'Notwithstanding' clause is to allow Part-ACM definitions to override CAR-SMS definitions for the specific terms listed in this article."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ACM|ACM.DEF.A.005",
+        "quote": "(a) Notwithstanding the definitions already contained in CAR DEF, CAR AGA and CAR SMS, the"
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "7de6dac89779a5ecd1cc2e4cd5c766c50a5c4c5d73d7a99e2bf1a512fac520a5",
+    "created_at": "2026-11-30T16:51:39.190714+00:00"
+  },
+  "unify_wording": {
+    "case_id": "case:other:CAR-AGA-PART-ACM|ACM.DEF.A.005",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "keep_with_justification",
+    "agrees_with_tool": true,
+    "justification": "The article ACM.DEF.A.005 contains a cross-reference to 'CAR SMS' (Civil Aviation Regulations - Safety Management System). The source text for CAR-SMS is not present in the loaded dataset. Therefore, it is impossible to verify if the citation is current, if the name has changed (e.g., to CAR-SMS or a specific part number), or if the definitions referenced therein are consistent with the current Part-ACM definitions. Without the source text for CAR-SMS, no harmonization or correction can be safely drafted. The text is kept as is pending expert verification of the external reference.",
+    "proposed_text": "",
+    "placement": "",
+    "changes_per_place": [],
+    "expert_checks": [
+      "Verify if 'CAR SMS' is the correct and current regulatory identifier for the Safety Management System regulations.",
+      "Confirm if the definitions in CAR SMS are intended to be incorporated by reference or if they should be explicitly listed in Part-ACM.",
+      "Check if the phrase 'CAR DEF, CAR AGA and CAR SMS' requires updating to reflect any recent renumbering or consolidation of GCAA regulations."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ACM|ACM.DEF.A.005",
+        "quote": "(a) Notwithstanding the definitions already contained in CAR DEF, CAR AGA and CAR SMS, the"
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "1e66d2cbbadba9f7959355a1eab05681c209ca2ac053a37a359099987f5215fd",
+    "created_at": "2026-11-30T16:51:53.646780+00:00"
+  },
+  "consistency_actions": []
+}

@@ -1,0 +1,66 @@
+{
+  "case_id": "case:references:CAR-AGA-PART-ACM|ACM.DEF.A.001",
+  "title": "Part-ACM ACM.DEF.A.001 cites 'CAR-ADR-PART-ACM'",
+  "tool_action": "correct_reference",
+  "recommend": {
+    "case_id": "case:references:CAR-AGA-PART-ACM|ACM.DEF.A.001",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "correct_reference",
+    "agrees_with_tool": true,
+    "justification": "The citation 'CAR-ADR PART ACM' in CAR-AGA-PART-ACM|ACM.DEF.A.001 is inconsistent with the document's own identifier 'CAR-AGA-PART-ACM' and the source file name. 'CAR-ADR' typically refers to Aerodromes, whereas 'CAR-AGA' refers to Airports/Aerodrome General Administration or similar, and the document title is 'AERODROME CRISIS MANAGEMENT'. The reference should likely point to the specific discipline regulation within the same series or the correct part identifier for Aerodrome Crisis Management.",
+    "proposed_text": "DRAFT — (1) The regulation specific to the discipline (CAR-AGA PART ACM);",
+    "placement": "CAR-AGA-PART-ACM|ACM.DEF.A.001",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ACM|ACM.DEF.A.001",
+        "change": "Replace 'CAR-ADR PART ACM' with 'CAR-AGA PART ACM' or the correct specific discipline regulation identifier."
+      }
+    ],
+    "expert_checks": [
+      "Verify if 'CAR-ADR' is a typo for 'CAR-AGA' or if a separate 'CAR-ADR' regulation exists for Aerodrome Crisis Management.",
+      "Confirm the correct part identifier for the 'discipline specific' regulation referenced in the hierarchy."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ACM|ACM.DEF.A.001",
+        "quote": "(1) The regulation specific to the discipline (CAR-ADR PART ACM);"
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "7b20cc6ad8dc2055d361bf9acf45fa3874509485f6821011c767fc9b9fe29f64",
+    "created_at": "2026-11-30T16:52:07.268113+00:00"
+  },
+  "unify_wording": {
+    "case_id": "case:references:CAR-AGA-PART-ACM|ACM.DEF.A.001",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "correct_reference",
+    "agrees_with_tool": true,
+    "justification": "The source text in CAR-AGA-PART-ACM|ACM.DEF.A.001 cites 'CAR-ADR PART ACM', which is not the correct identifier for the loaded document (CAR-AGA-PART-ACM). The tool proposes correcting this to the valid document name 'CAR-AGA-PART-ACM'. This is a reference correction, not a harmonization of obligation strength or scope, as the text defines the order of precedence for definitions within the specific discipline.",
+    "proposed_text": "DRAFT — (1) The regulation specific to the discipline (CAR-AGA-PART-ACM);",
+    "placement": "CAR-AGA-PART-ACM|ACM.DEF.A.001",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ACM|ACM.DEF.A.001",
+        "change": "Replace 'CAR-ADR PART ACM' with 'CAR-AGA-PART-ACM' in paragraph (1) of the definition precedence list."
+      }
+    ],
+    "expert_checks": [
+      "Confirm that 'CAR-AGA-PART-ACM' is the correct and current identifier for the Aerodrome Crisis Management regulation.",
+      "Verify that no other cross-references in the document require similar corrections."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ACM|ACM.DEF.A.001",
+        "quote": "(1) The regulation specific to the discipline (CAR-ADR PART ACM);"
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "4c9a7ac401543ad3647d62b80d76f29da1b853a3085a3ef1c2a9cdacb1caa292",
+    "created_at": "2026-11-30T16:52:23.422424+00:00"
+  },
+  "consistency_actions": []
+}

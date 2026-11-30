@@ -1,0 +1,1404 @@
+{
+  "case:definitions:apronmanagementservice": {
+    "case_id": "case:definitions:apronmanagementservice",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The definition of 'apron management service (AMS)' in CAR-BR Art. 3(19) and CAR-AGA-PART-ADR ADR.DEF.A.005 is substantively identical to the definition in CAR-DEF. Following the hierarchy where CAR-DEF serves as the central repository for definitions, the specific regulations should reference the central definition rather than duplicating the text to ensure consistency and ease of maintenance.",
+    "proposed_text": "DRAFT — For CAR-BR Art. 3(19): Replace the full definition with a reference to CAR-DEF. For CAR-AGA-PART-ADR ADR.DEF.A.005: Replace the full definition with a reference to CAR-DEF.",
+    "placement": "CAR-DEF|Apron management service",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-BR|3",
+        "change": "Replace the text of paragraph (19) with a cross-reference to the definition in CAR-DEF."
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "change": "Replace the text of the definition with a cross-reference to the definition in CAR-DEF."
+      }
+    ],
+    "expert_checks": [
+      "Verify that CAR-DEF is the designated central definition source for all GCAA regulations.",
+      "Confirm that no specific operational context in CAR-BR or Part-ADR requires a distinct definition of AMS that differs from the general CAR-DEF definition."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-DEF|Apron management service",
+        "quote": "A service provided to regulate the activities and the movement of aircraft and vehicles on an apron."
+      },
+      {
+        "article_id": "CAR-BR|3",
+        "quote": "(19) ‘apron management service (AMS)’ means a service provided to regulate the activities and\nthe movement of aircraft and vehicles on an apron;"
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "quote": "‘Apron Management Service’\nA service provided to regulate the activities and the movement of aircraft and vehicles on an apron."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "efe6a0a448285b99e586c3d9a445ffcdc90a2cf53a7f9941a812b3ce6e258c0a",
+    "created_at": "2026-11-30T16:37:40.101099+00:00"
+  },
+  "case:definitions:apron": {
+    "case_id": "case:definitions:apron",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "harmonize_wording",
+    "agrees_with_tool": false,
+    "justification": "The definition of 'apron' in CAR-BR Art. 3(18) includes 'baggage' in the list of items for loading/unloading, whereas CAR-DEF 'Apron (APN)' and CAR-AGA-PART-ADR ADR.DEF.A.005 omit 'baggage'. Additionally, CAR-BR uses 'a defined area of an aerodrome' while the others specify 'on a land aerodrome'. To ensure regulatory consistency, the wording should be harmonized, likely by adopting the more specific CAR-DEF/Part-ADR phrasing or explicitly resolving the 'baggage' discrepancy, with CAR-DEF serving as the central definition referenced by other parts.",
+    "proposed_text": "DRAFT — A defined area, on a land aerodrome, intended to accommodate aircraft for purposes of loading or unloading passengers, mail or cargo, fuelling, parking or maintenance. [Expert to confirm if 'baggage' should be included based on operational intent]",
+    "placement": "CAR-DEF|Apron (APN)",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-DEF|Apron (APN)",
+        "change": "Retain as primary definition, subject to expert confirmation on 'baggage' inclusion."
+      },
+      {
+        "article_id": "CAR-BR|3",
+        "change": "Replace local definition with a cross-reference to CAR-DEF 'Apron (APN)' or harmonize wording to match CAR-DEF (removing 'baggage' if not intended, or adding it to CAR-DEF if intended)."
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "change": "Replace local definition with a cross-reference to CAR-DEF 'Apron (APN)' or harmonize wording to match CAR-DEF."
+      }
+    ],
+    "expert_checks": [
+      "Determine if 'baggage' is intentionally included in CAR-BR Art. 3(18) but omitted in CAR-DEF and Part-ADR, or if it is an inconsistency to be corrected.",
+      "Confirm if 'land aerodrome' is the correct scope for all regulations, as CAR-BR uses the broader 'aerodrome'.",
+      "Decide whether to maintain local definitions for specific parts (Part-ADR) or consolidate all references to CAR-DEF."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-DEF|Apron (APN)",
+        "quote": "A defined area, on a land aerodrome, intended to accommodate aircraft for purposes of loading or unloading passengers, mail or cargo, fuelling, parking or maintenance."
+      },
+      {
+        "article_id": "CAR-BR|3",
+        "quote": "(18) ‘apron’ means a defined area of an aerodrome intended to accommo date aircraft for\npurposes of loading or unloading passengers, baggage, mail or cargo, fuelling, parking or\nmaintenance;"
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "quote": "‘Apron’\nA defined area, on a land aerodrome intended to accommodate aircraft for purposes of loading or\nunloading passengers, mail or cargo, fuelling, parking, or maintenance."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "fc6e7b623f75a5849c53060c13bf6de714c967cd6028318d7241e54b2a9e947c",
+    "created_at": "2026-11-30T16:35:41.187326+00:00"
+  },
+  "case:definitions:apron::unify_wording": {
+    "case_id": "case:definitions:apron",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The definition of 'apron' in CAR-BR Art. 3(18) and Part-ADR ADR.DEF.A.005 is substantively identical to the definition in CAR-DEF 'Apron (APN)'. To avoid redundancy and ensure a single source of truth, the definitions in CAR-BR and Part-ADR should be replaced with cross-references to CAR-DEF. Note: CAR-BR includes 'baggage' in the list of items loaded/unloaded, whereas CAR-DEF and Part-ADR do not. This minor discrepancy should be resolved by the expert before finalizing the cross-reference, or the CAR-DEF definition should be updated to include 'baggage' if that is the intended scope.",
+    "proposed_text": "DRAFT — 'apron' has the meaning given to 'Apron (APN)' in CAR-DEF.",
+    "placement": "CAR-BR|3 and CAR-AGA-PART-ADR|ADR.DEF.A.005",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-BR|3",
+        "change": "Replace the text of paragraph (18) with a cross-reference to CAR-DEF 'Apron (APN)'. Expert to confirm if 'baggage' should be added to the CAR-DEF definition to match CAR-BR's current scope."
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "change": "Replace the definition text with a cross-reference to CAR-DEF 'Apron (APN)'."
+      }
+    ],
+    "expert_checks": [
+      "Confirm that the omission of 'baggage' in the CAR-DEF and Part-ADR definitions is intentional or if CAR-DEF should be updated to include 'baggage' to align with CAR-BR.",
+      "Approve the replacement of the full definitions in CAR-BR and Part-ADR with cross-references to CAR-DEF.",
+      "Verify that no other regulations rely on the specific wording of the CAR-BR or Part-ADR definitions in a way that would be affected by the change."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-DEF|Apron (APN)",
+        "quote": "A defined area, on a land aerodrome, intended to accommodate aircraft for purposes of loading or unloading passengers, mail or cargo, fuelling, parking or maintenance."
+      },
+      {
+        "article_id": "CAR-BR|3",
+        "quote": "(18) ‘apron’ means a defined area of an aerodrome intended to accommo date aircraft for\npurposes of loading or unloading passengers, baggage, mail or cargo, fuelling, parking or\nmaintenance;"
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "quote": "‘Apron’\nA defined area, on a land aerodrome intended to accommodate aircraft for purposes of loading or\nunloading passengers, mail or cargo, fuelling, parking, or maintenance."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "166b8b4346965dcbe469f2760a9bd2d29571ced13cb05c64e982d02ce683c0b7",
+    "created_at": "2026-11-30T16:34:10.422757+00:00"
+  },
+  "case:definitions:apronmanagementservice::unify_wording": {
+    "case_id": "case:definitions:apronmanagementservice",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The definition of 'apron management service' is identical in substance across CAR-DEF, CAR-BR, and Part-ADR. To avoid redundancy and ensure a single source of truth, the definitions in CAR-BR and Part-ADR should be replaced with cross-references to the canonical definition in CAR-DEF.",
+    "proposed_text": "DRAFT — 'apron management service (AMS)' has the meaning given in CAR-DEF.",
+    "placement": "CAR-DEF|Apron management service",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-DEF|Apron management service",
+        "change": "No change. This is the home definition."
+      },
+      {
+        "article_id": "CAR-BR|3",
+        "change": "Replace the text of paragraph (19) with: '(19) ‘apron management service (AMS)’ has the meaning given in CAR-DEF;'"
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "change": "Replace the definition text under 'Apron Management Service' with: 'Has the meaning given in CAR-DEF.'"
+      }
+    ],
+    "expert_checks": [
+      "Confirm that CAR-DEF is the designated common definitions document for all GCAA regulations.",
+      "Verify that the cross-reference format 'has the meaning given in CAR-DEF' is consistent with GCAA drafting standards for CAR-BR and Part-ADR.",
+      "Ensure that no other regulations rely on the specific wording in CAR-BR or Part-ADR that might differ in nuance (though current text is identical)."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-DEF|Apron management service",
+        "quote": "A service provided to regulate the activities and the movement of aircraft and vehicles on an apron."
+      },
+      {
+        "article_id": "CAR-BR|3",
+        "quote": "(19) ‘apron management service (AMS)’ means a service provided to regulate the activities and\nthe movement of aircraft and vehicles on an apron;"
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "quote": "‘Apron Management Service’\nA service provided to regulate the activities and the movement of aircraft and vehicles on an apron."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "cb87d349201ed06a4db6815f5c6ab39eaf628e2b6fd5f4d504837c7033393048",
+    "created_at": "2026-11-30T16:36:33.914042+00:00"
+  },
+  "case:obligations:CAR-AGA-PART-ADR|CS ADR-DSN.M.750+CAR-AGA-PART-VFI|CS VPT-DSN.C.340": {
+    "case_id": "case:obligations:CAR-AGA-PART-ADR|CS ADR-DSN.M.750+CAR-AGA-PART-VFI|CS VPT-DSN.C.340",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "keep_with_justification",
+    "agrees_with_tool": false,
+    "justification": "The provisions address different infrastructure types with distinct operational contexts. CAR-AGA-PART-ADR|CS ADR-DSN.M.750 governs fixed-wing aprons where 'shall' indicates a mandatory safety requirement for shadow minimization. CAR-AGA-PART-VFI|CS VPT-DSN.C.340 governs Vertical Flight Infrastructure (VFI) for VTOL aircraft, where 'should' is used consistently throughout the article (e.g., 'VCA stand floodlighting should be provided', 'floodlights should be located'). This suggests a deliberate regulatory choice to provide flexibility in VFI design, possibly due to the different operational constraints of VTOL stands compared to fixed-wing aprons. Harmonizing the wording would ignore this intentional distinction in obligation level between the two parts.",
+    "proposed_text": "",
+    "placement": "N/A",
+    "changes_per_place": [],
+    "expert_checks": [
+      "Confirm that the use of 'should' in Part-VFI is intentional to allow flexibility for VTOL stand design, unlike the mandatory 'shall' in Part-ADR for fixed-wing aprons.",
+      "Verify if there are specific operational or safety reasons why VCA stands do not require the same mandatory shadow minimization as fixed-wing aircraft stands."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|CS ADR-DSN.M.750",
+        "quote": "The arrangement and aiming of\nfloodlights shall be such that an aircraft stand receives light from two or more directions to\nminimise shadows."
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|CS VPT-DSN.C.340",
+        "quote": "The arrangement and aiming of floodlights should be such that a VCA stand receives  light from\ntwo or more directions to minimise shadows."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "7023ffd21d3b661088090628941818e0b1a483c372777d5b019bd164870f9ff8",
+    "created_at": "2026-11-30T16:40:04.068842+00:00"
+  },
+  "case:obligations:CAR-AGA-PART-ADR|CS ADR-DSN.M.750+CAR-AGA-PART-VFI|CS VPT-DSN.C.340::unify_wording": {
+    "case_id": "case:obligations:CAR-AGA-PART-ADR|CS ADR-DSN.M.750+CAR-AGA-PART-VFI|CS VPT-DSN.C.340",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "keep_with_justification",
+    "agrees_with_tool": false,
+    "justification": "The sources use different obligation strengths ('shall' in Part-ADR vs 'should' in Part-VFI) and different scopes (apron/aircraft stand vs VCA stand). Part-ADR CS ADR-DSN.M.750(c) mandates the arrangement with 'shall', while Part-VFI CS VPT-DSN.C.340(c) uses 'should'. These differences may reflect distinct regulatory intents or safety criticalities for fixed-wing aprons versus vertical flight infrastructure. Harmonizing the wording without expert confirmation would risk altering the legal obligation or ignoring sector-specific distinctions. Therefore, the current wording is preserved pending expert decision on whether the difference in obligation strength is intentional.",
+    "proposed_text": "DRAFT — No change proposed. Current text retained in both locations pending expert review of obligation strength and scope differences.",
+    "placement": "No change",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|CS ADR-DSN.M.750",
+        "change": "No change"
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|CS VPT-DSN.C.340",
+        "change": "No change"
+      }
+    ],
+    "expert_checks": [
+      "Confirm if the difference in obligation strength ('shall' in Part-ADR vs 'should' in Part-VFI) is intentional based on the different operational contexts (apron vs VCA stand).",
+      "Determine if the scope difference (aircraft stand vs VCA stand) justifies the different wording or if a unified obligation is required.",
+      "Approve or reject any future harmonization of the obligation strength."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|CS ADR-DSN.M.750",
+        "quote": "The arrangement and aiming of\nfloodlights shall be such that an aircraft stand receives light from two or more directions to\nminimise shadows."
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|CS VPT-DSN.C.340",
+        "quote": "The arrangement and aiming of floodlights should be such that a VCA stand receives  light from\ntwo or more directions to minimise shadows."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "42c1cdbc6bdbbe34261d7ab05e8391af7d34590ef6641d4d93fcb0b913be8f3f",
+    "created_at": "2026-11-30T16:39:06.447846+00:00"
+  },
+  "case:requirements:CAR-AGA-PART-ACM|ACM.OPS.CERT.G.005+CAR-AGA-PART-ADR|ADR.OPS.B.070": {
+    "case_id": "case:requirements:CAR-AGA-PART-ACM|ACM.OPS.CERT.G.005+CAR-AGA-PART-ADR|ADR.OPS.B.070",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "Part-ACM ACM.OPS.CERT.G.005 explicitly cites 'In accordance with CAR AGA PART ADR ADR.OPS.B.070' and then repeats the substantive requirements of ADR.OPS.B.070(a)-(c). Since the Part-ACM provision already establishes the legal link to the Part-ADR provision, the verbatim repetition of the specific safety measures (including the work permit system) in ACM.OPS.CERT.G.005(1)-(3) is redundant. The requirement should be maintained in the primary operational regulation (Part-ADR) and referenced in the crisis management context (Part-ACM) to avoid divergence.",
+    "proposed_text": "DRAFT — (a) In accordance with CAR AGA PART ADR ADR.OPS.B.070, an aerodrome operator shall establish and implement procedures to ensure aerodrome works safety as specified therein.",
+    "placement": "CAR-AGA-PART-ACM|ACM.OPS.CERT.G.005",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ACM|ACM.OPS.CERT.G.005",
+        "change": "Replace sub-paragraphs (1), (2), and (3) with a single reference to the procedures established under ADR.OPS.B.070."
+      }
+    ],
+    "expert_checks": [
+      "Verify that Part-ACM does not require independent certification of these specific works safety procedures separate from the Part-ADR compliance.",
+      "Confirm that the 'Aerodrome Crisis Management' context does not necessitate a distinct, standalone statement of these safety measures for emergency planning purposes."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.OPS.B.070",
+        "quote": "(c) airfield work permit system is established and implemented involving all relevant stake holders."
+      },
+      {
+        "article_id": "CAR-AGA-PART-ACM|ACM.OPS.CERT.G.005",
+        "quote": "(3) airfield work permit system is established and implemented involving all relevant stake\nholders."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "688f2037f75c42f97ec208afdbc15e3ca61353dda852c90519400a8e177fee1d",
+    "created_at": "2026-11-30T16:41:55.436973+00:00"
+  },
+  "case:requirements:CAR-AGA-PART-ACM|ACM.OPS.CERT.G.005+CAR-AGA-PART-ADR|ADR.OPS.B.070::unify_wording": {
+    "case_id": "case:requirements:CAR-AGA-PART-ACM|ACM.OPS.CERT.G.005+CAR-AGA-PART-ADR|ADR.OPS.B.070",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "Part-ACM ACM.OPS.CERT.G.005 explicitly states 'In accordance with CAR AGA PART ADR ADR.OPS.B.070' and then repeats the three sub-points of ADR.OPS.B.070. The requirement in ADR.OPS.B.070 is the primary operational standard for Aerodrome Operators. The repetition in Part-ACM is redundant given the explicit cross-reference already present in the ACM text. The proposed action is to remove the repeated sub-points (1)-(3) from Part-ACM and rely on the existing cross-reference to Part-ADR, ensuring a single source of truth for the operational procedures.",
+    "proposed_text": "DRAFT — AERODROME WORKS SAFETY\n(a) In accordance with CAR AGA PART ADR ADR.OPS.B.070, an aerodrome operator shall establish and implement procedures to ensure that:\n(1) aircraft safety is not affected by aerodrome works;\n(2) aerodrome works safety is not affected by aerodrome operational activities; and\n(3) airfield work permit system is established and implemented involving all relevant stake holders.",
+    "placement": "CAR-AGA-PART-ACM|ACM.OPS.CERT.G.005",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ACM|ACM.OPS.CERT.G.005",
+        "change": "Remove sub-points (1), (2), and (3) as they are fully covered by the cross-reference to CAR-AGA-PART-ADR ADR.OPS.B.070. Retain the introductory sentence 'In accordance with CAR AGA PART ADR ADR.OPS.B.070, an aerodrome operator shall establish and implement procedures to ensure that:' or replace the entire paragraph with a direct reference if the introductory text is deemed unnecessary. Note: The current text already contains the cross-reference, so the change is primarily the deletion of the redundant list items."
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.OPS.B.070",
+        "change": "No change. This remains the home article for the requirement."
+      }
+    ],
+    "expert_checks": [
+      "Confirm that Part-ACM does not require independent verification of these specific sub-points separate from the Part-ADR compliance.",
+      "Verify that the cross-reference 'CAR AGA PART ADR ADR.OPS.B.070' in Part-ACM is sufficient to bind the Aerodrome Operator to the specific sub-points (a), (b), and (c) of ADR.OPS.B.070 without restating them.",
+      "Check if 'stake holders' vs 'stakeholders' spelling consistency is required across both parts (ADR uses 'stake holders', ACM uses 'stake holders' in the quote but line break splits it)."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.OPS.B.070",
+        "quote": "(c) airfield work permit system is established and implemented involving all relevant stake holders."
+      },
+      {
+        "article_id": "CAR-AGA-PART-ACM|ACM.OPS.CERT.G.005",
+        "quote": "(3) airfield work permit system is established and implemented involving all relevant stake\nholders."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "983e81d6a6cd64ec7e17f23013535a2ab3cc87c29339924dedfda4f8fc2eba3f",
+    "created_at": "2026-11-30T16:40:42.722336+00:00"
+  },
+  "case:references:CAR-DEF|Aerodrome certificate": {
+    "case_id": "case:references:CAR-DEF|Aerodrome certificate",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "correct_reference",
+    "agrees_with_tool": true,
+    "justification": "The definition in CAR-DEF|Aerodrome certificate cites 'Civil Aviation Regulation Part IX'. According to the tool's reasoning, this legacy reference corresponds to current regulations such as CAR-ADR. The action is to update the citation to the current valid regulation identifier.",
+    "proposed_text": "DRAFT — A certificate issued by the Authority under CAR-ADR, for the operation of an aerodrome.",
+    "placement": "CAR-DEF|Aerodrome certificate",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-DEF|Aerodrome certificate",
+        "change": "Replace 'Civil Aviation Regulation Part IX' with the current regulation identifier (e.g., CAR-ADR) confirmed by the expert."
+      }
+    ],
+    "expert_checks": [
+      "Confirm which specific current regulation (e.g., CAR-ADR, CAR-AGA-PART-ADR, etc.) is the correct successor to 'Civil Aviation Regulation Part IX' for the definition of Aerodrome certificate.",
+      "Verify if the definition text requires any other updates to align with the current regulatory framework."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-DEF|Aerodrome certificate",
+        "quote": "A certificate issued by the Authority under Civil Aviation Regulation Part IX, for the operation of an aerodrome."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "2966d4208a7b2607d93e554c78fcf7c64b3b3720721c316a02d3b74e3562c5af",
+    "created_at": "2026-11-30T16:43:11.456950+00:00"
+  },
+  "case:references:CAR-DEF|Aerodrome certificate::unify_wording": {
+    "case_id": "case:references:CAR-DEF|Aerodrome certificate",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "correct_reference",
+    "agrees_with_tool": true,
+    "justification": "The current reference to 'Civil Aviation Regulation Part IX' is outdated. The tool identifies that this part has been superseded by a suite of CAR-AGA documents (CAR-ADR, CAR-AGA-PART-ADR, CAR-AGA-PART-ACM, CAR-AGA-PART-TRG, CAR-AGA-PART-VFI). As the specific successor document governing the issuance of the Aerodrome Certificate is not explicitly defined in the provided source text, the reference cannot be automatically corrected to a single specific document without expert confirmation. The draft preserves the original wording but flags the reference for expert resolution to ensure the correct current regulation is cited.",
+    "proposed_text": "DRAFT — A certificate issued by the Authority under [EXPERT TO CONFIRM: CAR-ADR / CAR-AGA-PART-ADR / etc.], for the operation of an aerodrome.",
+    "placement": "CAR-DEF|Aerodrome certificate",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-DEF|Aerodrome certificate",
+        "change": "Replace 'Civil Aviation Regulation Part IX' with the confirmed current regulation identifier."
+      }
+    ],
+    "expert_checks": [
+      "Confirm which specific current document (e.g., CAR-ADR, CAR-AGA-PART-ADR, etc.) is the correct legal basis for the issuance of the Aerodrome Certificate.",
+      "Verify if the definition requires a specific part or section number within the confirmed document."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-DEF|Aerodrome certificate",
+        "quote": "A certificate issued by the Authority under Civil Aviation Regulation Part IX, for the operation of an aerodrome."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "d8eb7553bad7394679496b9c18838db653b70c264143cab74161d89ae23af642",
+    "created_at": "2026-11-30T16:42:29.117372+00:00"
+  },
+  "case:definitions:aerodromeelevation": {
+    "case_id": "case:definitions:aerodromeelevation",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The definition of 'Aerodrome Elevation' in CAR-AGA-PART-ADR (ADR.DEF.A.005) is identical to the definition in CAR-DEF. According to the hierarchy of regulations, CAR-DEF serves as the common definitions source. To avoid redundancy and ensure consistency, the specific regulation (Part-ADR) should reference the common definition rather than repeating it verbatim.",
+    "proposed_text": "DRAFT — ‘Aerodrome Elevation’ has the meaning given in CAR-DEF.",
+    "placement": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "change": "Replace the verbatim definition with a cross-reference to CAR-DEF."
+      }
+    ],
+    "expert_checks": [
+      "Verify that no other Part-ADR specific context requires a distinct definition of Aerodrome Elevation that differs from the general CAR-DEF definition.",
+      "Confirm that the cross-reference format aligns with GCAA drafting standards for Part-ADR."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-DEF|Aerodrome elevation",
+        "quote": "The elevation of the highest point of the landing area."
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "quote": "‘Aerodrome Elevation’\nThe elevation of the highest point of the landing area."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "6a5c0021fe1a32fcf6497aff734ca1da865cbf30562ead2255865a60cf459cdf",
+    "created_at": "2026-11-30T16:43:24.554355+00:00"
+  },
+  "case:definitions:aerodromeelevation::unify_wording": {
+    "case_id": "case:definitions:aerodromeelevation",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The definition of 'Aerodrome Elevation' in CAR-AGA Part-ADR (ADR.DEF.A.005) is identical to the definition in CAR-DEF. To maintain a single source of truth and reduce redundancy, the definition should be retained in CAR-DEF, and Part-ADR should reference it rather than repeating the text.",
+    "proposed_text": "DRAFT — 'Aerodrome Elevation' has the meaning given in CAR-DEF.",
+    "placement": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "change": "Replace the verbatim definition 'The elevation of the highest point of the landing area.' with a cross-reference to CAR-DEF."
+      }
+    ],
+    "expert_checks": [
+      "Confirm that CAR-DEF is the designated home for this definition and that Part-ADR is permitted to reference it directly.",
+      "Verify that no other Part-ADR articles rely on the local definition in a way that would break if the text is removed."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-DEF|Aerodrome elevation",
+        "quote": "The elevation of the highest point of the landing area."
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "quote": "‘Aerodrome Elevation’\nThe elevation of the highest point of the landing area."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "ff9b3f1c0b32b3b3eb9dd794b782459662e9076437cf6a582105936e8ad1e384",
+    "created_at": "2026-11-30T16:43:40.138372+00:00"
+  },
+  "case:definitions:aerodromemappingdatabase": {
+    "case_id": "case:definitions:aerodromemappingdatabase",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The definition of 'Aerodrome Mapping Database (AMDB)' in CAR-AGA-PART-ADR ADR.DEF.A.005 is identical to the definition in CAR-DEF. According to the hierarchy of regulations, specific parts (like Part-ADR) should refer to the common definitions in CAR-DEF rather than duplicating them, unless a specific override is intended. Since the text is word-for-word identical, no substantive conflict exists, and the appropriate action is to replace the duplicate definition in Part-ADR with a cross-reference to CAR-DEF.",
+    "proposed_text": "DRAFT — ‘Aerodrome Mapping Database (AMDB)’\nAs defined in CAR-DEF.",
+    "placement": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "change": "Replace the full definition text with a cross-reference to CAR-DEF."
+      }
+    ],
+    "expert_checks": [
+      "Confirm that no specific operational nuance in Part-ADR requires a distinct definition for AMDB that differs from the general CAR-DEF definition.",
+      "Verify that the cross-reference format aligns with GCAA drafting standards for Part-ADR definitions."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-DEF|Aerodrome mapping database (AMDB)",
+        "quote": "A collection of aerodrome mapping data organized and arranged as a structured data set."
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "quote": "‘Aerodrome Mapping Database (AMDB)’\nA collection of aerodrome mapping data organized and arranged as a structured data set."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "283899c1746ac70cea02f37ef15e05d6b9cb28453f7ccf21fa97a362fac88b13",
+    "created_at": "2026-11-30T16:43:55.807902+00:00"
+  },
+  "case:definitions:aerodromemappingdatabase::unify_wording": {
+    "case_id": "case:definitions:aerodromemappingdatabase",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The definition of 'Aerodrome Mapping Database (AMDB)' in CAR-AGA-PART-ADR ADR.DEF.A.005 is identical to the definition in CAR-DEF. To avoid redundancy and ensure a single source of truth, the definition in Part-ADR should be replaced with a cross-reference to CAR-DEF, provided the expert confirms that CAR-DEF is the intended authoritative source for this term across all regulations.",
+    "proposed_text": "DRAFT — ‘Aerodrome Mapping Database (AMDB)’\nAs defined in CAR-DEF.",
+    "placement": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "change": "Replace the full definition text with a cross-reference to CAR-DEF."
+      }
+    ],
+    "expert_checks": [
+      "Confirm that CAR-DEF is the designated home for the definition of 'Aerodrome Mapping Database (AMDB)' and that Part-ADR should not maintain its own independent definition.",
+      "Verify that no other regulations rely on the specific formatting or context of the Part-ADR definition that would be lost by cross-referencing."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-DEF|Aerodrome mapping database (AMDB)",
+        "quote": "A collection of aerodrome mapping data organized and arranged as a structured data set."
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "quote": "‘Aerodrome Mapping Database (AMDB)’\nA collection of aerodrome mapping data organized and arranged as a structured data set."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "82b6b0127e0c282569ec317f4e7353f57df6baf0f557c1042f01299acd3b225e",
+    "created_at": "2026-11-30T16:44:13.601698+00:00"
+  },
+  "case:definitions:aerodromereferencepoint": {
+    "case_id": "case:definitions:aerodromereferencepoint",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The definition of 'Aerodrome Reference Point' in CAR-AGA-PART-ADR ADR.DEF.A.005 is identical to the definition in CAR-DEF. According to the hierarchy of regulations, CAR-DEF serves as the common definitions source. To avoid redundancy and ensure consistency, the specific part (Part-ADR) should reference the central definition in CAR-DEF rather than repeating the text verbatim.",
+    "proposed_text": "DRAFT — 'Aerodrome Reference Point' has the meaning given in CAR-DEF.",
+    "placement": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "change": "Replace the verbatim definition with a cross-reference to CAR-DEF."
+      }
+    ],
+    "expert_checks": [
+      "Verify that no other Part-ADR specific context requires a distinct definition for 'Aerodrome Reference Point' that differs from the general CAR-DEF definition.",
+      "Confirm that the cross-reference format aligns with GCAA drafting standards for Part-ADR definitions."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-DEF|Aerodrome Reference Point (ARP)",
+        "quote": "The designated geographical location of an aerodrome."
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "quote": "‘Aerodrome Reference Point’\nThe designated geographical location of an aerodrome."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "12fa31044812021bc1af141c372fcde9d731b2311f3d46d9bc1b1917e79e45a0",
+    "created_at": "2026-11-30T16:44:30.932609+00:00"
+  },
+  "case:definitions:aerodromereferencepoint::unify_wording": {
+    "case_id": "case:definitions:aerodromereferencepoint",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The definition of 'Aerodrome Reference Point' in CAR-AGA-PART-ADR ADR.DEF.A.005 is identical to the definition in CAR-DEF. To maintain a single source of truth and reduce redundancy, the definition should remain in CAR-DEF, and Part-ADR should reference it rather than repeating the text.",
+    "proposed_text": "DRAFT — 'Aerodrome Reference Point' as defined in CAR-DEF.",
+    "placement": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "change": "Replace the verbatim definition 'The designated geographical location of an aerodrome.' with a cross-reference to CAR-DEF."
+      }
+    ],
+    "expert_checks": [
+      "Confirm that CAR-DEF is the designated home for this definition in the GCAA regulatory structure.",
+      "Verify that the cross-reference format 'as defined in CAR-DEF' is consistent with other definitions in Part-ADR.",
+      "Ensure that no other Part-ADR articles rely on the local definition in a way that would break if the text is removed."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-DEF|Aerodrome Reference Point (ARP)",
+        "quote": "The designated geographical location of an aerodrome."
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "quote": "‘Aerodrome Reference Point’\nThe designated geographical location of an aerodrome."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "4afb24b53b9201d574bb57a97b2dd2b54d741ea4e353a1123d5ce64365a4387d",
+    "created_at": "2026-11-30T16:44:46.868820+00:00"
+  },
+  "case:requirements:CAR-AGA-PART-ADR|ADR.OR.J.020+CAR-AGA-PART-VFI|VFI.OR.J.020": {
+    "case_id": "case:requirements:CAR-AGA-PART-ADR|ADR.OR.J.020+CAR-AGA-PART-VFI|VFI.OR.J.020",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The provision in CAR-AGA-PART-VFI|VFI.OR.J.020 is a verbatim repetition of the requirement in CAR-AGA-PART-ADR|ADR.OR.J.020, differing only in the subject ('the operator' vs 'the Aerodrome Operator'). Since the substantive obligation regarding corrective action plans is identical, the VFI part should reference the ADR part to avoid redundancy, provided the scope of 'operator' in VFI is intended to align with the ADR standard.",
+    "proposed_text": "DRAFT — (c) provide a corrective action plan that meets the acceptance of the GCAA, in accordance with ADR.OR.J.020(c);",
+    "placement": "CAR-AGA-PART-VFI|VFI.OR.J.020",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-VFI|VFI.OR.J.020",
+        "change": "Replace the text of paragraph (c) with a cross-reference to ADR.OR.J.020(c)."
+      }
+    ],
+    "expert_checks": [
+      "Verify that the term 'operator' in Part-VFI is legally equivalent to or covered by the 'Aerodrome Operator' definition in Part-ADR for the purpose of this specific corrective action requirement.",
+      "Confirm that Part-ADR is the appropriate regulatory home for this generic audit finding procedure, or if a common part (e.g., Part-GEN or Part-ORG) would be more suitable for both."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.OR.J.020",
+        "quote": "(c) provide a corrective action plan that meets the acceptance of the GCAA;"
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|VFI.OR.J.020",
+        "quote": "(c) provide a corrective action plan that meets the acceptance of the GCAA;"
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "c09efed69ca0b61d501bed6509f98bfd8e6c9c6a1d31127507a3ad4de42e4b8c",
+    "created_at": "2026-11-30T16:45:03.298167+00:00"
+  },
+  "case:requirements:CAR-AGA-PART-ADR|ADR.OR.J.020+CAR-AGA-PART-VFI|VFI.OR.J.020::unify_wording": {
+    "case_id": "case:requirements:CAR-AGA-PART-ADR|ADR.OR.J.020+CAR-AGA-PART-VFI|VFI.OR.J.020",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The requirement in Part-VFI VFI.OR.J.020(c) is textually identical to Part-ADR ADR.OR.J.020(c). However, the surrounding context differs slightly in the actor definition ('Aerodrome Operator' vs 'the operator') and the specific infrastructure scope. While the core obligation is the same, the tool proposes a cross-reference. To ensure regulatory precision, the draft replaces the repeated text in Part-VFI with a reference to Part-ADR, assuming the 'operator' in VFI falls under the same corrective action standards as the Aerodrome Operator. The expert must verify if 'the operator' in VFI is legally distinct enough to require separate wording or if the cross-reference is appropriate.",
+    "proposed_text": "DRAFT — (c) provide a corrective action plan that meets the acceptance of the GCAA, in accordance with CAR-AGA Part-ADR ADR.OR.J.020(c);",
+    "placement": "CAR-AGA-PART-VFI|VFI.OR.J.020",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-VFI|VFI.OR.J.020",
+        "change": "Replace paragraph (c) with a cross-reference to CAR-AGA Part-ADR ADR.OR.J.020(c)."
+      }
+    ],
+    "expert_checks": [
+      "Confirm that 'the operator' in Part-VFI is subject to the same corrective action plan acceptance criteria as the 'Aerodrome Operator' in Part-ADR.",
+      "Verify that the cross-reference does not create a circular dependency or ambiguity regarding which specific GCAA acceptance criteria apply to VFI operators.",
+      "Ensure that the remaining paragraphs (a), (b), and (d) in Part-VFI remain consistent with the referenced Part-ADR requirements or are intentionally distinct."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.OR.J.020",
+        "quote": "(c) provide a corrective action plan that meets the acceptance of the GCAA;"
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|VFI.OR.J.020",
+        "quote": "(c) provide a corrective action plan that meets the acceptance of the GCAA;"
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "29896777274641ed5f5d449c64ac2e4cdc0ca0d6030936afbebf0f2105c0bb1f",
+    "created_at": "2026-11-30T16:45:22.313082+00:00"
+  },
+  "case:requirements:CAR-AGA-PART-ADR|GM3 ADR.OR.J.022+CAR-AGA-PART-VFI|GM3 VFI.OR.J.022": {
+    "case_id": "case:requirements:CAR-AGA-PART-ADR|GM3 ADR.OR.J.022+CAR-AGA-PART-VFI|GM3 VFI.OR.J.022",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The text in CAR-AGA-PART-VFI|GM3 VFI.OR.J.022 is a verbatim duplicate of the guidance in CAR-AGA-PART-ADR|GM3 ADR.OR.J.022. Both are General Methodology (GM) provisions regarding 'Non-compliance and enforcement actions' and 'Immediate action by the GCAA'. Since the content is identical and the scope (GCAA enforcement) is general, it is appropriate to retain the text in the Part-ADR provision (as the primary home for ADR-related enforcement guidance) and replace the text in Part-VFI with a cross-reference to avoid redundancy.",
+    "proposed_text": "DRAFT — See CAR-AGA-PART-ADR GM3 ADR.OR.J.022 for immediate action by the GCAA in the event of a serious safety deficiency.",
+    "placement": "CAR-AGA-PART-VFI|GM3 VFI.OR.J.022",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-VFI|GM3 VFI.OR.J.022",
+        "change": "Replace the duplicated text with a cross-reference to CAR-AGA-PART-ADR|GM3 ADR.OR.J.022."
+      }
+    ],
+    "expert_checks": [
+      "Verify that Part-ADR is the intended primary home for this specific enforcement guidance, or if a common part (e.g., CAR-BR or a new Part-GEN) would be more appropriate for both ADR and VFI.",
+      "Confirm that the cross-reference does not obscure the applicability of this enforcement action to VFI operators specifically, if any nuance was intended in the original duplication."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|GM3 ADR.OR.J.022",
+        "quote": "IMMEDIATE ACTION BY THE GCAA\nIn the event that a serious safety deficiency is detected by GCAA, the auditor will take immediate action\nwithout placing the organisation under ONP."
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|GM3 VFI.OR.J.022",
+        "quote": "IMMEDIATE ACTION BY THE GCAA\nIn the event that a serious safety deficiency is detected by GCAA, the auditor will take immediate action without placing the  organisation under\nONP."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "098b8f975ea09bfbcd718602ae8cf4d772c39757455de3340d56d727e997afec",
+    "created_at": "2026-11-30T16:45:44.002927+00:00"
+  },
+  "case:requirements:CAR-AGA-PART-ADR|GM3 ADR.OR.J.022+CAR-AGA-PART-VFI|GM3 VFI.OR.J.022::unify_wording": {
+    "case_id": "case:requirements:CAR-AGA-PART-ADR|GM3 ADR.OR.J.022+CAR-AGA-PART-VFI|GM3 VFI.OR.J.022",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The text in Part-VFI GM3 VFI.OR.J.022 is substantively identical to Part-ADR GM3 ADR.OR.J.022, differing only by minor line-break artifacts in the source text. Both address 'Non-compliance and enforcement actions' and 'Immediate action by the GCAA' regarding serious safety deficiencies. Consolidating the requirement in Part-ADR and referencing it from Part-VFI reduces redundancy without altering the regulatory obligation, provided the expert confirms that the scope of 'organisation' in Part-VFI is intended to be identical to that in Part-ADR.",
+    "proposed_text": "DRAFT — For the purposes of this Part, the requirements for non-compliance and enforcement actions, including immediate action by the GCAA in the event of a serious safety deficiency, are as specified in CAR-AGA-PART-ADR GM3 ADR.OR.J.022.",
+    "placement": "CAR-AGA-PART-VFI|GM3 VFI.OR.J.022",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-VFI|GM3 VFI.OR.J.022",
+        "change": "Replace the current text with a cross-reference to CAR-AGA-PART-ADR GM3 ADR.OR.J.022."
+      }
+    ],
+    "expert_checks": [
+      "Confirm that the scope of 'organisation' in Part-VFI is identical to that in Part-ADR, ensuring the cross-reference does not inadvertently change the applicability of the enforcement action.",
+      "Verify that no sector-specific enforcement nuances exist in Part-VFI that are not covered by the Part-ADR wording.",
+      "Approve the placement of the cross-reference in Part-VFI GM3 VFI.OR.J.022."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|GM3 ADR.OR.J.022",
+        "quote": "IMMEDIATE ACTION BY THE GCAA\nIn the event that a serious safety deficiency is detected by GCAA, the auditor will take immediate action\nwithout placing the organisation under ONP."
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|GM3 VFI.OR.J.022",
+        "quote": "IMMEDIATE ACTION BY THE GCAA\nIn the event that a serious safety deficiency is detected by GCAA, the auditor will take immediate action without placing the  organisation under\nONP."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "30bb7a7621d381c1514fe5244f7c0f3660cb3f135d353ad718a4ee575ff74573",
+    "created_at": "2026-11-30T16:46:06.379308+00:00"
+  },
+  "case:requirements:CAR-AGA-PART-ADR|GM5 ADR.OR.J.022+CAR-AGA-PART-VFI|GM5 VFI.OR.J.022": {
+    "case_id": "case:requirements:CAR-AGA-PART-ADR|GM5 ADR.OR.J.022+CAR-AGA-PART-VFI|GM5 VFI.OR.J.022",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The text in CAR-AGA-PART-VFI|GM5 VFI.OR.J.022 is a verbatim duplicate of CAR-AGA-PART-ADR|GM5 ADR.OR.J.022. Both are General Method (GM) guidance documents. To avoid redundancy and ensure consistency, the VFI provision should reference the ADR provision rather than repeating the full list of enforcement actions, assuming the scope of 'organisation or personal certificate / approval' applies equally to both parts.",
+    "proposed_text": "DRAFT — See CAR-AGA-PART-ADR GM5 ADR.OR.J.022 for enforcement actions.",
+    "placement": "CAR-AGA-PART-VFI|GM5 VFI.OR.J.022",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-VFI|GM5 VFI.OR.J.022",
+        "change": "Replace the full list of enforcement actions (a) through (f) with a cross-reference to CAR-AGA-PART-ADR GM5 ADR.OR.J.022."
+      }
+    ],
+    "expert_checks": [
+      "Verify that the scope of 'organisation or personal certificate / approval' in Part-ADR GM5 ADR.OR.J.022 fully covers the entities regulated under Part-VFI.",
+      "Confirm that Part-VFI does not require specific, distinct enforcement triggers not listed in Part-ADR."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|GM5 ADR.OR.J.022",
+        "quote": "(e) malpractice or fraudulent use of the organisation or personal certificate / approval;"
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|GM5 VFI.OR.J.022",
+        "quote": "(e) malpractice or fraudulent use of the organisation or personal certificate / approval;"
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "39f0a1ff56700ef4dfd7f6191dcb7c76a7f58f96a7bcba959c5ee093d8ee16d4",
+    "created_at": "2026-11-30T16:46:29.344823+00:00"
+  },
+  "case:requirements:CAR-AGA-PART-ADR|GM5 ADR.OR.J.022+CAR-AGA-PART-VFI|GM5 VFI.OR.J.022::unify_wording": {
+    "case_id": "case:requirements:CAR-AGA-PART-ADR|GM5 ADR.OR.J.022+CAR-AGA-PART-VFI|GM5 VFI.OR.J.022",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The text in Part-VFI GM5 VFI.OR.J.022 is identical to Part-ADR GM5 ADR.OR.J.022. To avoid redundancy, the requirement should be maintained in the home location (Part-ADR) and referenced from Part-VFI, provided the expert confirms that the scope of 'organisation or personal certificate / approval' in Part-ADR is applicable to Vertical Flight Infrastructure entities.",
+    "proposed_text": "DRAFT — (e) malpractice or fraudulent use of the organisation or personal certificate / approval; or\n\n[Note: For Part-VFI, replace the full list with a cross-reference to CAR-AGA-PART-ADR GM5 ADR.OR.J.022, subject to expert approval of scope applicability.]",
+    "placement": "CAR-AGA-PART-ADR|GM5 ADR.OR.J.022",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|GM5 ADR.OR.J.022",
+        "change": "No change to text; serves as the home for the requirement."
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|GM5 VFI.OR.J.022",
+        "change": "Replace the repeated list of enforcement actions with a cross-reference to CAR-AGA-PART-ADR GM5 ADR.OR.J.022, or retain the text if the expert determines the VFI context requires distinct enforcement triggers not covered by ADR."
+      }
+    ],
+    "expert_checks": [
+      "Confirm that the scope of 'organisation or personal certificate / approval' in Part-ADR GM5 ADR.OR.J.022(e) fully covers the entities and certificates regulated under Part-VFI.",
+      "Verify if Part-VFI has specific enforcement triggers not listed in Part-ADR that would necessitate keeping the local text rather than a cross-reference.",
+      "Approve the specific cross-reference wording to be used in Part-VFI."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|GM5 ADR.OR.J.022",
+        "quote": "(e) malpractice or fraudulent use of the organisation or personal certificate / approval;"
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|GM5 VFI.OR.J.022",
+        "quote": "(e) malpractice or fraudulent use of the organisation or personal certificate / approval;"
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "7b1361e34ff731000f94db9311119f2342ea0346976f4984a891090f51e7f697",
+    "created_at": "2026-11-30T16:46:47.786520+00:00"
+  },
+  "case:requirements:CAR-AGA-PART-ADR|ADR.OR.F.015-3+CAR-AGA-PART-VFI|VFI.OR.F.015": {
+    "case_id": "case:requirements:CAR-AGA-PART-ADR|ADR.OR.F.015-3+CAR-AGA-PART-VFI|VFI.OR.F.015",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The provision in CAR-AGA-PART-VFI|VFI.OR.F.015 is substantively identical to CAR-AGA-PART-ADR|ADR.OR.F.015-3, differing only in the subject ('operator' vs 'Aerodrome Operator'). To avoid redundancy and ensure consistency, the VFI provision should reference the ADR provision or be harmonized to a common standard, as the core requirement for GCAA access is uniform across these infrastructure parts.",
+    "proposed_text": "DRAFT — For the purpose of determining compliance with the relevant requirements, the operator shall grant access to any person authorised by the GCAA as specified in ADR.OR.F.015-3.",
+    "placement": "CAR-AGA-PART-VFI|VFI.OR.F.015",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-VFI|VFI.OR.F.015",
+        "change": "Replace the full text of the access requirements with a cross-reference to ADR.OR.F.015-3, or harmonize the wording to match the ADR standard exactly if a standalone provision is preferred for VFI."
+      }
+    ],
+    "expert_checks": [
+      "Verify if Part-VFI is intended to be self-contained or if cross-referencing Part-ADR is acceptable within the CAR-AGA structure.",
+      "Confirm that the term 'operator' in Part-VFI is legally equivalent to 'Aerodrome Operator' in Part-ADR for the purpose of this access requirement."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.OR.F.015-3",
+        "quote": "(b) perform or witness any action, inspection, test, assessment or exercise that the  GCAA finds as\nnecessary."
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|VFI.OR.F.015",
+        "quote": "(b) perform or witness any action, inspection, test, assessment or exercise that the GCAA finds as necessary."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "8f67c2fefbccb3a2685639cf08186b4006591089436e1960cc84bfe6232fd46d",
+    "created_at": "2026-11-30T16:47:11.091902+00:00"
+  },
+  "case:requirements:CAR-AGA-PART-ADR|ADR.OR.F.015-3+CAR-AGA-PART-VFI|VFI.OR.F.015::unify_wording": {
+    "case_id": "case:requirements:CAR-AGA-PART-ADR|ADR.OR.F.015-3+CAR-AGA-PART-VFI|VFI.OR.F.015",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The requirement in Part-VFI VFI.OR.F.015(b) is substantively identical to Part-ADR ADR.OR.F.015-3(b). Both mandate granting access to GCAA-authorised persons to perform or witness necessary actions. The only difference is the actor ('Aerodrome Operator' vs 'operator'), which is contextually defined in their respective parts. To avoid redundancy, the specific wording in Part-VFI can be replaced with a cross-reference to the Part-ADR provision, provided the expert confirms that the scope of 'operator' in Part-VFI aligns sufficiently with 'Aerodrome Operator' in Part-ADR for this specific access right, or that a generic reference is acceptable.",
+    "proposed_text": "DRAFT — (b) perform or witness any action, inspection, test, assessment or exercise that the GCAA finds as necessary, as specified in CAR-AGA-PART-ADR article ADR.OR.F.015-3(b).",
+    "placement": "CAR-AGA-PART-VFI|VFI.OR.F.015",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-VFI|VFI.OR.F.015",
+        "change": "Replace the text of paragraph (b) with a cross-reference to CAR-AGA-PART-ADR article ADR.OR.F.015-3(b)."
+      }
+    ],
+    "expert_checks": [
+      "Confirm that the term 'operator' in Part-VFI is legally equivalent to 'Aerodrome Operator' in Part-ADR for the purpose of granting access to GCAA personnel.",
+      "Verify that no sector-specific restrictions or additional conditions apply to VFI operators that would make a direct cross-reference to Part-ADR inappropriate.",
+      "Approve the specific cross-reference format and placement."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.OR.F.015-3",
+        "quote": "(b) perform or witness any action, inspection, test, assessment or exercise that the  GCAA finds as\nnecessary."
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|VFI.OR.F.015",
+        "quote": "(b) perform or witness any action, inspection, test, assessment or exercise that the GCAA finds as necessary."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "96832fa33496b2d1b013e657fbb5c66ec4dc63506b38564764b7bfd12ba62f60",
+    "created_at": "2026-11-30T16:47:31.011982+00:00"
+  },
+  "case:requirements:CAR-AGA-PART-ADR|AMC1 ADR.OPS.B.024(c)+CAR-AGA-PART-TRG|ADR.OPS.B.024(c)": {
+    "case_id": "case:requirements:CAR-AGA-PART-ADR|AMC1 ADR.OPS.B.024(c)+CAR-AGA-PART-TRG|ADR.OPS.B.024(c)",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The text in CAR-AGA-PART-TRG article ADR.OPS.B.024(c) (specifically item (l)(1)) is a verbatim repetition of the guidance found in CAR-AGA-PART-ADR article AMC1 ADR.OPS.B.024(c) (item (l)(1)). Since Part-TRG is a training regulation that references the operational standards defined in Part-ADR, the specific operational instruction regarding portable radios while driving should be maintained in the operational part (Part-ADR) and referenced in the training part (Part-TRG) to avoid redundancy and ensure a single source of truth for the operational requirement.",
+    "proposed_text": "DRAFT — Replace the specific text in CAR-AGA-PART-TRG article ADR.OPS.B.024(c) item (l)(1) with a reference: \"(1) local instructions regarding the use of portable radios and hand-held microphones while driving a vehicle, as specified in CAR-AGA-PART-ADR AMC1 ADR.OPS.B.024(c)(l)(1);\"",
+    "placement": "CAR-AGA-PART-TRG|ADR.OPS.B.024(c)",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-TRG|ADR.OPS.B.024(c)",
+        "change": "Replace the verbatim text of item (l)(1) with a cross-reference to CAR-AGA-PART-ADR AMC1 ADR.OPS.B.024(c)(l)(1)."
+      }
+    ],
+    "expert_checks": [
+      "Verify that the training curriculum in Part-TRG does not require the explicit text for standalone training material purposes, which would justify keeping the duplicate.",
+      "Confirm that the reference to Part-ADR is legally valid within the context of Part-TRG's scope."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|AMC1 ADR.OPS.B.024(c)",
+        "quote": "(1) local instructions regarding the use of portable radios and hand-held microphones while\ndriving a vehicle;"
+      },
+      {
+        "article_id": "CAR-AGA-PART-TRG|ADR.OPS.B.024(c)",
+        "quote": "(1) local instructions regarding the use of portable radios and hand-held microphones while\ndriving a vehicle;"
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "d52a97d7793efeb320b043ff7de0e4293d3d3408dbcda446ea7ff47a6d65625f",
+    "created_at": "2026-11-30T16:47:53.303373+00:00"
+  },
+  "case:requirements:CAR-AGA-PART-ADR|AMC1 ADR.OPS.B.024(c)+CAR-AGA-PART-TRG|ADR.OPS.B.024(c)::unify_wording": {
+    "case_id": "case:requirements:CAR-AGA-PART-ADR|AMC1 ADR.OPS.B.024(c)+CAR-AGA-PART-TRG|ADR.OPS.B.024(c)",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The text in CAR-AGA-PART-TRG article ADR.OPS.B.024(c) is a verbatim repetition of the content found in CAR-AGA-PART-ADR AMC1 ADR.OPS.B.024(c). To avoid redundancy and ensure a single source of truth for the training content, the Part-TRG provision should reference the Part-ADR AMC rather than repeating the full list.",
+    "proposed_text": "DRAFT — The training content for radiotelephony shall be as specified in CAR-AGA-PART-ADR AMC1 ADR.OPS.B.024(c).",
+    "placement": "CAR-AGA-PART-TRG|ADR.OPS.B.024(c)",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-TRG|ADR.OPS.B.024(c)",
+        "change": "Replace the detailed list of radiotelephony training topics (items a through l) with a cross-reference to CAR-AGA-PART-ADR AMC1 ADR.OPS.B.024(c)."
+      }
+    ],
+    "expert_checks": [
+      "Confirm that CAR-AGA-PART-ADR AMC1 ADR.OPS.B.024(c) is the correct and current home for this training content.",
+      "Verify that the scope of 'drivers who are expected to operate on the manoeuvring area' in Part-TRG is fully covered by the reference to Part-ADR AMC1.",
+      "Ensure that no sector-specific distinctions exist between the Part-ADR and Part-TRG contexts that would require separate wording."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|AMC1 ADR.OPS.B.024(c)",
+        "quote": "(1) local instructions regarding the use of portable radios and hand-held microphones while\ndriving a vehicle;"
+      },
+      {
+        "article_id": "CAR-AGA-PART-TRG|ADR.OPS.B.024(c)",
+        "quote": "(1) local instructions regarding the use of portable radios and hand-held microphones while\ndriving a vehicle;"
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "4ebda1c72e28268dc6ed519af2ab837c5a41a3ffe46ea41e73ce94a0ab1f9b0e",
+    "created_at": "2026-11-30T16:48:16.541874+00:00"
+  },
+  "case:requirements:CAR-AGA-PART-ADR|AMC1 ADR.OR.A.025+CAR-AGA-PART-ADR|AMC1 ADR.OR.A.030+CAR-AGA-PART-VFI|AMC1 VFI.OR.A.025+CAR-AGA-PART-VFI|AMC1 VFI.OR.A.035": {
+    "case_id": "case:requirements:CAR-AGA-PART-ADR|AMC1 ADR.OR.A.025+CAR-AGA-PART-ADR|AMC1 ADR.OR.A.030+CAR-AGA-PART-VFI|AMC1 VFI.OR.A.025+CAR-AGA-PART-VFI|AMC1 VFI.OR.A.035",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "keep_with_justification",
+    "agrees_with_tool": false,
+    "justification": "The tool's recommendation to cross-reference is rejected because the provisions are not exact duplicates. While the core requirement in paragraph (b) is identical, paragraph (a) in each article specifies a different responsible entity ('Aerodrome Operator' in Part-ADR vs. 'operator' or 'PAO' in Part-VFI) and context. Replacing the entire AMC with a cross-reference would remove the specific role definitions necessary for the Vertical Flight Infrastructure (VFI) context. The repetition is intentional to ensure the specific operator roles are clearly defined within their respective regulatory parts.",
+    "proposed_text": "",
+    "placement": "No change",
+    "changes_per_place": [],
+    "expert_checks": [
+      "Verify if the distinction between 'Aerodrome Operator' (Part-ADR) and 'operator'/'PAO' (Part-VFI) in paragraph (a) is intentional and requires separate articulation in each Part.",
+      "Confirm that the identical wording in paragraph (b) is acceptable as a general system requirement applicable to all operator types without needing a central definition."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.025",
+        "quote": "(b) The system should have a mechanism to verify that the information has reached the intended\nrecipient."
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.030",
+        "quote": "(b) The system should have a mechanism to verify that the information has reached the intended\nrecipient."
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|AMC1 VFI.OR.A.025",
+        "quote": "(b) The system should have a mechanism to verify that the information has reached the intended recipient."
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|AMC1 VFI.OR.A.035",
+        "quote": "(b) The system should have a mechanism to verify that the information has reached the intended recipient."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "1c9e8f4b33ef5219da42be3736ba67d74138219baaf39b92994a3cac6b6bddc0",
+    "created_at": "2026-11-30T16:48:37.613836+00:00"
+  },
+  "case:requirements:CAR-AGA-PART-ADR|AMC1 ADR.OR.A.025+CAR-AGA-PART-ADR|AMC1 ADR.OR.A.030+CAR-AGA-PART-VFI|AMC1 VFI.OR.A.025+CAR-AGA-PART-VFI|AMC1 VFI.OR.A.035::unify_wording": {
+    "case_id": "case:requirements:CAR-AGA-PART-ADR|AMC1 ADR.OR.A.025+CAR-AGA-PART-ADR|AMC1 ADR.OR.A.030+CAR-AGA-PART-VFI|AMC1 VFI.OR.A.025+CAR-AGA-PART-VFI|AMC1 VFI.OR.A.035",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The requirement in paragraph (b) is identical across all four articles. The tool proposes to retain the text in the Part-ADR home article and replace the repeated text in the other three articles with a cross-reference. This action requires expert approval to ensure that the cross-reference is appropriate for the specific contexts of Part-VFI and the other Part-ADR articles, and that no sector-specific nuances are lost by removing the explicit text.",
+    "proposed_text": "DRAFT — (b) The system should have a mechanism to verify that the information has reached the intended recipient. [Note: For copy locations, replace with: 'See CAR-AGA-PART-ADR AMC1 ADR.OR.A.025(b).']",
+    "placement": "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.025",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.025",
+        "change": "No change (Home location)"
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.030",
+        "change": "Replace paragraph (b) with cross-reference to CAR-AGA-PART-ADR AMC1 ADR.OR.A.025(b)"
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|AMC1 VFI.OR.A.025",
+        "change": "Replace paragraph (b) with cross-reference to CAR-AGA-PART-ADR AMC1 ADR.OR.A.025(b)"
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|AMC1 VFI.OR.A.035",
+        "change": "Replace paragraph (b) with cross-reference to CAR-AGA-PART-ADR AMC1 ADR.OR.A.025(b)"
+      }
+    ],
+    "expert_checks": [
+      "Confirm that the cross-reference from Part-VFI to Part-ADR is acceptable for Vertical Flight Infrastructure regulations.",
+      "Verify that the actor differences in paragraph (a) (Aerodrome Operator vs. Operator vs. PAO) do not imply a different scope for the verification mechanism in paragraph (b) that would preclude a cross-reference.",
+      "Approve the specific wording of the cross-reference."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.025",
+        "quote": "(b) The system should have a mechanism to verify that the information has reached the intended\nrecipient."
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|AMC1 ADR.OR.A.030",
+        "quote": "(b) The system should have a mechanism to verify that the information has reached the intended\nrecipient."
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|AMC1 VFI.OR.A.025",
+        "quote": "(b) The system should have a mechanism to verify that the information has reached the intended recipient."
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|AMC1 VFI.OR.A.035",
+        "quote": "(b) The system should have a mechanism to verify that the information has reached the intended recipient."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "ab30bd7bdb6b0c95a531f487fdadfc80f9a64a69e256ad2a6ddc5f4b537c14e9",
+    "created_at": "2026-11-30T16:48:57.848379+00:00"
+  },
+  "case:obligations:CAR-AGA-PART-ADR|ADR.OR.J.017+CAR-AGA-PART-VFI|VFI.OR.J.017": {
+    "case_id": "case:obligations:CAR-AGA-PART-ADR|ADR.OR.J.017+CAR-AGA-PART-VFI|VFI.OR.J.017",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "harmonize_wording",
+    "agrees_with_tool": true,
+    "justification": "CAR-AGA-PART-ADR|ADR.OR.J.017(d) uses 'may' ('Personnel authorised by the GCAA may take photographs...'), while CAR-AGA-PART-VFI|VFI.OR.J.017(d) uses 'Shall be allowed' ('Personnel authorised by the GCAA Shall be allowed to take photographs...'). The VFI wording implies a mandatory right/access for the operator to permit, whereas the ADR wording implies discretion. Given the context of regulatory oversight and the subsequent sentence in both articles requiring the operator to issue permits, 'shall be allowed' or 'shall' is likely the intended binding obligation to ensure consistent access rights across infrastructure types. The expert must confirm if the 'may' in ADR is a drafting error or an intentional distinction.",
+    "proposed_text": "",
+    "placement": "CAR-AGA-PART-ADR|ADR.OR.J.017",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.OR.J.017",
+        "change": "Review whether 'may' should be changed to 'shall be allowed' or 'shall' to align with VFI.OR.J.017(d) and ensure consistent regulatory access rights."
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|VFI.OR.J.017",
+        "change": "No change proposed if ADR is updated to match VFI; otherwise, align VFI with the corrected ADR wording."
+      }
+    ],
+    "expert_checks": [
+      "Determine if the use of 'may' in ADR.OR.J.017(d) is intentional to grant GCAA discretion, or if it is a drafting inconsistency with VFI.OR.J.017(d) which mandates access ('Shall be allowed').",
+      "Verify if the obligation to issue permits in the second sentence of both articles implies that the first sentence must be mandatory ('shall') to avoid logical contradiction."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.OR.J.017",
+        "quote": "(d) Personnel authorised by the GCAA may take photographs of the aerodrome facilities and\nequipment for certification, audit and approval purposes."
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|VFI.OR.J.017",
+        "quote": "(d) Personnel authorised by the GCAA Shall be allowed to take photographs of the facilities and equipment for certification, audit and approval\npurposes."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "ce9b876adcbfacf293534acc677973d4ce53c00023d9100cde5e5025491bc9c7",
+    "created_at": "2026-11-30T16:49:29.657873+00:00"
+  },
+  "case:obligations:CAR-AGA-PART-ADR|ADR.OR.J.017+CAR-AGA-PART-VFI|VFI.OR.J.017::unify_wording": {
+    "case_id": "case:obligations:CAR-AGA-PART-ADR|ADR.OR.J.017+CAR-AGA-PART-VFI|VFI.OR.J.017",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "harmonize_wording",
+    "agrees_with_tool": true,
+    "justification": "Part-ADR ADR.OR.J.017(d) uses 'may' to describe the action of GCAA personnel taking photographs, while Part-VFI VFI.OR.J.017(d) uses 'Shall be allowed' to describe the permission granted to those personnel. The obligation strength differs: 'may' implies discretion or permission for the actor, whereas 'shall be allowed' imposes a duty on the operator to permit the action. The expert must determine if the intent is to grant GCAA personnel the right to photograph (operator must allow) or if it is a discretionary power. Given the context of 'facilitations and cooperation' and the subsequent sentence in both parts requiring the operator to issue permits, 'shall be allowed' (or similar mandatory permission language) is likely the intended regulatory standard to ensure access, but the expert must confirm.",
+    "proposed_text": "DRAFT — (d) Personnel authorised by the GCAA shall be allowed to take photographs of the aerodrome facilities and equipment for certification, audit and approval purposes. An Aerodrome Operator shall issue photography permits/authorisation to personnel authorised by the GCAA, where needed.",
+    "placement": "CAR-AGA-PART-ADR|ADR.OR.J.017",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.OR.J.017",
+        "change": "Replace 'may take' with 'shall be allowed to take' to align with Part-VFI and clarify the operator's obligation to permit photography."
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|VFI.OR.J.017",
+        "change": "No change required if 'shall be allowed' is adopted as the standard; otherwise, align with the expert's chosen wording."
+      }
+    ],
+    "expert_checks": [
+      "Confirm whether the intent is to grant GCAA personnel a mandatory right to photograph (operator must allow) or a discretionary power (GCAA may choose to photograph).",
+      "Verify if 'shall be allowed' is the preferred regulatory phrasing for granting access/permission in GCAA CARs.",
+      "Check if the term 'aerodrome facilities' in Part-ADR and 'facilities' in Part-VFI should be harmonized or kept distinct based on scope."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.OR.J.017",
+        "quote": "(d) Personnel authorised by the GCAA may take photographs of the aerodrome facilities and\nequipment for certification, audit and approval purposes."
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|VFI.OR.J.017",
+        "quote": "(d) Personnel authorised by the GCAA Shall be allowed to take photographs of the facilities and equipment for certification, audit and approval\npurposes."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "897bb21fe8620a93b63b906ddf23f4535992ca09aea5178b0b00713f32ad0bba",
+    "created_at": "2026-11-30T16:49:54.047357+00:00"
+  },
+  "case:obligations:CAR-AGA-PART-ADR|AMC1 OPS.B.020(d)+CAR-AGA-PART-VFI|AMC2 VFI.OR.F.030": {
+    "case_id": "case:obligations:CAR-AGA-PART-ADR|AMC1 OPS.B.020(d)+CAR-AGA-PART-VFI|AMC2 VFI.OR.F.030",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "harmonize_wording",
+    "agrees_with_tool": true,
+    "justification": "The provisions in CAR-AGA-PART-ADR|AMC1 OPS.B.020(d) and CAR-AGA-PART-VFI|AMC2 VFI.OR.F.030 address the same operational requirement (wildlife strike reporting via ROSI) but use conflicting modal verbs ('shall' vs 'should'). Although both are Acceptable Means of Compliance (AMC), the inconsistency creates ambiguity regarding the mandatory nature of the reporting action. Harmonization is required to ensure regulatory clarity, with the expert determining if the obligation is mandatory ('shall') or recommended ('should') across both aerodrome and vertical flight infrastructure contexts.",
+    "proposed_text": "",
+    "placement": "CAR-AGA-PART-ADR|AMC1 OPS.B.020(d)",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|AMC1 OPS.B.020(d)",
+        "change": "Review modal verb 'shall' for consistency with Part-VFI."
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|AMC2 VFI.OR.F.030",
+        "change": "Review modal verb 'should' for consistency with Part-ADR."
+      }
+    ],
+    "expert_checks": [
+      "Determine if wildlife strike reporting is a mandatory obligation ('shall') or a recommended practice ('should') for both Aerodrome Operators and Vertical Flight Infrastructure operators.",
+      "Verify if the difference in wording reflects an intentional distinction in the level of obligation between Part-ADR and Part-VFI.",
+      "Confirm that the ROSI system requirement is identical in scope for both parts."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|AMC1 OPS.B.020(d)",
+        "quote": "In the event of a wildlife strike (including bird strike), the Aerodrome Operator  shall use the ROSI system\nand/ or any other system as established by the GCAA to make mandatory reports to the GCAA."
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|AMC2 VFI.OR.F.030",
+        "quote": "In the event of a wildlife strike including bird strike, the operator should use the ROSI system or any other system as estab lished by the GCAA to\nmake mandatory reports to the GCAA."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "1087e47322812487ac03ba6a76b3f19e35ce78f1ceca8b9b7dc2a5f83d759b97",
+    "created_at": "2026-11-30T16:50:20.967454+00:00"
+  },
+  "case:obligations:CAR-AGA-PART-ADR|AMC1 OPS.B.020(d)+CAR-AGA-PART-VFI|AMC2 VFI.OR.F.030::unify_wording": {
+    "case_id": "case:obligations:CAR-AGA-PART-ADR|AMC1 OPS.B.020(d)+CAR-AGA-PART-VFI|AMC2 VFI.OR.F.030",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "harmonize_wording",
+    "agrees_with_tool": true,
+    "justification": "The sources present a conflict in obligation strength for the same core requirement (wildlife strike reporting via ROSI). Part-ADR uses 'shall' (mandatory) while Part-VFI uses 'should' (recommended). Additionally, there is a minor lexical difference in the actor ('Aerodrome Operator' vs 'operator') and punctuation ('including bird strike' vs 'including bird strike,'). The tool cannot unilaterally decide if the VFI sector intends a lower obligation level or if this is a drafting inconsistency. The expert must determine if the obligation should be harmonized to 'shall' for both, or if the 'should' in Part-VFI is intentional due to specific operational constraints of vertical flight infrastructure.",
+    "proposed_text": "DRAFT — Option A (Harmonize to Mandatory): In the event of a wildlife strike (including bird strike), the [Aerodrome Operator/operator] shall use the ROSI system and/or any other system as established by the GCAA to make mandatory reports to the GCAA.\n\nDRAFT — Option B (Harmonize to Recommended): In the event of a wildlife strike (including bird strike), the [Aerodrome Operator/operator] should use the ROSI system and/or any other system as established by the GCAA to make mandatory reports to the GCAA.\n\nNote: Expert must also confirm if 'Aerodrome Operator' and 'operator' refer to the same entity in this context or if the distinction is intentional.",
+    "placement": "CAR-AGA-PART-ADR|AMC1 OPS.B.020(d)",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|AMC1 OPS.B.020(d)",
+        "change": "Retain 'shall' if Option A is selected; change to 'should' if Option B is selected. Verify actor terminology."
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|AMC2 VFI.OR.F.030",
+        "change": "Change 'should' to 'shall' if Option A is selected; retain 'should' if Option B is selected. Verify actor terminology and punctuation consistency."
+      }
+    ],
+    "expert_checks": [
+      "Determine if the obligation strength difference ('shall' vs 'should') is intentional based on the operational context of Aerodromes vs Vertical Flight Infrastructure.",
+      "Confirm if 'Aerodrome Operator' in Part-ADR and 'operator' in Part-VFI refer to the same legal entity or if the distinction is significant.",
+      "Approve the harmonized wording and placement."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|AMC1 OPS.B.020(d)",
+        "quote": "REPORTING OF WILDLIFE STRIKE\nIn the event of a wildlife strike (including bird strike), the Aerodrome Operator  shall use the ROSI system\nand/ or any other system as established by the GCAA to make mandatory reports to the GCAA."
+      },
+      {
+        "article_id": "CAR-AGA-PART-VFI|AMC2 VFI.OR.F.030",
+        "quote": "WILDLIFE STRIKE REPORTING\nIn the event of a wildlife strike including bird strike, the operator should use the ROSI system or any other system as estab lished by the GCAA to\nmake mandatory reports to the GCAA."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "907284405672c72bbdb071069369d080b4a14befc0bb38d75a6856db6818bb4a",
+    "created_at": "2026-11-30T16:50:43.617148+00:00"
+  },
+  "case:other:CAR-AGA-PART-ACM|ACM.DEF.A.001": {
+    "case_id": "case:other:CAR-AGA-PART-ACM|ACM.DEF.A.001",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "keep_with_justification",
+    "agrees_with_tool": true,
+    "justification": "The provision in CAR-AGA-PART-ACM|ACM.DEF.A.001 establishes a hierarchy of definitions, explicitly citing 'CAR-ADR PART ACM' as the primary source for discipline-specific terms. The tool correctly identifies that the referenced regulation (CAR-ADR-PART-ACM) is not present in the loaded evidence set. Without the text of CAR-ADR-PART-ACM, it is impossible to verify if the citation is accurate, outdated, or if the definitions align. Therefore, the provision should be kept as is, pending expert verification of the external reference.",
+    "proposed_text": "",
+    "placement": "CAR-AGA-PART-ACM|ACM.DEF.A.001",
+    "changes_per_place": [],
+    "expert_checks": [
+      "Verify if 'CAR-ADR PART ACM' is the current and correct designation for the discipline-specific regulation referenced in the definition hierarchy.",
+      "Confirm that the definitions in the referenced CAR-ADR PART ACM do not conflict with the general definitions in CAR-AGA-PART-ACM in a way that requires harmonization."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ACM|ACM.DEF.A.001",
+        "quote": "(1) The regulation specific to the discipline (CAR-ADR PART ACM);"
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "b97682b141ec316a45854167e275031c24bbd06d718ddc2b0202286232ec256d",
+    "created_at": "2026-11-30T16:51:14.982018+00:00"
+  },
+  "case:other:CAR-AGA-PART-ACM|ACM.DEF.A.001::unify_wording": {
+    "case_id": "case:other:CAR-AGA-PART-ACM|ACM.DEF.A.001",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "keep_with_justification",
+    "agrees_with_tool": true,
+    "justification": "The citation 'CAR-ADR PART ACM' in the source text refers to a specific discipline regulation that is not present in the loaded corpus. RegLens cannot verify if this reference is outdated or if the regulation has been renamed (e.g., to CAR-AGA-PART-ACM or similar). Without the target regulation loaded, it is unsafe to alter the cross-reference. The text is preserved as-is pending expert verification of the referenced regulation's current status.",
+    "proposed_text": "",
+    "placement": "",
+    "changes_per_place": [],
+    "expert_checks": [
+      "Verify if 'CAR-ADR PART ACM' is the current and correct name of the discipline-specific regulation referenced in ACM.DEF.A.001(1).",
+      "If the regulation has been renamed or consolidated, provide the correct citation to update the cross-reference."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ACM|ACM.DEF.A.001",
+        "quote": "(1) The regulation specific to the discipline (CAR-ADR PART ACM);"
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "c328dd4af618481cab7ac9414e794e697ff9bb2559beb3bbefc4b32735bbecc1",
+    "created_at": "2026-11-30T16:51:28.217308+00:00"
+  },
+  "case:other:CAR-AGA-PART-ACM|ACM.DEF.A.005": {
+    "case_id": "case:other:CAR-AGA-PART-ACM|ACM.DEF.A.005",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "keep_with_justification",
+    "agrees_with_tool": true,
+    "justification": "The provision ACM.DEF.A.005 explicitly states that the definitions apply 'Notwithstanding the definitions already contained in CAR DEF, CAR AGA and CAR SMS'. This is a standard legal drafting technique to establish a specific hierarchy where local definitions override general ones. The reference to CAR-SMS is intentional and contextually necessary to clarify that these specific Aerodrome Crisis Management definitions take precedence over the general Safety Management System definitions. Since the source text for CAR-SMS is not loaded, RegLens cannot verify if the name is outdated, but the internal logic of the article supports the reference as a valid override clause. Therefore, the reference should be kept unless the expert confirms that 'CAR SMS' is an obsolete designation for the current SMS regulation.",
+    "proposed_text": "",
+    "placement": "CAR-AGA-PART-ACM|ACM.DEF.A.005",
+    "changes_per_place": [],
+    "expert_checks": [
+      "Verify if 'CAR SMS' is the current and correct regulatory identifier for the Safety Management System regulations in the GCAA framework.",
+      "Confirm that the intent of the 'Notwithstanding' clause is to allow Part-ACM definitions to override CAR-SMS definitions for the specific terms listed in this article."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ACM|ACM.DEF.A.005",
+        "quote": "(a) Notwithstanding the definitions already contained in CAR DEF, CAR AGA and CAR SMS, the"
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "7de6dac89779a5ecd1cc2e4cd5c766c50a5c4c5d73d7a99e2bf1a512fac520a5",
+    "created_at": "2026-11-30T16:51:39.190714+00:00"
+  },
+  "case:other:CAR-AGA-PART-ACM|ACM.DEF.A.005::unify_wording": {
+    "case_id": "case:other:CAR-AGA-PART-ACM|ACM.DEF.A.005",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "keep_with_justification",
+    "agrees_with_tool": true,
+    "justification": "The article ACM.DEF.A.005 contains a cross-reference to 'CAR SMS' (Civil Aviation Regulations - Safety Management System). The source text for CAR-SMS is not present in the loaded dataset. Therefore, it is impossible to verify if the citation is current, if the name has changed (e.g., to CAR-SMS or a specific part number), or if the definitions referenced therein are consistent with the current Part-ACM definitions. Without the source text for CAR-SMS, no harmonization or correction can be safely drafted. The text is kept as is pending expert verification of the external reference.",
+    "proposed_text": "",
+    "placement": "",
+    "changes_per_place": [],
+    "expert_checks": [
+      "Verify if 'CAR SMS' is the correct and current regulatory identifier for the Safety Management System regulations.",
+      "Confirm if the definitions in CAR SMS are intended to be incorporated by reference or if they should be explicitly listed in Part-ACM.",
+      "Check if the phrase 'CAR DEF, CAR AGA and CAR SMS' requires updating to reflect any recent renumbering or consolidation of GCAA regulations."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ACM|ACM.DEF.A.005",
+        "quote": "(a) Notwithstanding the definitions already contained in CAR DEF, CAR AGA and CAR SMS, the"
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "1e66d2cbbadba9f7959355a1eab05681c209ca2ac053a37a359099987f5215fd",
+    "created_at": "2026-11-30T16:51:53.646780+00:00"
+  },
+  "case:references:CAR-AGA-PART-ACM|ACM.DEF.A.001": {
+    "case_id": "case:references:CAR-AGA-PART-ACM|ACM.DEF.A.001",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "correct_reference",
+    "agrees_with_tool": true,
+    "justification": "The citation 'CAR-ADR PART ACM' in CAR-AGA-PART-ACM|ACM.DEF.A.001 is inconsistent with the document's own identifier 'CAR-AGA-PART-ACM' and the source file name. 'CAR-ADR' typically refers to Aerodromes, whereas 'CAR-AGA' refers to Airports/Aerodrome General Administration or similar, and the document title is 'AERODROME CRISIS MANAGEMENT'. The reference should likely point to the specific discipline regulation within the same series or the correct part identifier for Aerodrome Crisis Management.",
+    "proposed_text": "DRAFT — (1) The regulation specific to the discipline (CAR-AGA PART ACM);",
+    "placement": "CAR-AGA-PART-ACM|ACM.DEF.A.001",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ACM|ACM.DEF.A.001",
+        "change": "Replace 'CAR-ADR PART ACM' with 'CAR-AGA PART ACM' or the correct specific discipline regulation identifier."
+      }
+    ],
+    "expert_checks": [
+      "Verify if 'CAR-ADR' is a typo for 'CAR-AGA' or if a separate 'CAR-ADR' regulation exists for Aerodrome Crisis Management.",
+      "Confirm the correct part identifier for the 'discipline specific' regulation referenced in the hierarchy."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ACM|ACM.DEF.A.001",
+        "quote": "(1) The regulation specific to the discipline (CAR-ADR PART ACM);"
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "7b20cc6ad8dc2055d361bf9acf45fa3874509485f6821011c767fc9b9fe29f64",
+    "created_at": "2026-11-30T16:52:07.268113+00:00"
+  },
+  "case:references:CAR-AGA-PART-ACM|ACM.DEF.A.001::unify_wording": {
+    "case_id": "case:references:CAR-AGA-PART-ACM|ACM.DEF.A.001",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "correct_reference",
+    "agrees_with_tool": true,
+    "justification": "The source text in CAR-AGA-PART-ACM|ACM.DEF.A.001 cites 'CAR-ADR PART ACM', which is not the correct identifier for the loaded document (CAR-AGA-PART-ACM). The tool proposes correcting this to the valid document name 'CAR-AGA-PART-ACM'. This is a reference correction, not a harmonization of obligation strength or scope, as the text defines the order of precedence for definitions within the specific discipline.",
+    "proposed_text": "DRAFT — (1) The regulation specific to the discipline (CAR-AGA-PART-ACM);",
+    "placement": "CAR-AGA-PART-ACM|ACM.DEF.A.001",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ACM|ACM.DEF.A.001",
+        "change": "Replace 'CAR-ADR PART ACM' with 'CAR-AGA-PART-ACM' in paragraph (1) of the definition precedence list."
+      }
+    ],
+    "expert_checks": [
+      "Confirm that 'CAR-AGA-PART-ACM' is the correct and current identifier for the Aerodrome Crisis Management regulation.",
+      "Verify that no other cross-references in the document require similar corrections."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ACM|ACM.DEF.A.001",
+        "quote": "(1) The regulation specific to the discipline (CAR-ADR PART ACM);"
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "4c9a7ac401543ad3647d62b80d76f29da1b853a3085a3ef1c2a9cdacb1caa292",
+    "created_at": "2026-11-30T16:52:23.422424+00:00"
+  },
+  "case:references:CAR-AGA-PART-ADR|ADR.OPS.D.080": {
+    "case_id": "case:references:CAR-AGA-PART-ADR|ADR.OPS.D.080",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "correct_reference",
+    "agrees_with_tool": true,
+    "justification": "The citation 'Civil Aviation Regulation (CAR) Part I – Definitions' in CAR-AGA-PART-ADR|ADR.OPS.D.080 refers to a legacy document structure. In the current GCAA regulatory framework, definitions are typically consolidated in CAR-DEF or specific parts like CAR-BR. The tool's action to correct the reference is appropriate to ensure the citation points to the currently valid and accessible regulatory text for definitions.",
+    "proposed_text": "",
+    "placement": "CAR-AGA-PART-ADR|ADR.OPS.D.080",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.OPS.D.080",
+        "change": "Update reference from 'Civil Aviation Regulation (CAR) Part I – Definitions' to the current applicable definition document (e.g., CAR-DEF or CAR-BR) as confirmed by the expert."
+      }
+    ],
+    "expert_checks": [
+      "Confirm which current GCAA regulation (e.g., CAR-DEF, CAR-BR) currently holds the definitions referenced in this context.",
+      "Verify if 'CAR Part I' is an obsolete title that has been fully superseded or if it still exists in a specific legacy context."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.OPS.D.080",
+        "quote": "(21) Civil Aviation Regulation (CAR) Part I – Definitions."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "e4407c5a7b1dc2df402fe531862691974d129d79e2f220c8811dee428ce492c5",
+    "created_at": "2026-11-30T16:52:38.524299+00:00"
+  },
+  "case:references:CAR-AGA-PART-ADR|ADR.OPS.D.080::unify_wording": {
+    "case_id": "case:references:CAR-AGA-PART-ADR|ADR.OPS.D.080",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "correct_reference",
+    "agrees_with_tool": true,
+    "justification": "The current reference to 'Civil Aviation Regulation (CAR) Part I – Definitions' is outdated. The tool identifies that this content is now published under CAR-DEF and CAR-BR. The expert must confirm which specific current document (CAR-DEF or CAR-BR) is intended for the definition of terms in this context to ensure the cross-reference is accurate and current.",
+    "proposed_text": "DRAFT — (21) [EXPERT TO CONFIRM: CAR-DEF or CAR-BR] – Definitions.",
+    "placement": "CAR-AGA-PART-ADR|ADR.OPS.D.080",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.OPS.D.080",
+        "change": "Replace 'Civil Aviation Regulation (CAR) Part I – Definitions.' with the confirmed current document reference (e.g., 'Civil Aviation Regulation (CAR) DEF – Definitions.' or 'Civil Aviation Regulation (CAR) BR – Definitions.')."
+      }
+    ],
+    "expert_checks": [
+      "Confirm whether the intended reference is CAR-DEF (Definitions) or CAR-BR (Basic Requirements) or another specific current CAR part.",
+      "Verify that the new reference accurately reflects the location of the definitions cited in ADR.OPS.D.080."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.OPS.D.080",
+        "quote": "(21) Civil Aviation Regulation (CAR) Part I – Definitions."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "7f6fe2702e31c2b8f091cc8c12cb894b3f996d2d2196210d073141b2eecbbe0d",
+    "created_at": "2026-11-30T16:52:53.036806+00:00"
+  }
+}

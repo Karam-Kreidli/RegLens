@@ -1,0 +1,75 @@
+{
+  "case_id": "case:definitions:aerodromereferencepoint",
+  "title": "'Aerodrome Reference Point' is defined in Part-ADR and CAR-DEF",
+  "tool_action": "cross_reference",
+  "recommend": {
+    "case_id": "case:definitions:aerodromereferencepoint",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The definition of 'Aerodrome Reference Point' in CAR-AGA-PART-ADR ADR.DEF.A.005 is identical to the definition in CAR-DEF. According to the hierarchy of regulations, CAR-DEF serves as the common definitions source. To avoid redundancy and ensure consistency, the specific part (Part-ADR) should reference the central definition in CAR-DEF rather than repeating the text verbatim.",
+    "proposed_text": "DRAFT — 'Aerodrome Reference Point' has the meaning given in CAR-DEF.",
+    "placement": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "change": "Replace the verbatim definition with a cross-reference to CAR-DEF."
+      }
+    ],
+    "expert_checks": [
+      "Verify that no other Part-ADR specific context requires a distinct definition for 'Aerodrome Reference Point' that differs from the general CAR-DEF definition.",
+      "Confirm that the cross-reference format aligns with GCAA drafting standards for Part-ADR definitions."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-DEF|Aerodrome Reference Point (ARP)",
+        "quote": "The designated geographical location of an aerodrome."
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "quote": "‘Aerodrome Reference Point’\nThe designated geographical location of an aerodrome."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "12fa31044812021bc1af141c372fcde9d731b2311f3d46d9bc1b1917e79e45a0",
+    "created_at": "2026-11-30T16:44:30.932609+00:00"
+  },
+  "unify_wording": {
+    "case_id": "case:definitions:aerodromereferencepoint",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The definition of 'Aerodrome Reference Point' in CAR-AGA-PART-ADR ADR.DEF.A.005 is identical to the definition in CAR-DEF. To maintain a single source of truth and reduce redundancy, the definition should remain in CAR-DEF, and Part-ADR should reference it rather than repeating the text.",
+    "proposed_text": "DRAFT — 'Aerodrome Reference Point' as defined in CAR-DEF.",
+    "placement": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "change": "Replace the verbatim definition 'The designated geographical location of an aerodrome.' with a cross-reference to CAR-DEF."
+      }
+    ],
+    "expert_checks": [
+      "Confirm that CAR-DEF is the designated home for this definition in the GCAA regulatory structure.",
+      "Verify that the cross-reference format 'as defined in CAR-DEF' is consistent with other definitions in Part-ADR.",
+      "Ensure that no other Part-ADR articles rely on the local definition in a way that would break if the text is removed."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-DEF|Aerodrome Reference Point (ARP)",
+        "quote": "The designated geographical location of an aerodrome."
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "quote": "‘Aerodrome Reference Point’\nThe designated geographical location of an aerodrome."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "4afb24b53b9201d574bb57a97b2dd2b54d741ea4e353a1123d5ce64365a4387d",
+    "created_at": "2026-11-30T16:44:46.868820+00:00"
+  },
+  "consistency_actions": []
+}

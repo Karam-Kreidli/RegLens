@@ -1,0 +1,99 @@
+{
+  "case_id": "case:definitions:apronmanagementservice",
+  "title": "'apron management service (AMS)' is defined in CAR-BR, Part-ADR and CAR-DEF",
+  "tool_action": "cross_reference",
+  "recommend": {
+    "case_id": "case:definitions:apronmanagementservice",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The definition of 'apron management service (AMS)' in CAR-BR Art. 3(19) and CAR-AGA-PART-ADR ADR.DEF.A.005 is substantively identical to the definition in CAR-DEF. Following the hierarchy where CAR-DEF serves as the central repository for definitions, the specific regulations should reference the central definition rather than duplicating the text to ensure consistency and ease of maintenance.",
+    "proposed_text": "DRAFT — For CAR-BR Art. 3(19): Replace the full definition with a reference to CAR-DEF. For CAR-AGA-PART-ADR ADR.DEF.A.005: Replace the full definition with a reference to CAR-DEF.",
+    "placement": "CAR-DEF|Apron management service",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-BR|3",
+        "change": "Replace the text of paragraph (19) with a cross-reference to the definition in CAR-DEF."
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "change": "Replace the text of the definition with a cross-reference to the definition in CAR-DEF."
+      }
+    ],
+    "expert_checks": [
+      "Verify that CAR-DEF is the designated central definition source for all GCAA regulations.",
+      "Confirm that no specific operational context in CAR-BR or Part-ADR requires a distinct definition of AMS that differs from the general CAR-DEF definition."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-DEF|Apron management service",
+        "quote": "A service provided to regulate the activities and the movement of aircraft and vehicles on an apron."
+      },
+      {
+        "article_id": "CAR-BR|3",
+        "quote": "(19) ‘apron management service (AMS)’ means a service provided to regulate the activities and\nthe movement of aircraft and vehicles on an apron;"
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "quote": "‘Apron Management Service’\nA service provided to regulate the activities and the movement of aircraft and vehicles on an apron."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "efe6a0a448285b99e586c3d9a445ffcdc90a2cf53a7f9941a812b3ce6e258c0a",
+    "created_at": "2026-11-30T16:36:12.018812+00:00"
+  },
+  "unify_wording": {
+    "case_id": "case:definitions:apronmanagementservice",
+    "mode": "api",
+    "model": "Qwen/Qwen3.8-27B-FP8",
+    "action": "cross_reference",
+    "agrees_with_tool": true,
+    "justification": "The definition of 'apron management service' is identical in substance across CAR-DEF, CAR-BR, and Part-ADR. To avoid redundancy and ensure a single source of truth, the definitions in CAR-BR and Part-ADR should be replaced with cross-references to the canonical definition in CAR-DEF.",
+    "proposed_text": "DRAFT — 'apron management service (AMS)' has the meaning given in CAR-DEF.",
+    "placement": "CAR-DEF|Apron management service",
+    "changes_per_place": [
+      {
+        "article_id": "CAR-DEF|Apron management service",
+        "change": "No change. This is the home definition."
+      },
+      {
+        "article_id": "CAR-BR|3",
+        "change": "Replace the text of paragraph (19) with: '(19) ‘apron management service (AMS)’ has the meaning given in CAR-DEF;'"
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "change": "Replace the definition text under 'Apron Management Service' with: 'Has the meaning given in CAR-DEF.'"
+      }
+    ],
+    "expert_checks": [
+      "Confirm that CAR-DEF is the designated common definitions document for all GCAA regulations.",
+      "Verify that the cross-reference format 'has the meaning given in CAR-DEF' is consistent with GCAA drafting standards for CAR-BR and Part-ADR.",
+      "Ensure that no other regulations rely on the specific wording in CAR-BR or Part-ADR that might differ in nuance (though current text is identical)."
+    ],
+    "citations": [
+      {
+        "article_id": "CAR-DEF|Apron management service",
+        "quote": "A service provided to regulate the activities and the movement of aircraft and vehicles on an apron."
+      },
+      {
+        "article_id": "CAR-BR|3",
+        "quote": "(19) ‘apron management service (AMS)’ means a service provided to regulate the activities and\nthe movement of aircraft and vehicles on an apron;"
+      },
+      {
+        "article_id": "CAR-AGA-PART-ADR|ADR.DEF.A.005",
+        "quote": "‘Apron Management Service’\nA service provided to regulate the activities and the movement of aircraft and vehicles on an apron."
+      }
+    ],
+    "citations_verified": true,
+    "unverified": [],
+    "evidence_hash": "cb87d349201ed06a4db6815f5c6ab39eaf628e2b6fd5f4d504837c7033393048",
+    "created_at": "2026-11-30T16:36:33.914042+00:00"
+  },
+  "consistency_actions": [
+    "cross_reference",
+    "cross_reference",
+    "cross_reference"
+  ]
+}
