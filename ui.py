@@ -208,7 +208,7 @@ div[class*="st-key-open-case-"] button, div[class*="st-key-start-case-"] button 
 .rl-big { color:var(--ink); font-size:42px; line-height:1; font-weight:600;
   font-variant-numeric:tabular-nums; letter-spacing:-.05em; }
 .rl-big small { color:var(--muted); font-size:13px; font-weight:400; margin-left:8px; letter-spacing:0; }
-.rl-ledger > div { display:grid; grid-template-columns:80px 1fr; align-items:baseline;
+.rl-ledger > div { display:grid; grid-template-columns:115px 1fr; align-items:baseline;
   gap:16px; padding:9px 0; border-bottom:1px solid var(--line); }
 .rl-ledger > div:last-child { border-bottom:none; }
 .rl-ledger .v { color:var(--teal); font-size:27px; font-weight:600; font-variant-numeric:tabular-nums; }
@@ -241,6 +241,107 @@ div[class*="st-key-open-case-"] button, div[class*="st-key-start-case-"] button 
   .rl-strip, .stButton button, .stDownloadButton button { transition:none; }
   .rl-strip:hover, .stButton button:hover, .stDownloadButton button:hover { transform:none; }
 }
+</style>
+"""
+
+
+DARK_CSS = """
+<style>
+:root {
+  --ink:#E6EFEC; --muted:#A9BFBD; --line:#365159; --deep:#1C414A;
+  --teal:#7CC8C1; --teal-soft:#203A3D; --sand:#101C21; --gold:#D9AD72;
+  --paper:#1B2C32; --red:#E28C80;
+  color-scheme:dark;
+}
+html, body, .stApp, [data-testid="stAppViewContainer"] {
+  background:var(--sand) !important; color:var(--ink) !important;
+}
+[data-testid="stHeader"] { background:var(--sand) !important; }
+[data-testid="stExpandSidebarButton"], [data-testid="stExpandSidebarButton"] span,
+[data-testid="stCollapseSidebarButton"], [data-testid="stCollapseSidebarButton"] span {
+  color:var(--ink) !important;
+}
+[data-testid="stSidebar"] { background:#15282E !important; border-color:var(--line) !important; }
+[data-testid="stSidebar"] *, [data-testid="stMarkdownContainer"],
+[data-testid="stWidgetLabel"], [data-testid="stCaptionContainer"] { color:var(--ink); }
+[data-testid="stFileUploaderDropzone"] {
+  background:#20353C !important; border-color:var(--line) !important;
+}
+[data-testid="stFileUploaderDropzone"] button {
+  background:#2A434A !important; color:var(--ink) !important; border-color:var(--line) !important;
+}
+[data-testid="stFileUploaderDropzone"] span, [data-testid="stFileUploaderDropzone"] p {
+  color:var(--muted) !important;
+}
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] * { color:var(--muted) !important; }
+div[role="tablist"] { border-color:var(--line) !important; }
+[data-testid="stTab"][aria-selected="true"] p { color:var(--ink) !important; }
+.rl-hero { background:#1C414A; border-color:#31545C; box-shadow:0 14px 30px rgba(0,0,0,.18); }
+.rl-hero h1, .rl-hero .meta b { color:#F6F8F5; }
+.rl-hero p { color:#C9DBD8; }
+.rl-starter, .rl-strip, .rl-card-head, .rl-paper {
+  background:var(--paper); border-color:var(--line);
+}
+.rl-card-head { border-left-color:var(--gold); }
+.rl-strip:hover { border-color:#6FA5A5; box-shadow:0 6px 18px rgba(0,0,0,.22); }
+.rl-strip.is-open { background:#233A40; }
+.rl-act { color:#F1CEA0; background:#3B332B; border-color:#70563B; }
+.rl-act b { color:#E0B67E; }
+.rl-act.mand { color:#F0B5AA; background:#3E2D2C; border-color:#76514B; }
+.rl-act.mand b { color:#F0B5AA; }
+.rl-text { background:#203238 !important; border-color:var(--line) !important; }
+mark { color:#18262B !important; background:#E5BF7D !important; }
+.rl-bar { background:#344B50; }
+.rl-ledger .v { color:#8DD0C9; }
+.rl-paper { box-shadow:0 8px 18px rgba(0,0,0,.16); }
+.rl-paper h3, .rl-paper p { color:var(--ink); }
+.st-key-ai-panel, .st-key-decision-panel, .st-key-overview-progress,
+.st-key-overview-matrix, .st-key-overview-trust, .st-key-structure-ledger,
+div[class*="st-key-place-"], div[class*="st-key-draft-hit-"],
+[data-testid="stVerticalBlockBorderWrapper"] {
+  background:var(--paper) !important; border-color:var(--line) !important;
+}
+.st-key-ai-panel { border-top-color:var(--teal) !important; }
+.st-key-decision-panel { border-top-color:var(--gold) !important; }
+.stButton button, .stDownloadButton button, [data-testid="stFormSubmitButton"] button,
+[data-testid="stPopover"] button {
+  background:#24383F !important; color:var(--ink) !important; border-color:var(--line) !important;
+}
+.stButton button:hover, .stDownloadButton button:hover,
+[data-testid="stFormSubmitButton"] button:hover { background:#2C474E !important; border-color:#6FA5A5 !important; }
+[data-testid="baseButton-primary"] { background:#6FB7B2 !important; color:#10252B !important;
+  border-color:#6FB7B2 !important; }
+[data-testid="baseButton-primary"]:hover { background:#91D0C9 !important; }
+.stButton button:disabled, .stDownloadButton button:disabled,
+[data-testid="stFormSubmitButton"] button:disabled {
+  background:#1C2D33 !important; color:#7D9796 !important;
+  border-color:#31474E !important; cursor:not-allowed;
+}
+input, textarea, [data-testid="stTextInputRootElement"],
+[data-testid="stTextArea"] > div, .react-aria-ComboBox [role="group"],
+.react-aria-ComboBox button, [data-baseweb="select"] > div, [data-baseweb="base-input"] {
+  background:#23383F !important; color:var(--ink) !important; border-color:var(--line) !important;
+}
+input::placeholder, textarea::placeholder { color:#9EB6B4 !important; opacity:1; }
+[data-baseweb="select"] *, [data-baseweb="radio"] *, [data-baseweb="checkbox"] * {
+  color:var(--ink) !important;
+}
+[data-baseweb="popover"], [data-baseweb="menu"], [role="listbox"] {
+  background:#23383F !important; color:var(--ink) !important;
+}
+[role="listbox"] [role="option"], [role="listbox"] [role="option"] * {
+  color:var(--ink) !important;
+}
+[role="listbox"] [role="option"][data-focused="true"],
+[role="listbox"] [role="option"]:hover { background:#365159 !important; }
+[data-testid="stAlertContainer"], [data-testid^="stAlertContent"] {
+  background:#263B40 !important; color:var(--ink) !important;
+}
+[data-testid="stAlertContentSuccess"] { background:#234139 !important; }
+[data-testid="stAlertContentWarning"] { background:#453A2D !important; }
+[data-testid="stAlertContentError"] { background:#492F32 !important; }
+[data-testid^="stAlertContent"] * { color:var(--ink) !important; }
+[data-testid="stDataFrame"] { filter:invert(.88) hue-rotate(180deg); }
 </style>
 """
 
@@ -389,7 +490,7 @@ def ledger(items: list[tuple[str, str]]) -> str:
         f'<div><div class="v">{e(v)}</div><div class="l">{e(label)}</div></div>' for v, label in items) + '</div>'
 
 
-def pair_matrix(cases: list[dict]):
+def pair_matrix(cases: list[dict], dark: bool = False):
     """Altair heatmap: how many cases link each pair of documents (lower triangle, diagonal = within one)."""
     import altair as alt
     import pandas as pd
@@ -422,17 +523,22 @@ def pair_matrix(cases: list[dict]):
         y=alt.Y("row:N", sort=present, title=None, axis=alt.Axis(labelPadding=8)),
         tooltip=[alt.Tooltip("tip:N", title="Repeated or conflicting")],
     )
-    cells = base.mark_rect(cornerRadius=5, stroke="#FFFFFF", strokeWidth=4).encode(
+    cells = base.mark_rect(cornerRadius=5, stroke="#1B2C32" if dark else "#FFFFFF", strokeWidth=4).encode(
         color=alt.condition(
             alt.datum.cases > 0,
-            alt.Color("cases:Q", scale=alt.Scale(range=["#DDEAE6", "#1D5A67"], domain=[1, vmax], type="sqrt"),
+            alt.Color("cases:Q", scale=alt.Scale(range=["#355B60", "#82CAC2"] if dark
+                                                    else ["#DDEAE6", "#1D5A67"],
+                                                 domain=[1, vmax], type="sqrt"),
                       legend=None),
-            alt.value("#EFF3F0")),
+            alt.value("#283E44" if dark else "#EFF3F0")),
     )
     labels = base.mark_text(fontSize=15, fontWeight=600, font="Segoe UI").encode(
         text=alt.condition(alt.datum.cases > 0, alt.Text("cases:Q"), alt.value("")),
-        color=alt.condition(alt.datum.cases > vmax * 0.35, alt.value("#FFFFFF"), alt.value(INK)),
+        color=alt.condition(alt.datum.cases > vmax * 0.35,
+                            alt.value("#10252B" if dark else "#FFFFFF"),
+                            alt.value("#E6EFEC" if dark else INK)),
     )
     return (cells + labels).properties(height=330).configure_view(stroke=None).configure_axis(
-        domain=False, ticks=False, labelFont="Segoe UI", labelFontSize=13, labelColor=INK,
+        domain=False, ticks=False, labelFont="Segoe UI", labelFontSize=13,
+        labelColor="#E6EFEC" if dark else INK,
         labelFontWeight=600).configure(background="transparent")

@@ -111,6 +111,12 @@ st.markdown(
     unsafe_allow_html=True,
 )
 st.markdown(ui.CSS, unsafe_allow_html=True)
+if "dark_mode" not in st.session_state:
+    st.session_state["dark_mode"] = st.query_params.get("appearance") == "dark"
+
+
+def remember_appearance():
+    st.query_params["appearance"] = "dark" if st.session_state["dark_mode"] else "light"
 
 
 def stretch(fn, *args, **kwargs):
@@ -446,6 +452,12 @@ st.markdown(ui.sign_array(Counter(c.get("lane") for c in cases), len(articles) i
                          if isinstance(articles, list) else 0,
                          compact=st.session_state.get("main_tab", "Overview") != "Overview"),
             unsafe_allow_html=True)
+_, appearance_control = st.columns([8, 2], vertical_alignment="center")
+with appearance_control:
+    dark_mode = st.toggle("Dark mode", key="dark_mode", on_change=remember_appearance,
+                          help="Switch the review workbench to a darker palette")
+if dark_mode:
+    st.markdown(ui.DARK_CSS, unsafe_allow_html=True)
 
 # ---------------------------------------------------------------- sidebar
 with st.sidebar:
@@ -940,7 +952,7 @@ with tab_ov:
                     'counts cases within one document.</div>', unsafe_allow_html=True)
         with st.container(border=True, key="overview-matrix"):
             try:
-                st.altair_chart(ui.pair_matrix(live), width="stretch")
+                st.altair_chart(ui.pair_matrix(live, dark=dark_mode), width="stretch")
             except Exception as exc:  # noqa: BLE001
                 st.caption(f"Chart unavailable: {exc}")
             cov = [c for c in (coverage if isinstance(coverage, list) else [])
