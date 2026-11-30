@@ -422,6 +422,35 @@ input::placeholder, textarea::placeholder { color:#9EB6B4 !important; opacity:1;
 }
 [data-testid="stElementToolbarButtonContainer"] button,
 [data-testid="stElementToolbarButtonContainer"] svg { color:var(--ink) !important; }
+/* Dataframe is inverted above; pre-invert its toolbar so the result stays dark. */
+[data-testid="stDataFrame"] [data-testid="stElementToolbarButtonContainer"] {
+  background:#F1F4F0 !important; color:#1D333A !important;
+  border:1px solid #DDE6E1 !important;
+}
+[data-testid="stDataFrame"] [data-testid="stElementToolbarButtonContainer"] button,
+[data-testid="stDataFrame"] [data-testid="stElementToolbarButtonContainer"] svg {
+  color:#1D333A !important;
+}
+[data-testid="stDataFrame"] [data-testid="search-input"] {
+  background:#F1F4F0 !important; color:#1D333A !important;
+  border-color:#DDE6E1 !important;
+}
+[data-testid="stDataFrameColumnVisibilityMenu"] {
+  background:#24383F !important; color:var(--ink) !important;
+  border:1px solid var(--line) !important;
+}
+[data-testid="stDataFrameColumnVisibilityMenu"] label,
+[data-testid="stDataFrameColumnVisibilityMenu"] label * {
+  color:var(--ink) !important;
+}
+[data-testid="stDataFrameColumnVisibilityMenu"] label:hover {
+  background:#2C474E !important;
+}
+[data-testid="stFullScreenFrame"] { background:var(--sand) !important; }
+.vg-tooltip, .vg-tooltip * {
+  background:#24383F !important; color:var(--ink) !important;
+  border-color:var(--line) !important;
+}
 [data-testid="stPopoverBody"], [data-testid="stTooltipContent"] {
   background:#24383F !important; color:var(--ink) !important;
   border:1px solid var(--line) !important;
