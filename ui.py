@@ -88,7 +88,8 @@ header[data-testid="stHeader"] { background:transparent; }
 .rl-hero .brand { display:flex; align-items:center; gap:11px; font-size:15px; font-weight:700;
   letter-spacing:.01em; margin-bottom:18px; }
 .rl-hero .brandmark { display:inline-grid; place-items:center; width:28px; height:28px;
-  color:#173A43; background:#D5AD72; border-radius:6px; font-family:Georgia,serif; font-size:19px; }
+  background:#D5AD72; border-radius:6px; flex:none; }
+.rl-hero .brandmark svg { width:21px; height:21px; display:block; }
 .rl-hero .brand span:last-child { color:#AFC6C8; font-weight:400; }
 .rl-hero h1 { max-width:13ch; margin:0; padding:0; color:#FFFFFF; font-family:Georgia,serif;
   font-size:clamp(32px,3.3vw,48px); font-weight:400; line-height:1.1; letter-spacing:-.035em; }
@@ -152,11 +153,11 @@ mark { color:inherit; background:#F6DFAC; padding:1px 2px; border-radius:2px; }
 /* Review queue: compact, scannable rows. */
 .rl-strip { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr) minmax(170px,1.1fr) 95px;
   align-items:center; gap:20px; padding:13px 17px; margin:4px 0; background:var(--paper);
-  border:1px solid var(--line); border-left:3px solid transparent; border-radius:9px;
+  border:1px solid var(--line); border-left:3px solid var(--lane); border-radius:9px;
   transition:border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
-.rl-strip:hover { border-left-color:var(--teal); border-color:#A6C3BF;
+.rl-strip:hover { border-color:#A6C3BF; border-left-color:var(--lane);
   box-shadow:0 6px 16px rgba(27,65,67,.07); transform:translateY(-1px); }
-.rl-strip.is-open { border-left-color:var(--teal); background:#FBFDFC; }
+.rl-strip.is-open { background:#FBFDFC; }
 .rl-strip > div { min-width:0; }
 .rl-strip .lane, .rl-card-head .lane { display:inline-flex; align-items:center; gap:7px;
   font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.085em; }
@@ -164,10 +165,11 @@ mark { color:inherit; background:#F6DFAC; padding:1px 2px; border-radius:2px; }
 .rl-strip .t { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
   overflow:hidden; margin-top:4px; color:var(--ink); font-size:15px; line-height:1.34; font-weight:600; }
 .rl-strip .s { margin-top:3px; color:var(--muted); font-size:12px; }
-.rl-strip .codes { color:var(--muted); font-size:12px; line-height:1.55; }
+.rl-strip .codes { color:var(--muted); font-size:12px; line-height:1.55;
+  border-left:1px dashed var(--line); padding-left:12px; }
 .rl-strip .codes span { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .rl-starter { min-height:105px; padding:13px 16px; margin:4px 0; background:var(--paper);
-  border:1px solid var(--line); border-left:3px solid var(--teal); border-radius:9px; }
+  border:1px solid var(--line); border-left:3px solid var(--lane); border-radius:9px; }
 .rl-starter .t { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
   overflow:hidden; margin:5px 0 9px; color:var(--ink); font-size:15px; line-height:1.32;
   font-weight:600; }
@@ -187,7 +189,7 @@ mark { color:inherit; background:#F6DFAC; padding:1px 2px; border-radius:2px; }
 div[class*="st-key-open-case-"] button, div[class*="st-key-start-case-"] button { width:100%; }
 
 /* Case dossier. */
-.rl-card-head { background:#FBFCFA; border:1px solid var(--line); border-left:4px solid var(--gold);
+.rl-card-head { background:#FBFCFA; border:1px solid var(--line); border-left:4px solid var(--lane);
   border-radius:10px; padding:23px 27px; margin:6px 0 18px; }
 .rl-card-head h2 { color:var(--ink); font-family:Georgia,serif; font-size:29px;
   font-weight:400; line-height:1.2; letter-spacing:-.025em; margin:8px 0 14px; padding:0; }
@@ -282,8 +284,9 @@ div[role="tablist"] { border-color:var(--line) !important; }
 .rl-starter, .rl-strip, .rl-card-head, .rl-paper {
   background:var(--paper); border-color:var(--line);
 }
-.rl-card-head { border-left-color:var(--gold); }
-.rl-strip:hover { border-color:#6FA5A5; box-shadow:0 6px 18px rgba(0,0,0,.22); }
+.rl-starter, .rl-strip, .rl-card-head { border-left-color:var(--lane); }
+.rl-strip:hover { border-color:#6FA5A5; border-left-color:var(--lane);
+  box-shadow:0 6px 18px rgba(0,0,0,.22); }
 .rl-strip.is-open { background:#233A40; }
 .rl-act { color:#F1CEA0; background:#3B332B; border-color:#70563B; }
 .rl-act b { color:#E0B67E; }
@@ -353,8 +356,15 @@ def sign_array(lane_counts: Counter, n_articles: int, n_docs: int, compact: bool
     obligations = lane_counts.get("obligations", 0)
     references = lane_counts.get("references", 0)
     total = definitions + requirements + obligations + references
-    brand = ('<div class="brand"><span class="brandmark" aria-hidden="true">R</span>'
-             'RegLens <span>/ regulatory review</span></div>')
+    brand = (
+        '<div class="brand"><span class="brandmark" aria-hidden="true">'
+        '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">'
+        '<path d="M8 1.5h8l3.5 21h-15L8 1.5Z" fill="#173A43"/>'
+        '<path d="M12 4v2m0 3v2m0 3v2m0 3v1" stroke="#D5AD72" '
+        'stroke-width="1.5" stroke-linecap="round"/>'
+        '<path d="M6 19h2.5m7 0H18" stroke="#D5AD72" stroke-width="1.2"/>'
+        '</svg></span>RegLens <span>/ regulatory review</span></div>'
+    )
     if compact:
         return (
             '<div class="rl-hero compact">' + brand
@@ -404,7 +414,7 @@ def strip(case: dict, status: str, is_open: bool = False) -> str:
     if len(places) > 3:
         codes += f"<span>and {len(places) - 3} more</span>"
     return (
-        f'<div class="rl-strip{" is-open" if is_open else ""}">'
+        f'<div class="rl-strip{" is-open" if is_open else ""}" style="--lane:{color}">'
         f'<div><div class="lane"><i style="background:{color}"></i>{e(lane_name)}</div>'
         f'<div class="t">{e(case.get("title") or case.get("id"))}</div>'
         f'<div class="s">{e(case.get("label", ""))}</div></div>'
@@ -421,7 +431,7 @@ def starter(case: dict) -> str:
     places = len(case.get("places") or [])
     place_label = f"{places} place{'s' if places != 1 else ''}"
     return (
-        '<div class="rl-starter">'
+        f'<div class="rl-starter" style="--lane:{color}">'
         f'<div class="lane"><i style="background:{color}"></i>{e(lane_name)}</div>'
         f'<div class="t">{e(case.get("title") or case.get("id"))}</div>'
         f'<div class="foot">{action_sign(case.get("action"), case.get("lane") == "obligations")}'
@@ -433,7 +443,8 @@ def card_head(case: dict, home_label: str) -> str:
     color, lane_name = LANES.get(case.get("lane"), LANES["other"])
     n = len(case.get("places") or [])
     return (
-        f'<div class="rl-card-head"><div class="lane"><i style="background:{color}"></i>{e(lane_name)}: '
+        f'<div class="rl-card-head" style="--lane:{color}"><div class="lane">'
+        f'<i style="background:{color}"></i>{e(lane_name)}: '
         f'{e(case.get("label", ""))}, in {n} place{"s" if n != 1 else ""}</div>'
         f'<h2>{e(case.get("title") or case.get("id"))}</h2>'
         f'<div class="rec">{action_sign(case.get("action"), case.get("lane") == "obligations")}'
