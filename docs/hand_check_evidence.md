@@ -1,9 +1,11 @@
 # DET-4 source evidence
 
 Fixed sample: four demo cases, then 16 cases selected across lanes with seed 20261130.
-These are source quotations and tool recommendations for two independent reviewers. Exact-quote verification does not establish that the case or action is legally correct.
+These are source quotations and tool recommendations for human review. Exact-quote verification does not establish that the case or action is legally correct.
 
-Each reviewer should inspect the full provision and fill their own name, label, and one-line reason in `docs/hand_check.csv` without copying the other review. Use exactly `action correct`, `action wrong`, or `not a real case`. If they disagree, discuss the source and fill `consensus_label` and `consensus_reason`. Then run `python tools/scorecard.py --md`.
+Inspect the full provision and fill `reviewer_1`, `reviewer_1_label`, and `reviewer_1_reason` in `docs/hand_check.csv`. Use exactly `action correct`, `action wrong`, or `not a real case`. A second independent reviewer may fill the `reviewer_2` fields; disagreements then need a consensus label and reason. Run `python tools/scorecard.py --md` after all 20 cases are reviewed.
+
+Mark `action correct` when the case is real and the recommended action is supported; `action wrong` when the case is real but the action should differ; and `not a real case` when the cited provisions do not establish the alleged duplication, overlap, conflict, or reference problem. State the source-based reason in one line.
 
 ## 1. 'apron' is defined in CAR-BR, Part-ADR and CAR-DEF
 

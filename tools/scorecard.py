@@ -1,8 +1,8 @@
-"""Prepare and score DET-4's independent 20-case team review.
+"""Prepare and score DET-4's 20-case review.
 
-Run `python tools/scorecard.py --init` once, then have two people fill the
-reviewer columns in docs/hand_check.csv. Run `python tools/scorecard.py --md`
-to validate the completed sheet and update data/scorecard.json.
+Run `python tools/scorecard.py --init` once, then fill reviewer_1 in
+docs/hand_check.csv. A second independent review is optional. Run
+`python tools/scorecard.py --md` to update data/scorecard.json.
 """
 from __future__ import annotations
 
@@ -81,12 +81,17 @@ def initialize() -> None:
             })
     lines = ["# DET-4 source evidence", "",
              "Fixed sample: four demo cases, then 16 cases selected across lanes with seed 20261130.",
-             "These are source quotations and tool recommendations for two independent reviewers. "
+             "These are source quotations and tool recommendations for human review. "
              "Exact-quote verification does not establish that the case or action is legally correct.", "",
-             "Each reviewer should inspect the full provision and fill their own name, label, and one-line "
-             "reason in `docs/hand_check.csv` without copying the other review. Use exactly `action correct`, "
-             "`action wrong`, or `not a real case`. If they disagree, discuss the source and fill "
-             "`consensus_label` and `consensus_reason`. Then run `python tools/scorecard.py --md`.", ""]
+             "Inspect the full provision and fill `reviewer_1`, `reviewer_1_label`, and "
+             "`reviewer_1_reason` in `docs/hand_check.csv`. Use exactly `action correct`, "
+             "`action wrong`, or `not a real case`. A second independent reviewer may fill "
+             "the `reviewer_2` fields; disagreements then need a consensus label and reason. "
+             "Run `python tools/scorecard.py --md` after all 20 cases are reviewed.", "",
+             "Mark `action correct` when the case is real and the recommended action is supported; "
+             "`action wrong` when the case is real but the action should differ; and `not a real case` "
+             "when the cited provisions do not establish the alleged duplication, overlap, conflict, "
+             "or reference problem. State the source-based reason in one line.", ""]
     for number, case in enumerate(selected, 1):
         lines.extend([f"## {number}. {case.get('title') or case['id']}", "",
                       f"Case: `{case['id']}`", "",
@@ -113,6 +118,7 @@ def score() -> tuple[dict, list[str]]:
     pending = []
     final = []
     reviewers = set()
+    second_reviews = 0
     for row in rows:
         cid = row["case_id"]
         case = cases[cid]
@@ -124,25 +130,37 @@ def score() -> tuple[dict, list[str]]:
         names = [row[f"reviewer_{i}"].strip() for i in (1, 2)]
         labels = [row[f"reviewer_{i}_label"].strip().lower() for i in (1, 2)]
         reasons = [row[f"reviewer_{i}_reason"].strip() for i in (1, 2)]
-        if not all(names) and not any(labels + reasons):
+        if not names[0] and not any(labels + reasons + [names[1]]):
             pending.append(cid)
             continue
-        if not all(names) or names[0].casefold() == names[1].casefold():
-            raise ValueError(f"Two distinct reviewer names are required for {cid}")
-        if any(label not in LABELS for label in labels) or not all(reasons):
-            raise ValueError(f"Both reviewers need a valid label and one-line reason for {cid}")
-        reviewers.update(names)
+        if not names[0] or labels[0] not in LABELS or not reasons[0]:
+            raise ValueError(f"First reviewer needs a name, valid label, and one-line reason for {cid}")
+        reviewers.add(names[0])
         consensus = row["consensus_label"].strip().lower()
-        if labels[0] == labels[1]:
-            if consensus and consensus != labels[0]:
-                raise ValueError(f"Consensus conflicts with agreeing reviewers for {cid}")
+        if any([names[1], labels[1], reasons[1]]):
+            if (not names[1] or names[0].casefold() == names[1].casefold()
+                    or labels[1] not in LABELS or not reasons[1]):
+                raise ValueError(f"Second review must be complete and independent for {cid}")
+            reviewers.add(names[1])
+            second_reviews += 1
+            if labels[0] == labels[1]:
+                if consensus and consensus != labels[0]:
+                    raise ValueError(f"Consensus conflicts with agreeing reviewers for {cid}")
+                consensus = labels[0]
+            elif consensus not in LABELS or not row["consensus_reason"].strip():
+                raise ValueError(f"Disagreement needs a consensus label and reason for {cid}")
+        elif consensus or row["consensus_reason"].strip():
+            raise ValueError(f"Consensus fields require a second review for {cid}")
+        else:
             consensus = labels[0]
-        elif consensus not in LABELS or not row["consensus_reason"].strip():
-            raise ValueError(f"Disagreement needs a consensus label and reason for {cid}")
         final.append(consensus)
     counts = Counter(final)
     result = {"sample_size": 20, "reviewed": len(final), "pending": len(pending),
               "sampling_seed": SEED, "reviewers": sorted(reviewers),
+              "review_method": ("two independent reviewers" if second_reviews == len(final)
+                                else "single reviewer" if second_reviews == 0
+                                else "mixed single and two reviewer"),
+              "second_reviews": second_reviews,
               "action_correct": counts["action correct"], "action_wrong": counts["action wrong"],
               "not_real_case": counts["not a real case"]}
     return result, pending
@@ -151,21 +169,22 @@ def score() -> tuple[dict, list[str]]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--init", action="store_true", help="create the fixed review sheet once")
-    parser.add_argument("--md", action="store_true", help="print the team review summary")
+    parser.add_argument("--md", action="store_true", help="print the human review summary")
     args = parser.parse_args()
     if args.init:
         initialize()
     result, pending = score()
     if pending:
-        print(f"DET-4 pending: {len(pending)} of 20 cases still need two independent human reviews.")
+        print(f"DET-4 pending: {len(pending)} of 20 cases still need a human review.")
         return 0
     document = json.loads(SCORE.read_text(encoding="utf-8")) if SCORE.exists() else {}
     document["det4"] = result
     SCORE.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if args.md:
-        print(f"Team review of 20 cases: {result['action_correct']} correct actions, "
+        print(f"{result['review_method'].capitalize()} assessment of 20 cases: "
+              f"{result['action_correct']} correct actions, "
               f"{result['action_wrong']} wrong actions, {result['not_real_case']} not real cases. "
-              f"Two independent reviewers per case; disagreements adjudicated.")
+              f"Second reviews: {result['second_reviews']}.")
     else:
         print("DET-4 review complete; data/scorecard.json updated.")
     return 0

@@ -1,4 +1,4 @@
-"""DET-4 must never turn empty or single-reviewer rows into a team result."""
+"""DET-4 must label a one-person result honestly and reject incomplete rows."""
 import csv
 import importlib.util
 from pathlib import Path
@@ -50,6 +50,23 @@ class ScorecardTests(unittest.TestCase):
                 self.assertEqual(result["reviewed"], 1)
                 self.assertEqual(result["action_wrong"], 1)
                 self.assertEqual(len(pending), 19)
+
+    def test_single_review_is_scored_as_single_review(self):
+        with scorecard.SHEET.open(encoding="utf-8-sig", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+        rows[0].update(reviewer_1="Person A", reviewer_1_label="action correct",
+                       reviewer_1_reason="Definition repeats the CAR-DEF source.")
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "review.csv"
+            with path.open("w", encoding="utf-8-sig", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=scorecard.HEADERS)
+                writer.writeheader()
+                writer.writerows(rows)
+            with patch.object(scorecard, "SHEET", path):
+                result, pending = scorecard.score()
+        self.assertEqual(result["review_method"], "single reviewer")
+        self.assertEqual(result["action_correct"], 1)
+        self.assertEqual(len(pending), 19)
 
 
 if __name__ == "__main__":
