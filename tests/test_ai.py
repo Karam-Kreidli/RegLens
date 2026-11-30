@@ -113,7 +113,7 @@ class _FakeServer:
     """Minimal OpenAI-compatible server: GET /v1/models, POST /v1/chat/completions."""
 
     def __init__(self, replies, reject_json_mode=False):
-        self.replies, self.requests, self.reject = list(replies), [], reject_json_mode
+        self.replies, self.requests, self.authorizations, self.reject = list(replies), [], [], reject_json_mode
         outer = self
 
         class Handler(http.server.BaseHTTPRequestHandler):
@@ -134,6 +134,7 @@ class _FakeServer:
             def do_POST(self):
                 body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
                 outer.requests.append(body)
+                outer.authorizations.append(self.headers.get("Authorization"))
                 if outer.reject and "response_format" in body:
                     return self._send(400, {"error": "response_format not supported"})
                 content = outer.replies.pop(0) if outer.replies else "{}"
@@ -168,6 +169,22 @@ class EndpointTests(DraftTests):
         self.assertTrue(result["citations_verified"])
         self.assertEqual(server.requests[0]["chat_template_kwargs"], {"enable_thinking": False})
         self.assertEqual(server.requests[0]["temperature"], 0)
+
+    def test_explicit_qwen_model_and_key_and_cache_identity(self):
+        case = self.cases[0]
+        server = self._serve([self._fake(case), self._fake(case)])
+        model = "Qwen/Qwen3.8-27B-FP8"
+        with self._settings(server.url, REGLENS_LLM_MODEL=model, REGLENS_LLM_API_KEY="sample-key"):
+            first = ai_assist.draft_case(case, self.articles)
+            cached = ai_assist.draft_case(case, self.articles)
+        self.assertEqual(first["mode"], "api")
+        self.assertEqual(cached["mode"], "cached")
+        self.assertEqual(server.requests[0]["model"], model)
+        self.assertEqual(server.authorizations[0], "Bearer sample-key")
+        with self._settings(server.url, REGLENS_LLM_MODEL="another-served-alias", REGLENS_LLM_API_KEY="sample-key"):
+            changed = ai_assist.draft_case(case, self.articles)
+        self.assertEqual(changed["mode"], "api")
+        self.assertEqual(server.requests[1]["model"], "another-served-alias")
 
     def test_retry_once_on_invalid_answer(self):
         case = self.cases[1]

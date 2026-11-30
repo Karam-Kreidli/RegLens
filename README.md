@@ -15,6 +15,17 @@ python evaluate.py                   # recall vs data/expert_labels.csv
 streamlit run app.py                 # expert review screen
 ```
 
+## Qwen AI drafting
+
+RegLens can call `Qwen/Qwen3.8-27B-FP8` through an OpenAI-compatible chat endpoint. The team VM URL is in `.env.example`; a different hosting service needs its own base URL. The [model repository](https://huggingface.co/Qwen/Qwen3.8-27B-FP8) provides the weights, but its page currently shows no Hugging Face Inference Provider for this exact FP8 model. A Hugging Face token alone therefore does not make the default router serve it.
+
+1. Copy `.env.example` to `.env` in the repository root. Keep `.env` local; Git ignores it.
+2. Set `REGLENS_LLM_BASE_URL` to the hosting service's OpenAI-compatible `/v1` URL, `REGLENS_LLM_API_KEY` to the key that service issued, and `REGLENS_LLM_MODEL=Qwen/Qwen3.8-27B-FP8` (or the exact served model ID if the host uses an alias).
+3. Run `python ai_assist.py --ping`. It sends one small request and reports the served model or an error without printing the key.
+4. Run `streamlit run app.py`, open a case, and choose **Ask AI or prepare a prompt**. Check the source citations and proposed wording before any expert decision. If the endpoint is unavailable, the manual prompt and paste-back path remain available.
+
+No API call runs until you request a draft or ping. Changing the configured model or endpoint invalidates cached AI drafts; official article text is never edited.
+
 ## Who owns what
 
 Each person commits only their own files. The shared formats and function signatures are in [CONTRACT.md](CONTRACT.md).

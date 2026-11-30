@@ -108,6 +108,13 @@ def _evidence_hash(case: dict, articles: list[dict], kind: str) -> str:
     by_id = _article_map(articles)
     source = {
         "kind": kind,
+        "model_config": {
+            "base_url": _setting("REGLENS_LLM_BASE_URL"),
+            "model": _setting("REGLENS_LLM_MODEL"),
+            "provider": _setting("REGLENS_AI_PROVIDER"),
+            "anthropic_model": _setting("REGLENS_ANTHROPIC_MODEL"),
+            "openai_model": _setting("REGLENS_OPENAI_MODEL"),
+        },
         "case": {k: case.get(k) for k in ("id", "title", "label", "action", "home", "reason", "places")},
         "articles": {p.get("article_id"): by_id.get(p.get("article_id"), {}).get("text")
                      for p in case.get("places") or []},
