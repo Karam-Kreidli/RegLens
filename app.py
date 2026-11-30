@@ -683,13 +683,42 @@ def render_case(case):
 
         else:
             st.error("The AI drafting module is unavailable.")
-    ai = st.session_state.get(f"case-ai-result-{cid}") or ai
+    fresh = st.session_state.get(f"case-ai-result-{cid}")
+    prompt_text = ""
+    if fresh and fresh.get("mode") in ("manual", "error"):
+        # The model could not answer now. Keep the saved draft on screen (demo safety)
+        # and offer the filled prompt + paste-back underneath.
+        prompt_text = fresh.get("prompt", "")
+        if fresh.get("mode") == "error":
+            st.warning(f"The AI model did not answer ({fresh.get('error') or 'unavailable'}).")
+        if ai:
+            st.caption("Showing the saved draft instead.")
+        else:
+            ai = None
+    elif fresh:
+        ai = fresh
+    if prompt_text or (fresh and fresh.get("mode") == "manual"):
+        with st.expander("Use another approved assistant (copy prompt, paste answer)", expanded=not ai):
+            st.caption("Copy this filled prompt into an approved assistant, then paste its answer below. "
+                       "Citations are checked against the loaded articles.")
+            st.code(prompt_text, language="markdown")
+            pasted = st.text_area("Paste the assistant's answer", key=f"case-ai-paste-{cid}", height=160)
+            if st.button("Check and save pasted answer", key=f"case-ai-ingest-{cid}",
+                         disabled=not pasted.strip()):
+                if ai_assist and hasattr(ai_assist, "ingest_response"):
+                    got = ai_assist.ingest_response(case, list(BY_ID.values()), pasted)
+                    if got.get("mode") == "error":
+                        st.error(got.get("error") or "The pasted answer could not be read.")
+                    else:
+                        st.session_state[f"case-ai-result-{cid}"] = got
+                        st.rerun()
+                else:
+                    st.error("The AI drafting module is unavailable.")
     if ai:
         if ai_assist and hasattr(ai_assist, "verify_draft"):
             ai = ai_assist.verify_draft(ai, list(BY_ID.values()))
         if ai.get("mode") == "manual":
-            st.info("Offline mode: copy this filled prompt into an approved assistant.")
-            st.code(ai.get("prompt", ""), language="markdown")
+            st.info("No AI draft yet: use the prompt above.")
         elif ai.get("mode") == "error":
             st.error(ai.get("error", "Draft unavailable"))
         else:

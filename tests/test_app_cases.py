@@ -68,6 +68,30 @@ class CaseWorkbenchTests(unittest.TestCase):
         self.assertGreater(len(self.app.session_state["package_zip"]), 1000)
         self.assertIn("RegLens", self.app.session_state["package_preview"])
 
+    def test_offline_keeps_saved_draft_and_accepts_paste_back(self):
+        apron = "case:definitions:apron"
+        saved = json.loads((self.folder / "data/mock_ai_cases.json").read_text(encoding="utf-8"))[apron]
+        env = {"REGLENS_AI_PROVIDER": "manual",
+               "REGLENS_AI_CACHE": str(self.folder / "data" / "ai_cases.json")}
+        old = {k: os.environ.get(k) for k in env}
+        os.environ.update(env)
+        self.addCleanup(lambda: [os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+                                 for k, v in old.items()])
+        self._open(apron)
+        self.app.button(key="case-ai-" + apron).click().run()
+        self.assertFalse(self.app.exception)
+        # The saved draft is still on screen, not replaced by the offline prompt.
+        self.assertTrue(any("saved draft" in c.value for c in self.app.caption))
+        self.assertTrue(any(saved["justification"][:40] in m.value for m in self.app.markdown))
+        answer = {k: saved[k] for k in ("action", "justification", "proposed_text", "citations")
+                  if k in saved}
+        self.app.text_area(key="case-ai-paste-" + apron).set_value(json.dumps(answer)).run()
+        self.app.button(key="case-ai-ingest-" + apron).click().run()
+        self.assertFalse(self.app.exception)
+        got = self.app.session_state["case-ai-result-" + apron]
+        self.assertEqual(got["mode"], "pasted")
+        self.assertTrue(got["citations_verified"])
+
     def test_apron_draft_flags_car_def(self):
         next(x for x in self.app.text_area if x.label == "Paste a new draft article").set_value(
             "'apron' means a defined area of an aerodrome intended to accommodate aircraft.").run()
