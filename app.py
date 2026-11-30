@@ -96,7 +96,7 @@ CONTEXT_CHARS = 600
 LONG_TEXT = 2 * CONTEXT_CHARS + 400
 MODAL_RE = re.compile(r"\b(shall|must|should|may)\b", re.IGNORECASE)
 
-st.set_page_config(layout="wide", page_title="RegLens", initial_sidebar_state="collapsed")
+st.set_page_config(layout="wide", page_title="RegLens | Review workbench", initial_sidebar_state="collapsed")
 st.markdown(
     """<style>
     mark{background:#ffe08a;color:inherit;padding:0 2px;border-radius:2px}
@@ -449,18 +449,20 @@ st.markdown(ui.sign_array(Counter(c.get("lane") for c in cases), len(articles) i
 
 # ---------------------------------------------------------------- sidebar
 with st.sidebar:
-    st.header("Data")
-    for key in ["articles", "findings", "references", "similarity", "terms", "coverage", "evaluation"]:
-        obj = load_json(P[key], None)
-        if obj is None:
-            st.markdown(f"⚪ `{key}.json` — missing")
+    st.header("Workspace")
+    with st.expander("Data status"):
+        for key in ["articles", "findings", "references", "similarity", "terms", "coverage"]:
+            obj = load_json(P[key], None)
+            n = len(obj) if hasattr(obj, "__len__") else "—"
+            st.markdown(f"`{key}.json` · {n if obj is not None else 'not loaded'}")
+        st.caption("Source: " + articles_src + " · Analysis: " + findings_src)
+        if evaluation:
+            st.caption("Expert benchmark: evaluation.json available")
         else:
-            n = len(obj) if hasattr(obj, "__len__") else ""
-            st.markdown(f"🟢 `{key}.json` — {n}")
-    st.caption(f"Showing articles from `{articles_src}` and findings from `{findings_src}`.")
+            st.caption("Expert benchmark not run. It needs a separate expert_labels.csv file.")
 
     st.divider()
-    st.subheader("Regulations")
+    st.subheader("Corpus")
     ups = st.file_uploader("Upload regulations", type=["pdf", "docx", "txt", "md"], accept_multiple_files=True)
     if ups and st.button("Save and analyse", type="primary"):
         os.makedirs(RAW, exist_ok=True)
@@ -643,6 +645,11 @@ def open_case(cid):
     """Callback: open a case on the 'Cases to review' tab (runs before the next script run)."""
     st.session_state["open_case"] = cid
     st.session_state["main_tab"] = "Cases to review"
+
+
+def show_more_cases(lane):
+    key = f"case-visible-{lane}"
+    st.session_state[key] = st.session_state.get(key, 20) + 20
 with tab_tech:
     st.caption("Detector output and analysis views for the technical team. The expert works in the first four tabs.")
     tab_o, tab_f, tab_demo, tab_i, tab_t, tab_e = st.tabs(
@@ -667,8 +674,8 @@ def render_case(case):
     home = case.get("home", "")
     st.markdown(ui.card_head(case, disp(home) if "|" in str(home) else home), unsafe_allow_html=True)
     places = case.get("places") or []
-    st.markdown(f'<div class="rl-h">The text in each place</div><div class="rl-sub">Highlighted: the passage '
-                f'that repeats or differs. Each quote is checked word for word against the PDF page shown.</div>',
+    st.markdown(f'<div class="rl-h">Source text, side by side</div><div class="rl-sub">Highlighted: the passage '
+                f'that repeats or differs. The quote and recorded page are checked against the loaded article.</div>',
                 unsafe_allow_html=True)
     for start in range(0, len(places), 3):
         chunk = places[start:start + 3]
@@ -788,7 +795,7 @@ def _render_ai(case, cid):
             for question in ai.get("expert_checks") or []:
                 st.write(f"Expert check: {tidy(question)}")
             if ai.get("citations_verified"):
-                st.success("Every AI quote was found word for word in the regulations")
+                st.success("Every AI quote was found word for word in the loaded articles")
             else:
                 st.error("Some AI quotes were not found in the regulations: do not rely on this draft")
                 with st.expander("Unverified citations"):
@@ -889,52 +896,62 @@ with tab_ov:
     else:
         live = [c for c in cases if c.get("lane") != "other"]
         st_counts = Counter(case_status(c["id"]) for c in live)
+        st.markdown('<div class="rl-h">Start with the evidence</div><div class="rl-sub">'
+                    'Open one of the prepared examples, or use Cases to review for the full queue.'
+                    '</div>', unsafe_allow_html=True)
         left, right = st.columns([7, 5], gap="large")
         with left:
-            with st.container(border=True, key="overview-matrix"):
-                st.markdown('<div class="rl-h">Which documents repeat each other</div><div class="rl-sub">Cases '
-                            'linking each pair of documents. The diagonal counts repetition inside one document. '
-                            'Point at a square for the count.</div>', unsafe_allow_html=True)
-                try:
-                    st.altair_chart(ui.pair_matrix(live), width="stretch")
-                except Exception as exc:  # noqa: BLE001
-                    st.caption(f"Chart unavailable: {exc}")
-                cov = [c for c in (coverage if isinstance(coverage, list) else [])
-                       if isinstance(c, dict) and c.get("articles_a")]
-                if cov:
-                    best = max(cov, key=lambda c: float(c.get("share_of_a_with_a_match") or 0))
-                    n_a = int(best.get("articles_a") or 0)
-                    x = round(float(best.get("share_of_a_with_a_match") or 0) * n_a)
-                    st.markdown(f'<div class="rl-sub" style="margin-top:6px"><b>{x:,} of {n_a:,}</b> sections of '
-                                f'{ui.short_reg(best.get("reg_a"))} have a near-copy in '
-                                f'{ui.short_reg(best.get("reg_b"))}.</div>', unsafe_allow_html=True)
+            starters = [c for c in cases if c["id"] in demo_case_ids] or live[:5]
+            for case in starters[:3]:
+                cols = st.columns([9, 2], gap="small", vertical_alignment="center")
+                with cols[0]:
+                    st.markdown(ui.starter(case), unsafe_allow_html=True)
+                with cols[1]:
+                    st.button("Open", key=f"start-case-{case['id']}",
+                              on_click=open_case, args=(case["id"],))
+            st.caption("More prepared examples are pinned at the top of the review queue.")
         with right:
             with st.container(border=True, key="overview-progress"):
-                st.markdown('<div class="rl-h">Expert review</div>', unsafe_allow_html=True)
+                st.markdown('<div class="rl-h">Review progress</div>', unsafe_allow_html=True)
                 st.markdown(ui.progress(st_counts, len(live)), unsafe_allow_html=True)
+                if decisions and all("test" in str(d.get("reviewer", "")).lower()
+                                     for d in decisions.values() if isinstance(d, dict)):
+                    st.caption("The saved decisions in this demo are team test examples.")
             with st.container(border=True, key="overview-trust"):
-                st.markdown('<div class="rl-h">Why the results can be checked</div><div class="rl-sub">Every '
-                            'claim points to a regulation, an article and a PDF page.</div>', unsafe_allow_html=True)
+                st.markdown('<div class="rl-h">Traceable evidence</div><div class="rl-sub">'
+                            'Each case links to a regulation, article and recorded PDF page.'
+                            '</div>', unsafe_allow_html=True)
                 drafts = [d for d in ai_cases.values() if isinstance(d, dict)] if isinstance(ai_cases, dict) else []
                 n_ok = sum(bool(d.get("citations_verified")) for d in drafts)
-                rec_drafts = {k: d for k, d in (ai_cases or {}).items() if isinstance(d, dict) and "::" not in k}
+                rec_drafts = {k: d for k, d in (ai_cases or {}).items()
+                              if isinstance(d, dict) and "::" not in k}
                 by_case = {c["id"]: c for c in cases}
-                agree = [d.get("action") == by_case[k].get("action") for k, d in rec_drafts.items() if k in by_case]
-                items = [(f"{len(findings):,}", "findings, each quote found word for word in its source")]
+                agree = [d.get("action") == by_case[k].get("action")
+                         for k, d in rec_drafts.items() if k in by_case]
+                items = [(f"{len(findings):,}", "findings linked to exact loaded source text")]
                 if drafts:
-                    items.append((f"{n_ok} / {len(drafts)}", "AI quotes verified in the regulations"))
+                    items.append((f"{n_ok} / {len(drafts)}", "AI quotations found in loaded articles"))
                 if agree:
-                    items.append((f"{sum(agree)} / {len(agree)}", "cases where the AI agrees with RegLens"))
+                    items.append((f"{sum(agree)} / {len(agree)}", "AI and detector actions agree"))
                 st.markdown(ui.ledger(items), unsafe_allow_html=True)
-        st.markdown('<div class="rl-h" style="margin-top:14px">Start here</div><div class="rl-sub">Five cases '
-                    'that show each kind of problem.</div>', unsafe_allow_html=True)
-        starters = [c for c in cases if c["id"] in demo_case_ids] or live[:5]
-        for case in starters[:5]:
-            cols = st.columns([12, 1.3], gap="small", vertical_alignment="center")
-            with cols[0]:
-                st.markdown(ui.strip(case, case_status(case["id"])), unsafe_allow_html=True)
-            with cols[1]:
-                st.button("Open", key=f"start-case-{case['id']}", on_click=open_case, args=(case["id"],))
+                st.caption("Quote checks and agreement are not an expert accuracy score.")
+        st.markdown('<div class="rl-h" style="margin-top:18px">Where documents intersect</div>'
+                    '<div class="rl-sub">Candidate cases linking each document pair. A square on the diagonal '
+                    'counts cases within one document.</div>', unsafe_allow_html=True)
+        with st.container(border=True, key="overview-matrix"):
+            try:
+                st.altair_chart(ui.pair_matrix(live), width="stretch")
+            except Exception as exc:  # noqa: BLE001
+                st.caption(f"Chart unavailable: {exc}")
+            cov = [c for c in (coverage if isinstance(coverage, list) else [])
+                   if isinstance(c, dict) and c.get("articles_a")]
+            if cov:
+                best = max(cov, key=lambda c: float(c.get("share_of_a_with_a_match") or 0))
+                n_a = int(best.get("articles_a") or 0)
+                x = round(float(best.get("share_of_a_with_a_match") or 0) * n_a)
+                st.caption(f"{x:,} of {n_a:,} sections of {ui.short_reg(best.get('reg_a'))} "
+                           f"have a near-copy in {ui.short_reg(best.get('reg_b'))}. "
+                           "These are review leads, not confirmed amendments.")
 
 
 with tab_c:
@@ -948,9 +965,9 @@ with tab_c:
                 st.rerun()
             render_case(active)
             st.divider()
-        st.markdown('<div class="rl-h">Cases awaiting expert review</div><div class="rl-sub">Each case has one '
-                    'recommendation with the regulation and article, and quotes checked word for word against '
-                    'the PDFs. Open a case to accept, modify or reject it.'
+        st.markdown('<div class="rl-h">Review queue</div><div class="rl-sub">Each case brings together a '
+                    'recommendation, the affected articles and exact quotes from loaded source text. '
+                    'Open a case to accept, modify or reject the proposal.'
                     + ("" if case_src == P["cases"] else " Showing sample cases.") + '</div>',
                     unsafe_allow_html=True)
         c1, c2, c3, c4 = st.columns([3, 2, 2, 2])
@@ -982,7 +999,10 @@ with tab_c:
                                    + " ".join(p.get("article_id", "") for p in c.get("places") or [])).casefold())]
                 if not shown_cases:
                     st.caption("No cases match these filters. Clear a filter to see more.")
-                for case in shown_cases:
+                visible_limit = st.session_state.get(f"case-visible-{lane}", 20)
+                if shown_cases:
+                    st.caption(f"Showing {min(visible_limit, len(shown_cases))} of {len(shown_cases)} cases")
+                for case in shown_cases[:visible_limit]:
                     cols = st.columns([12, 1.3], gap="small", vertical_alignment="center")
                     with cols[0]:
                         st.markdown(ui.strip(case, case_status(case["id"]),
@@ -990,11 +1010,14 @@ with tab_c:
                                     unsafe_allow_html=True)
                     with cols[1]:
                         st.button("Open", key=f"open-case-{case['id']}", on_click=open_case, args=(case["id"],))
+                if len(shown_cases) > visible_limit:
+                    st.button(f"Show 20 more ({len(shown_cases) - visible_limit} remaining)",
+                              key=f"more-{lane}", on_click=show_more_cases, args=(lane,))
 
 
 with tab_m:
-    st.markdown('<div class="rl-h">Proposed structure: one source for each rule</div><div class="rl-sub">For every '
-                'case, where the single text would live and which places would refer to it instead of repeating it. '
+    st.markdown('<div class="rl-h">Proposed structure</div><div class="rl-sub">For each '
+                'case, where shared text could live and which places would refer to it instead of repeating it. '
                 'A proposal only: no official regulation has been changed.</div>', unsafe_allow_html=True)
     if review_package and cases:
         metrics = review_package.map_metrics(cases, decisions)
@@ -1040,7 +1063,7 @@ with tab_m:
 
 
 with tab_p:
-    st.markdown('<div class="rl-h">Export the package for GCAA</div><div class="rl-sub">An Excel decision register, '
+    st.markdown('<div class="rl-h">Proposal package</div><div class="rl-sub">An Excel decision register, '
                 'a Word amendment-proposal memo (proposals only, with who approved each one) and the proposed '
                 'structure, built from the expert\'s decisions.</div>', unsafe_allow_html=True)
     if not review_package:
@@ -1460,7 +1483,9 @@ with tab_t:
 # ---------------------------------------------------------------- tab: draft check
 with tab_d:
     try:
-        st.markdown("Before a new article is issued, paste it here to see whether it repeats rules that already exist.")
+        st.markdown('<div class="rl-h">Check a new draft</div><div class="rl-sub">Paste proposed text to see '
+                    'where it may repeat an existing rule. This is an early review lead, not a legal clearance.'
+                    '</div>', unsafe_allow_html=True)
         examples = {
             "Try: a new 'apron' definition": "‘apron’ means a defined area of an aerodrome intended to "
             "accommodate aircraft for purposes of loading or unloading passengers, baggage, mail or cargo, "
@@ -1488,7 +1513,8 @@ with tab_d:
                     st.info("No likely repetition found in the loaded regulations. An expert review is still needed.")
                 else:
                     st.markdown(f'<div class="rl-h">{len(hits)} existing article{"s" if len(hits) != 1 else ""} '
-                                f'say something similar</div><div class="rl-sub">Highlighted: wording the draft '
+                                f'{"say" if len(hits) != 1 else "says"} something similar</div>'
+                                f'<div class="rl-sub">Highlighted: wording the draft '
                                 f'shares with the existing text. Refer to it instead of repeating it.</div>',
                                 unsafe_allow_html=True)
                 for i, (article, score) in enumerate(hits):
@@ -1498,8 +1524,10 @@ with tab_d:
                                       else "refer to this article or align the wording."))
                         text_box(article.get("text", ""), article.get("lang"),
                                  shared_phrases(draft_text, article.get("text", "")))
-                        st.caption(f"{'Close' if score >= 0.4 else 'Possible'} match "
-                                   f"(text similarity {score:.2f}). A lead for review, not a legal conclusion.")
+                        st.caption(f"{'Close' if score >= 0.4 else 'Possible'} match. "
+                                   "A lead for review, not a legal conclusion.")
+                        with st.expander("Technical match details"):
+                            st.caption(f"Text similarity: {score:.2f}")
             else:
                 st.markdown('<div class="rl-sub" style="margin-top:8px">Matches appear here: the existing articles '
                             'that already say what the draft says, with the shared wording highlighted.</div>',
@@ -1512,7 +1540,11 @@ with tab_d:
 with tab_e:
     try:
         if not evaluation:
-            st.info("Run evaluate.py after adding data/expert_labels.csv")
+            st.markdown('<div class="rl-h">Expert benchmark</div><div class="rl-sub">No independent '
+                        'expert-labelled case set has been supplied, so recall and expert acceptance cannot '
+                        'be reported yet.</div>', unsafe_allow_html=True)
+            st.info("evaluation.json is generated by evaluate.py when data/expert_labels.csv is available. "
+                    "The 20-case assistant assessment in scorecard.json is separate from this expert benchmark.")
         else:
             n, k = evaluation.get("labels", 0), evaluation.get("found", 0)
             c1, c2 = st.columns(2)
