@@ -1049,10 +1049,11 @@ with tab_p:
                 memo_path = next(p for p in files if str(p).endswith("RegLens_proposal.docx"))
                 memo = Document(memo_path)
                 preview = "\n\n".join(p.text for p in memo.paragraphs[:12] if p.text)
-                page_image = review_package.memo_first_page_png(memo_path)
             st.session_state["package_zip"] = data
             st.session_state["package_preview"] = preview
-            st.session_state["package_page_image"] = page_image
+            # Rendering via LibreOffice can take several seconds (or time out).
+            # Keep the export click responsive; show the memo opening immediately.
+            st.session_state["package_page_image"] = None
         except Exception as exc:  # noqa: BLE001
             st.error(f"Package could not be built: {exc}")
     if st.session_state.get("package_zip"):

@@ -52,5 +52,16 @@
     "agreement_percent": 85.0,
     "consistent_demo_cases": 5,
     "model": "Qwen/Qwen3.8-27B-FP8"
+  },
+  "det4_assistant_assessment": {
+    "sample_size": 20,
+    "sampling_seed": 20261130,
+    "action_correct": 9,
+    "action_wrong": 8,
+    "not_real_case": 3,
+    "method": "AI-assisted source review by the RegLens development assistant",
+    "evidence": "docs/det4_assistant_precheck.md",
+    "independent_domain_expert_review": false,
+    "interpretation": "Provisional internal assessment only; not a measured accuracy rate or a GCAA judgment. The human DET-4 reviewer fields remain blank."
   }
 }

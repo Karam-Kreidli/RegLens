@@ -1,6 +1,6 @@
 # DET-4 assistant precheck — not a human review
 
-This is an evidence-based first pass over the fixed 20-case sample in `hand_check.csv`. It is **not** a GCAA judgment or the requested human accuracy number. The labels are tentative where applicability, document currency, or legal precedence needs a regulator's decision. The CSV's `reviewer_1` fields remain blank.
+This is the team's **final available internal assessment** of the fixed 20-case sample in `hand_check.csv`, prepared by an AI assistant from the cited source text. It found **9 supported actions, 8 questionable actions, and 3 cases unsupported by the cited provisions**. It is **not** an independent aviation expert review, a GCAA judgment, or a measured accuracy rate. The labels remain tentative where applicability, document currency, or legal precedence needs a regulator's decision. The CSV's `reviewer_1` fields remain blank, and the original DET-4 human-review criterion remains unmet.
 
 | # | Suggested label | Why, from the cited provisions | Confidence |
 |---|---|---|---|

@@ -101,7 +101,7 @@ def build():
         y = paragraph(c, text, 68, y, width=455) - 12
     y -= 10
     y = section(c, "Offline mode", y)
-    paragraph(c, "Run python ai_assist.py --cases data/mock_cases.json --top 1 to print a filled prompt. With REGLENS_AI_PROVIDER=manual, no model call is made even if a local key exists. RegLens checks citations only after a draft has been returned and stored for review.", 50, y)
+    paragraph(c, "Leave REGLENS_LLM_API_KEY empty for manual mode. Run python ai_assist.py --cases data/mock_cases.json --top 1 to print a filled prompt. For live Qwen drafting on the approved vLLM/SGLang server, set REGLENS_LLM_BASE_URL, REGLENS_LLM_API_KEY and REGLENS_LLM_MODEL. RegLens checks citations after a draft is returned.", 50, y)
     footer(c, 2)
     c.save()
     print(OUT)
