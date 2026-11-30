@@ -195,6 +195,20 @@ class EndpointTests(DraftTests):
         self.assertEqual(len(server.requests), 2)
         self.assertIn("not usable", server.requests[1]["messages"][-1]["content"])
 
+    def test_missing_proposed_wording_retries_and_replaces_incomplete_cache(self):
+        case = self.cases[1]
+        incomplete = json.loads(self._fake(case))
+        incomplete["proposed_text"] = ""
+        server = self._serve([json.dumps(incomplete), self._fake(case)])
+        with self._settings(server.url, REGLENS_LLM_MODEL="Qwen/Qwen3.8-27B-FP8"):
+            old = {"case_id": case["id"], "mode": "api", "action": case["action"],
+                   "proposed_text": "", "evidence_hash": ai_assist._evidence_hash(case, self.articles, "recommend")}
+            ai_assist._save_cache({case["id"]: old})
+            result = ai_assist.draft_case(case, self.articles)
+        self.assertEqual(result["mode"], "api")
+        self.assertTrue(result["proposed_text"].startswith("DRAFT"))
+        self.assertEqual(len(server.requests), 2)
+
     def test_server_without_json_mode_falls_back(self):
         case = self.cases[2]
         server = self._serve([self._fake(case)], reject_json_mode=True)

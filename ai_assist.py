@@ -319,7 +319,9 @@ def draft_case(case: dict, articles: list[dict], kind: str = "recommend") -> dic
         cache = _read_cache()
         entry = cache.get(cid)
         if (isinstance(entry, dict) and entry.get("evidence_hash") == digest
-                and entry.get("mode") in {"api", "cached", "pasted"}):
+                and entry.get("mode") in {"api", "cached", "pasted"}
+                and (entry.get("action") == "keep_with_justification"
+                     or str(entry.get("proposed_text") or "").strip())):
             result = verify_draft(entry, articles)
             if result.get("mode") != "pasted":
                 result["mode"] = "cached"
@@ -352,6 +354,9 @@ def _checked(raw: str) -> dict:
         raise ValueError("invalid or missing action")
     if not isinstance(data.get("citations"), list):
         raise ValueError("missing citations list")
+    if (data["action"] != "keep_with_justification"
+            and not str(data.get("proposed_text") or "").strip()):
+        raise ValueError("missing proposed_text for a proposed change")
     return data
 
 
