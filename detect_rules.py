@@ -71,6 +71,16 @@ _EXTERNAL = re.compile(
     rf"(?:[\s,]*(?:Article|Art\.?|Section|§|المادة|مادة)?\s*\(?\s*"
     rf"({_ARTICLE_NUMBER})(?!\w))?"
 )
+# "CAR AGA PART ADR", "CAR-AGA Part-VFI", "CAR AGA PART TRAINING" -> CAR-AGA-PART-<X>
+_PART_NAME = re.compile(r"\bCAR[\s\-–]+([A-Z]{2,6})[\s\-–]+PART[\s\-–]+([A-Z]{2,10})\b", re.I)
+_PART_ALIASES = {"TRAINING": "TRG", "TRAI": "TRG", "TRAIN": "TRG"}
+# Old Part numbering: "Civil Aviation Regulation Part IX", "CAR Part IV", "Civil Aviation Regulation (CAR) Part I"
+_OLD_PART = re.compile(r"\b(?:Civil\s+Aviation\s+Regulations?(?:\s*\(CARs?\))?|CARs?)\s*,?\s*Part\s+([IVXL]{1,5})\b", re.I)
+# Current documents published under each old Part, as listed on the GCAA ePublications page (folders "CAR I", "CAR IX").
+_PART_DOCUMENTS = {
+    "I": ["CAR-DEF", "CAR-BR"],
+    "IX": ["CAR-ADR", "CAR-AGA-PART-ADR", "CAR-AGA-PART-ACM", "CAR-AGA-PART-TRG", "CAR-AGA-PART-VFI"],
+}
 _INTERNAL = re.compile(
     r"\b(?:article|art\.?|الماده|ماده)\s*\(?\s*(\d+(?:\.\d+)*)\s*\)?\s*"
     r"(?:of this (?:regulation|part)|من هذا النظام|من هذه اللائحه|من هذا الجزء)\b"
@@ -158,18 +168,47 @@ def _value_facts(sentence: str):
         yield topic, obj, value * _HOURS[unit], f"{amount} {display_unit}{plural}{qualifier}"
 
 
+_WORD = re.compile(r"[^\W\d_]{3,}")
+_STOP = set("the and for with that this shall must should may are any all from such its into been have has "
+            "which other than each per where when their there these those within will also only upon".split())
+
+
+def _words(sentence: str) -> set:
+    return {w for w in _WORD.findall(sentence) if w not in _STOP}
+
+
+def _same_obligation(left: list, right: list) -> bool:
+    """DET-2/3 precision guard: two value sentences must describe the same obligation.
+    Same script → word overlap (Jaccard) >= 0.25; different scripts (e.g. Arabic vs English) can't be
+    compared word by word, so topic + object agreement is accepted."""
+    for _, _, a, na in left:
+        for _, _, b, nb in right:
+            if bool(re.search(r"[\u0600-\u06ff]", a)) != bool(re.search(r"[\u0600-\u06ff]", b)):
+                return True
+            wa, wb = _words(na), _words(nb)
+            if wa and wb and len(wa & wb) / len(wa | wb) >= 0.25:
+                return True
+    return False
+
+
 def _duration_findings(sentences: dict, by_id: dict):
     groups = defaultdict(lambda: defaultdict(list))
     for article_id, rows in sentences.items():
         for original, normalized in rows:
+            if "airac" in normalized:  # fixed ICAO publication cycles (28 / 42 days), not obligations
+                continue
             for topic, obj, hours, display in _value_facts(normalized):
-                groups[topic, obj][article_id].append((hours, display, original))
+                if obj == "general":  # no object, no comparison: was the main source of noise
+                    continue
+                groups[topic, obj][article_id].append((hours, display, original, normalized))
 
     for (topic, obj), group in sorted(groups.items()):
         values = {article_id: {fact[0] for fact in facts} for article_id, facts in group.items()}
         involved = set()
         for left, right in combinations(sorted(values), 2):
-            if values[left].isdisjoint(values[right]):
+            if by_id[left]["regulation"] == by_id[right]["regulation"]:
+                continue  # compare across regulations only
+            if values[left].isdisjoint(values[right]) and _same_obligation(group[left], group[right]):
                 involved.update((left, right))
         if not involved:
             continue
@@ -216,8 +255,14 @@ def _reference_rows(sentences: dict, by_id: dict):
         own_regulation = by_id[source_id]["regulation"]
         for original, normalized in rows:
             # Preserve the original capitalization required by the external CAR pattern.
-            targets = [(f"CAR-{match[1]}", _article_number(match[2]) if match[2] else None, False)
-                       for match in _EXTERNAL.finditer(original)]
+            targets, masked = [], original
+            for match in _PART_NAME.finditer(original):
+                family, part = match[1].upper(), match[2].upper()
+                part = _PART_ALIASES.get(part, part)
+                targets.append((f"CAR-{family}-PART-{part}", None, False))
+                masked = masked[:match.start()] + " " * (match.end() - match.start()) + masked[match.end():]
+            targets += [(f"CAR-{match[1]}", _article_number(match[2]) if match[2] else None, False)
+                        for match in _EXTERNAL.finditer(masked)]
             targets.extend((own_regulation, match[1], True) for match in _INTERNAL.finditer(normalized))
             seen = set()
             for target, number, internal in targets:
@@ -245,7 +290,8 @@ def _reference_rows(sentences: dict, by_id: dict):
                     continue
                 seen.add(key)
                 row = {"from": source_id, "to_regulation": target, "to_article": number,
-                       "resolved_id": resolved, "quote": original}
+                       "resolved_id": resolved, "quote": original,
+                       "resolved_regulation": names[0] if len(names) == 1 else None}
                 yield row, names, matches
 
 
@@ -287,6 +333,55 @@ def _reference_findings(rows, by_id: dict):
         if totals[kind, source] > 1:
             finding["id"] += "+" + encode_id(f"{target}|{number or ''}", safe="|-")
         yield finding
+
+
+def _old_part_findings(sentences: dict, by_id: dict):
+    """References that use the old 'Part' numbering (e.g. 'Civil Aviation Regulation Part IX')."""
+    loaded = {article["regulation"] for article in by_id.values()}
+    for source_id, rows in sentences.items():
+        parts = {}
+        for original, _ in rows:
+            for match in _OLD_PART.finditer(original):
+                parts.setdefault(match[1].upper(), (match[0], original))
+        for part, (cited, sentence) in sorted(parts.items()):
+            documents = _PART_DOCUMENTS.get(part)
+            if documents:
+                current = ", ".join(documents)
+                summary = (f"{_label(by_id[source_id])} cites '{cited}' (old Part numbering); "
+                           f"Part {part} is now published as {current}")
+                rationale = ("The old Part number no longer identifies one document. "
+                             "The expert confirms which current document is meant and updates the reference.")
+                severity, confidence = "medium", 0.9
+            else:
+                current = ""
+                summary = (f"{_label(by_id[source_id])} cites '{cited}' (old Part numbering); "
+                           f"Part {part} is not in the analysed sample")
+                rationale = "Old Part numbering; check which current CAR replaces it."
+                severity, confidence = "low", 0.7
+            yield _finding(
+                "unverifiable_reference", severity, [source_id], [(source_id, sentence)], summary,
+                "correct_reference", rationale, confidence,
+                {"kind": "old_part_reference", "old_reference": cited, "part": part,
+                 "current_documents": documents or [], "loaded": sorted(set(documents or []) & loaded)},
+            )
+
+
+def _unknown_name_findings(rows, by_id: dict):
+    """'CAR-ADR PART ACM' style names that match no published document."""
+    for row, names, _ in rows:
+        target = row["to_regulation"]
+        if "-PART-" in target and not names:
+            family, part = target.split("-PART-")
+            known = [name for name in {a["regulation"] for a in by_id.values()} if name.endswith(f"-PART-{part}")]
+            if known:
+                yield _finding(
+                    "broken_reference", "medium", [row["from"]], [(row["from"], row["quote"])],
+                    f"{_label(by_id[row['from']])} refers to '{target}', which is not a published name; "
+                    f"the loaded document with that part is {', '.join(sorted(known))}",
+                    "correct_reference",
+                    "The cited document name does not exist; it looks like an old or mistyped name for the part.",
+                    0.85, {"kind": "unknown_document_name", "cited": target, "suggested": sorted(known)},
+                )
 
 
 def _edition_number(text: str) -> int | None:
@@ -371,16 +466,21 @@ def detect(articles: list[Article], config: dict | None = None) -> list[Finding]
     current_editions = (config or {}).get("icao_current")
     if not isinstance(current_editions, dict):
         current_editions = {}
+    rows = list(_reference_rows(sentences, by_id))
     findings = [
-        *_duration_findings(sentences, by_id),
-        *_reference_findings(_reference_rows(sentences, by_id), by_id),
+        *(_duration_findings(sentences, by_id) if (config or {}).get("values", True) else []),
+        *_reference_findings(rows, by_id),
+        *_unknown_name_findings(rows, by_id),
+        *_old_part_findings(sentences, by_id),
         *_icao_findings(sentences, by_id, current_editions),
     ]
     totals = Counter(finding["id"] for finding in findings)
     for finding in findings:
         if totals[finding["id"]] > 1:
             extra = finding["extra"]
-            key = extra.get("document") or f"{extra['topic']}:{extra['object']}"
+            key = (extra.get("document")
+                   or (f"{extra['topic']}:{extra['object']}" if "topic" in extra else None)
+                   or extra.get("part") or extra.get("cited") or extra.get("to_regulation") or "")
             finding["id"] += "+" + encode_id(key, safe="")
     return sorted(findings, key=lambda finding: finding["id"])
 
@@ -408,6 +508,30 @@ def _self_test(articles: list[Article]) -> None:
     assert edition["extra"]["editions"] == [10, 12]
     by_id = {article["id"]: article["text"] for article in articles}
     assert all(ev["quote"] in by_id[ev["article_id"]] for f in findings for ev in f["evidence"])
+
+    # DET-3: old Part numbering, 'CAR AGA PART X' names, unknown names, value guards
+    def art(reg, no, text):
+        return {"id": f"{reg}|{no}", "regulation": reg, "article_no": no, "title": "", "text": text,
+                "lang": "en", "is_definitions": False}
+    sample = [
+        art("CAR-DEF", "Aerodrome certificate",
+            "A certificate issued by the Authority under Civil Aviation Regulation Part IX, for the operation of an aerodrome."),
+        art("CAR-AGA-PART-ACM", "ACM.DEF.A.001", "(1) The regulation specific to the discipline (CAR-ADR PART ACM);"),
+        art("CAR-AGA-PART-VFI", "VFI.OR.A.001", "Applicants shall also comply with CAR AGA PART ADR."),
+        art("CAR-AGA-PART-ADR", "ADR.OR.A.001", "Scope of this part."),
+        art("CAR-X", "1", "AIRAC information is distributed at least 42 days in advance of the effective date."),
+        art("CAR-Y", "1", "AIRAC changes are published at intervals of 28 days."),
+    ]
+    found = detect(sample)
+    kinds = Counter(f["extra"].get("kind") for f in found)
+    assert kinds["old_part_reference"] == 1 and kinds["unknown_document_name"] == 1, kinds
+    old = next(f for f in found if f["extra"].get("kind") == "old_part_reference")
+    assert old["article_ids"] == ["CAR-DEF|Aerodrome certificate"] and "CAR-AGA-PART-ADR" in old["extra"]["current_documents"]
+    assert old["recommendation"] == "correct_reference"
+    rows = references(sample)
+    assert any(r["to_regulation"] == "CAR-AGA-PART-ADR" and r["resolved_regulation"] == "CAR-AGA-PART-ADR" for r in rows)
+    assert not any(f["type"] == "conflicting_values" for f in found)  # AIRAC cycles are not conflicts
+    assert not any(f["type"] == "conflicting_values" for f in detect(articles, {"values": False}))
 
 
 def main() -> int:
