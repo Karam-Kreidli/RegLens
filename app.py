@@ -712,12 +712,15 @@ def tidy(text):
 def _render_ai(case, cid):
     st.markdown("#### AI suggestion — not approved")
     ai = ai_cases.get(cid) or (sample_ai_cases.get(cid) if case_src == P["mock_cases"] else None)
+    if ai:
+        st.caption("A saved draft is shown below. Use the button to request a new answer from the model.")
     if st.button("Ask AI or prepare a prompt", key=f"case-ai-{cid}"):
         if ai_assist and hasattr(ai_assist, "draft_case"):
             with st.spinner("Preparing the draft…"):
-                result = ai_assist.draft_case(case, list(BY_ID.values()))
+                result = ai_assist.draft_case(case, list(BY_ID.values()), force=True)
             st.session_state[f"case-ai-result-{cid}"] = result
             if result.get("mode") == "api":
+                st.session_state[f"case-ai-feedback-{cid}"] = "A new AI draft is ready below."
                 st.cache_resource.clear()
                 st.rerun()
 
@@ -725,6 +728,9 @@ def _render_ai(case, cid):
         else:
             st.error("The AI drafting module is unavailable.")
     fresh = st.session_state.get(f"case-ai-result-{cid}")
+    feedback = st.session_state.pop(f"case-ai-feedback-{cid}", None)
+    if feedback:
+        st.success(feedback)
     prompt_text = ""
     if fresh and fresh.get("mode") in ("manual", "error"):
         # The model could not answer now. Keep the saved draft on screen (demo safety)
