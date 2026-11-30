@@ -1,0 +1,37 @@
+[server]
+enableStaticServing = true
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#1C4E9C"
+backgroundColor = "#EEF0EE"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1E2328"
+linkColor = "#1C4E9C"
+borderColor = "#D3D7D3"
+baseRadius = "4px"
+buttonRadius = "4px"
+font = "Overpass, 'Segoe UI', system-ui, sans-serif"
+headingFont = "Overpass, 'Segoe UI', system-ui, sans-serif"
+baseFontSize = 15
+
+[[theme.fontFaces]]
+family = "Overpass"
+url = "app/static/fonts/overpass-latin-400-normal.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Overpass"
+url = "app/static/fonts/overpass-latin-600-normal.woff2"
+weight = 600
+
+[[theme.fontFaces]]
+family = "Overpass"
+url = "app/static/fonts/overpass-latin-800-normal.woff2"
+weight = 800
+
+[runner]
+magicEnabled = false
