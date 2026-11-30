@@ -94,7 +94,7 @@ CONTEXT_CHARS = 600
 LONG_TEXT = 2 * CONTEXT_CHARS + 400
 MODAL_RE = re.compile(r"\b(shall|must|should|may)\b", re.IGNORECASE)
 
-st.set_page_config(layout="wide", page_title="RegLens")
+st.set_page_config(layout="wide", page_title="RegLens", initial_sidebar_state="collapsed")
 st.markdown(
     """<style>
     mark{background:#ffe08a;color:inherit;padding:0 2px;border-radius:2px}
@@ -438,7 +438,7 @@ def status_of(fid):
 
 # ---------------------------------------------------------------- header
 st.title("RegLens · Regulation consistency review")
-st.caption("Supports the expert's decision. Official text is never modified.")
+st.caption("Finds where UAE Civil Aviation Regulations repeat or contradict each other, recommends what to do, and records the expert's decision. RegLens never changes official text.")
 
 # ---------------------------------------------------------------- sidebar
 with st.sidebar:
@@ -627,14 +627,20 @@ with st.sidebar:
     except Exception as e:  # noqa: BLE001
         st.error(f"Export not available: {e}")
 
-tab_c, tab_m, tab_p, tab_o, tab_f, tab_demo, tab_i, tab_t, tab_d, tab_e = st.tabs(
-    ["Case inbox", "Proposed map", "Export package", "Overview", "Findings", "Demo",
-     "Impact", "Terms", "Draft check", "Evaluation"])
+tab_c, tab_d, tab_m, tab_p, tab_tech = st.tabs(
+    ["Cases to review", "Check a new draft", "Proposed structure", "Export package", "Technical details"])
+with tab_tech:
+    st.caption("Detector output and analysis views for the technical team. The expert works in the first four tabs.")
+    tab_o, tab_f, tab_demo, tab_i, tab_t, tab_e = st.tabs(
+        ["Overview", "Findings", "Demo", "Impact", "Terms", "Evaluation"])
 
 
 LANES = [("definitions", "Definitions"), ("requirements", "Repeated requirements"),
          ("obligations", "Conflicting obligations"), ("references", "References"),
-         ("other", "Other")]
+         ("other", "Not checked (other CARs)")]
+ROLE_LABELS = {"home": "Proposed single source", "copy": "Repeats it", "variant": "Differs"}
+DECISION_LABELS = {"accepted": "Accept", "modified": "Modify", "rejected": "Reject"}
+STATUS_LABELS = {"to review": "To review", "accepted": "Accepted", "modified": "Modified", "rejected": "Rejected"}
 
 
 def case_place_label(place):
@@ -645,9 +651,9 @@ def render_case(case):
     cid = case["id"]
     current = case_decision(cid)
     st.subheader(case.get("title") or cid)
-    st.caption(f"{case.get('label', '')} · {case.get('lane', '')} · {len(case.get('places') or [])} places")
-    st.markdown(f"**Recommended action:** {rec_label(case.get('action'))}")
-    st.markdown(f"**Proposed home:** {disp(case.get('home')) if '|' in str(case.get('home', '')) else case.get('home', '')}")
+    st.caption(f"{case.get('label', '')} · {len(case.get('places') or [])} places")
+    st.markdown(f"**RegLens recommends:** {rec_label(case.get('action'))}")
+    st.markdown(f"**Single source:** {disp(case.get('home')) if '|' in str(case.get('home', '')) else case.get('home', '')}")
     st.write(case.get("reason") or "No reason provided.")
     places = case.get("places") or []
     for start in range(0, len(places), 3):
@@ -661,15 +667,15 @@ def render_case(case):
                          and (place.get("page") is None or a.get("page") is None or place["page"] == a["page"]))
             with col:
                 st.markdown(f"**{case_place_label(place)}**")
-                st.caption(f"PDF page {place.get('page', 'unknown')} · {place.get('role', 'place')}")
+                st.caption(f"PDF page {place.get('page', 'unknown')} · {ROLE_LABELS.get(place.get('role'), place.get('role', 'place'))}")
                 st.success("Verified in source") if valid else st.error("Source quote needs checking")
                 text_box(a.get("text", "") if a else quote, a.get("lang") if a else None, [quote])
     affected = list(dict.fromkeys([p.get("article_id") for p in places if p.get("article_id")]
                                   + [x for x in case.get("impact") or [] if x]))
-    st.markdown(f"**Changing this affects {len(affected)} place{'s' if len(affected) != 1 else ''}**")
+    st.markdown(f"**A change here touches {len(affected)} place{'s' if len(affected) != 1 else ''}**")
     st.caption(", ".join(disp(aid, True) for aid in affected) or "No linked places recorded")
 
-    st.markdown("#### AI draft — not approved")
+    st.markdown("#### AI suggestion — not approved")
     ai = ai_cases.get(cid) or (sample_ai_cases.get(cid) if case_src == P["mock_cases"] else None)
     if st.button("Ask AI or prepare a prompt", key=f"case-ai-{cid}"):
         if ai_assist and hasattr(ai_assist, "draft_case"):
@@ -723,22 +729,28 @@ def render_case(case):
             st.error(ai.get("error", "Draft unavailable"))
         else:
             if ai.get("model"):
-                st.caption(f"Source: {ai['model']}")
+                st.caption(f"Written by: {ai['model']} · a draft for the expert, not a decision")
+            if ai.get("action"):
+                if ai.get("action") == case.get("action"):
+                    st.markdown(f"**The AI agrees:** {rec_label(ai['action'])}")
+                else:
+                    st.markdown(f"**The AI suggests a different action:** {rec_label(ai['action'])} "
+                                f"(RegLens: {rec_label(case.get('action'))}). The expert decides.")
             st.write(ai.get("justification") or "No justification supplied.")
             if ai.get("proposed_text"):
                 st.markdown("**Proposed wording (DRAFT)**")
                 st.write(ai["proposed_text"])
             if ai.get("placement"):
-                st.write(f"Placement: {ai['placement']}")
+                st.write(f"Where it would live: {disp(ai['placement']) if '|' in str(ai['placement']) else ai['placement']}")
             for change in ai.get("changes_per_place") or []:
                 if isinstance(change, dict):
                     st.write(f"{disp(change.get('article_id'))}: {change.get('change', '')}")
             for question in ai.get("expert_checks") or []:
                 st.write(f"Expert check: {question}")
             if ai.get("citations_verified"):
-                st.success("AI citations verified exactly in loaded articles")
+                st.success("Every AI quote was found word for word in the regulations")
             else:
-                st.error("AI citations are not verified")
+                st.error("Some AI quotes were not found in the regulations: do not rely on this draft")
                 with st.expander("Unverified citations"):
                     st.json(ai.get("unverified") or [])
     else:
@@ -751,20 +763,21 @@ def render_case(case):
     selected = current.get("decision") if current.get("decision") in choices else "accepted"
     with st.form(f"case-decision-{cid}"):
         decision = st.radio("Decision", choices, index=choices.index(selected), horizontal=True,
+                            format_func=lambda d: DECISION_LABELS.get(d, d),
                             key=f"case-decision-choice-{cid}")
         action = st.selectbox("Final action", RECS,
                               index=RECS.index(current.get("final_action") or case.get("action"))
                               if (current.get("final_action") or case.get("action")) in RECS else 0,
                               format_func=rec_label)
-        home = st.text_input("Final home", value=current.get("final_home") or case.get("home") or "",
+        home = st.text_input("Single source (where the one text should live)", value=current.get("final_home") or case.get("home") or "",
                              key=f"case-home-{cid}")
         wording = st.text_area("Final proposed wording (DRAFT)", value=current.get("final_text") or "",
                                key=f"case-wording-{cid}")
-        note = st.text_area("Reason or review note", value=current.get("note") or "",
+        note = st.text_area("Reason (required to reject)", value=current.get("note") or "",
                             key=f"case-note-{cid}")
         reviewer = st.text_input("Reviewer", value=current.get("reviewer") or st.session_state.get("case_reviewer", ""),
                                  key=f"case-reviewer-{cid}")
-        pinned = st.checkbox("Pin for demo", value=bool(current.get("pinned")), key=f"case-pin-{cid}")
+        pinned = bool(current.get("pinned"))
         submitted = st.form_submit_button("Save decision", type="primary")
         if submitted:
             if not reviewer.strip():
@@ -817,18 +830,29 @@ def draft_matches(text):
 
 with tab_c:
     st.markdown("### Cases awaiting expert review")
-    st.caption(f"{len(cases)} cases · source: {case_src}. Official text is read-only.")
+    if cases:
+        _n = Counter(c.get("lane") for c in cases)
+        _contra = _n.get("obligations", 0)
+        st.markdown(
+            f"**{sum(v for k, v in _n.items() if k != 'other')} places where the regulations repeat or contradict "
+            f"each other:** {_n.get('definitions', 0)} definitions repeated from CAR-DEF · "
+            f"{_n.get('requirements', 0)} repeated requirements · {_contra} contradiction{'s' if _contra != 1 else ''} "
+            f"in obligation (shall / should) · {_n.get('references', 0)} outdated references.")
+        st.caption("Each case has a recommendation with the regulation and article, and quotes checked word for word "
+                   "against the PDFs. The expert accepts, modifies or rejects it. Official text is read-only."
+                   + ("" if case_src == P["cases"] else " Showing sample cases."))
     if not cases:
         st.info("No cases available. Add data/cases.json or use the sample cases.")
     else:
         c1, c2, c3 = st.columns(3)
         with c1:
-            action_filter = st.multiselect("Action", RECS, format_func=rec_label, key="case-action-filter")
+            action_filter = st.multiselect("Recommended action", RECS, format_func=rec_label, key="case-action-filter")
         with c2:
             regs = sorted({r for c in cases for r in (review_package.case_regulations(c) if review_package else [])})
             reg_filter = st.multiselect("Regulation", regs, key="case-reg-filter")
         with c3:
-            status_filter = st.multiselect("Status", ["to review", "accepted", "modified", "rejected"], key="case-status-filter")
+            status_filter = st.multiselect("Status", ["to review", "accepted", "modified", "rejected"],
+                                           format_func=lambda s: STATUS_LABELS.get(s, s), key="case-status-filter")
         query = st.text_input("Search cases", key="case-search").casefold().strip()
         ordered = sorted(cases, key=lambda c: (not bool(case_decision(c["id"]).get("pinned")),
                                                c["id"] not in demo_case_ids, c.get("title", "")))
@@ -853,7 +877,7 @@ with tab_c:
                                     f"{len(case.get('places') or [])} places · "
                                     f"{', '.join(review_package.case_regulations(case)) if review_package else ''}")
                     with cols[1]:
-                        st.markdown(f"**{rec_label(case.get('action'))}**  \n{case_status(case['id'])}")
+                        st.markdown(f"**{rec_label(case.get('action'))}**  \n{STATUS_LABELS.get(case_status(case['id']), case_status(case['id']))}")
                     with cols[2]:
                         if st.button("Open case", key=f"open-case-{case['id']}"):
                             st.session_state["open_case"] = case["id"]
@@ -867,8 +891,9 @@ with tab_c:
 
 
 with tab_m:
-    st.markdown("### Proposed single-source map")
-    st.caption("Proposed homes and referring places; no official regulation has been changed.")
+    st.markdown("### Proposed structure: one source for each rule")
+    st.caption("For every case, where the single text would live and which places would refer to it instead of "
+               "repeating it. A proposal only: no official regulation has been changed.")
     if review_package and cases:
         metrics = review_package.map_metrics(cases, decisions)
         m1, m2, m3 = st.columns(3)
@@ -889,8 +914,10 @@ with tab_m:
                                  "modified": "#e2edfa", "rejected": "#f8e3e3"}
                 styled = table.style.map(lambda value: f"background-color: {status_colors.get(value, '#ffffff')}",
                                          subset=["decision"])
-                stretch(st.dataframe, styled,
-                        hide_index=True)
+                stretch(st.dataframe, styled, hide_index=True, column_config={
+                    "term_or_requirement": "Term or requirement", "proposed_home": "Single source",
+                    "referring_places": "Would refer to it", "proposed_action": "Action",
+                    "decision": "Expert decision"})
         if map_query:
             matched_articles = [a for a in articles if isinstance(a, dict) and map_query in
                                 (a.get("title", "") + " " + a.get("text", "")).casefold()]
@@ -902,8 +929,9 @@ with tab_m:
 
 
 with tab_p:
-    st.markdown("### Export consolidation package")
-    st.caption("Builds a decision register, amendment proposal memo and proposed single-source map from current cases and expert decisions.")
+    st.markdown("### Export the package for GCAA")
+    st.caption("An Excel decision register, a Word amendment-proposal memo (proposals only, with who approved each one) "
+               "and the proposed structure, built from the expert's decisions.")
     if not review_package:
         st.error("Package builder is unavailable.")
     elif st.button("Build package", disabled=not cases, type="primary"):
@@ -1316,10 +1344,21 @@ with tab_t:
 # ---------------------------------------------------------------- tab: draft check
 with tab_d:
     try:
-        st.markdown("Paste a new draft article to look for repetition in the loaded regulations before issue.")
-        draft_text = st.text_area("Paste a new draft article", height=180)
+        st.markdown("Before a new article is issued, paste it here to see whether it repeats rules that already exist.")
+        examples = {
+            "Example: a new definition of 'apron'": "‘apron’ means a defined area of an aerodrome intended to "
+            "accommodate aircraft for purposes of loading or unloading passengers, baggage, mail or cargo, "
+            "fuelling, parking or maintenance;",
+            "Example: a works-safety requirement": "The aerodrome operator shall ensure that an airfield work "
+            "permit system is established and implemented for all works on the movement area.",
+        }
+        ex_cols = st.columns(len(examples))
+        for col, (label, text) in zip(ex_cols, examples.items()):
+            if col.button(label, key=f"draft-example-{label}"):
+                st.session_state["draft-text"] = text
+        draft_text = st.text_area("Paste a new draft article", height=180, key="draft-text")
         if st.button("Check draft", disabled=not draft_text.strip()):
-            with st.spinner("Checking loaded articles?"):
+            with st.spinner("Checking the loaded regulations…"):
                 st.session_state["draft_hits"] = draft_matches(draft_text)
                 st.session_state["draft_checked_text"] = draft_text
         if st.session_state.get("draft_checked_text") == draft_text and draft_text.strip():
@@ -1336,7 +1375,7 @@ with tab_d:
                 with right:
                     st.markdown(f"**Loaded source: {disp(article['id'], True)}**")
                     text_box(article.get("text", ""), article.get("lang"))
-                with st.expander("Match detail"):
+                with st.expander("Technical detail"):
                     st.caption(f"Text similarity score: {score:.2f}. This is a review lead, not a legal conclusion.")
     except Exception as e:  # noqa: BLE001
         st.error(str(e))
