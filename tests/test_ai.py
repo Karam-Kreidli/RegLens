@@ -102,3 +102,110 @@ class DraftTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ---------------------------------------------------------------- AI-1: OpenAI-compatible endpoint, paste-back, ping
+import http.server
+import threading
+
+
+class _FakeServer:
+    """Minimal OpenAI-compatible server: GET /v1/models, POST /v1/chat/completions."""
+
+    def __init__(self, replies, reject_json_mode=False):
+        self.replies, self.requests, self.reject = list(replies), [], reject_json_mode
+        outer = self
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+            def _send(self, code, body):
+                data = json.dumps(body).encode()
+                self.send_response(code)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+
+            def do_GET(self):
+                self._send(200, {"data": [{"id": "fake-qwen"}]})
+
+            def do_POST(self):
+                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                outer.requests.append(body)
+                if outer.reject and "response_format" in body:
+                    return self._send(400, {"error": "response_format not supported"})
+                content = outer.replies.pop(0) if outer.replies else "{}"
+                self._send(200, {"model": body["model"], "choices": [{"message": {"content": content}}]})
+
+        self.httpd = http.server.HTTPServer(("127.0.0.1", 0), Handler)
+        self.url = f"http://127.0.0.1:{self.httpd.server_port}/v1"
+        threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
+
+    def close(self):
+        self.httpd.shutdown()
+
+
+class EndpointTests(DraftTests):
+    def _settings(self, url, **extra):
+        values = {"REGLENS_LLM_BASE_URL": url, "REGLENS_LLM_MODEL": "", "REGLENS_AI_PROVIDER": "",
+                  "ANTHROPIC_API_KEY": "", "OPENAI_API_KEY": "", "REGLENS_LLM_THINKING": "", **extra}
+        return patch.object(ai_assist, "_setting", side_effect=lambda name: values.get(name, ""))
+
+    def _serve(self, replies, **kw):
+        server = _FakeServer(replies, **kw)
+        self.addCleanup(server.close)
+        return server
+
+    def test_endpoint_draft_with_think_block_and_thinking_off(self):
+        case = self.cases[0]
+        server = self._serve(["<think>long reasoning</think>" + self._fake(case)])
+        with self._settings(server.url):
+            result = ai_assist.draft_case(case, self.articles)
+        self.assertEqual(result["mode"], "api")
+        self.assertEqual(result["model"], "fake-qwen")  # read from /models
+        self.assertTrue(result["citations_verified"])
+        self.assertEqual(server.requests[0]["chat_template_kwargs"], {"enable_thinking": False})
+        self.assertEqual(server.requests[0]["temperature"], 0)
+
+    def test_retry_once_on_invalid_answer(self):
+        case = self.cases[1]
+        server = self._serve(["not json at all", self._fake(case)])
+        with self._settings(server.url):
+            result = ai_assist.draft_case(case, self.articles)
+        self.assertEqual(result["mode"], "api")
+        self.assertEqual(len(server.requests), 2)
+        self.assertIn("not usable", server.requests[1]["messages"][-1]["content"])
+
+    def test_server_without_json_mode_falls_back(self):
+        case = self.cases[2]
+        server = self._serve([self._fake(case)], reject_json_mode=True)
+        with self._settings(server.url):
+            result = ai_assist.draft_case(case, self.articles)
+        self.assertEqual(result["mode"], "api")
+        self.assertNotIn("response_format", server.requests[-1])
+
+    def test_endpoint_down_returns_error_with_prompt(self):
+        with self._settings("http://127.0.0.1:9/v1", REGLENS_LLM_TIMEOUT="2"):
+            result = ai_assist.draft_case(self.cases[0], self.articles)
+        self.assertEqual(result["mode"], "error")
+        self.assertTrue(result["prompt"])
+
+    def test_paste_back_with_chat_text_and_invented_quote(self):
+        case = self.cases[0]
+        pasted = "Here is my assessment:\n```json\n" + self._fake(case) + "\n```\nThe expert should confirm scope."
+        good = ai_assist.ingest_response(case, self.articles, pasted)
+        self.assertEqual(good["mode"], "pasted")
+        self.assertTrue(good["citations_verified"])
+        bad = ai_assist.ingest_response(case, self.articles, self._fake(case, quote="an invented sentence"))
+        self.assertFalse(bad["citations_verified"])
+        junk = ai_assist.ingest_response(case, self.articles, "I think it is fine.")
+        self.assertEqual(junk["mode"], "error")
+
+    def test_ping(self):
+        server = self._serve(['{"ok": true}'])
+        with self._settings(server.url):
+            result = ai_assist.ping()
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["model"], "fake-qwen")
