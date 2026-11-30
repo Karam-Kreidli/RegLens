@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from streamlit.testing.v1 import AppTest
 
@@ -91,6 +92,16 @@ class CaseWorkbenchTests(unittest.TestCase):
         got = self.app.session_state["case-ai-result-" + apron]
         self.assertEqual(got["mode"], "pasted")
         self.assertTrue(got["citations_verified"])
+
+    def test_ask_ai_requests_a_fresh_answer_and_shows_feedback(self):
+        apron = "case:definitions:apron"
+        saved = json.loads((self.folder / "data/mock_ai_cases.json").read_text(encoding="utf-8"))[apron]
+        self._open(apron)
+        with patch("ai_assist.draft_case", return_value={**saved, "mode": "api"}) as drafter:
+            self.app.button(key="case-ai-" + apron).click().run()
+        self.assertFalse(self.app.exception)
+        self.assertTrue(drafter.call_args.kwargs["force"])
+        self.assertTrue(any("A new AI draft is ready" in notice.value for notice in self.app.success))
 
     def test_apron_draft_flags_car_def(self):
         next(x for x in self.app.text_area if x.label == "Paste a new draft article").set_value(

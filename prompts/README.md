@@ -24,6 +24,6 @@ These five prompts work by copy and paste in an **approved, in-house assistant**
 
 RegLens's `ai_assist.py` fills these prompts and checks exact `citations[{article_id, quote}]` automatically. With no API key it prints a filled manual prompt. Cached drafts are reused only while their case evidence and prompt hash match.
 
-For the current offline run, set `REGLENS_AI_PROVIDER=manual` in the local `.env` if any API key is already present. A future approved API run also needs the provider's model setting (`REGLENS_ANTHROPIC_MODEL` or `REGLENS_OPENAI_MODEL`). Never commit `.env`.
+For an offline run, leave `REGLENS_LLM_API_KEY` empty in the local `.env`; the app offers a filled prompt and keeps cached drafts available. For a live run on the approved vLLM/SGLang server, set `REGLENS_LLM_BASE_URL`, `REGLENS_LLM_API_KEY`, and `REGLENS_LLM_MODEL` as described in the repository README. Never commit `.env`.
 
 The two-page [PDF guide](RegLens_prompt_guide.pdf) is the submission copy of this README. To rebuild it after editing the instructions, install `reportlab` and run `python prompts/build_guide.py`.
