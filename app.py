@@ -443,7 +443,9 @@ def status_of(fid):
 # ---------------------------------------------------------------- header
 st.markdown(ui.sign_array(Counter(c.get("lane") for c in cases), len(articles) if isinstance(articles, list) else 0,
                          len({a.get("regulation") for a in articles if isinstance(a, dict)})
-                         if isinstance(articles, list) else 0), unsafe_allow_html=True)
+                         if isinstance(articles, list) else 0,
+                         compact=st.session_state.get("main_tab", "Overview") != "Overview"),
+            unsafe_allow_html=True)
 
 # ---------------------------------------------------------------- sidebar
 with st.sidebar:

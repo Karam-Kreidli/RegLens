@@ -69,165 +69,170 @@ def place_code(article_id: str) -> str:
 
 CSS = f"""
 <style>
-:root {{ --ink:{INK}; --ink-2:{INK_2}; --apron:{APRON}; --line:{LINE}; --sign-black:{SIGN_BLACK};
-        --sign-yellow:{SIGN_YELLOW}; --mandatory:{MANDATORY_RED}; --chart:{CHART_BLUE}; }}
-.block-container {{ padding-top: 1.6rem; max-width: 1320px; }}
+:root {{ --ink:{INK}; --ink-2:{INK_2}; --line:#E2E6EB; --night:#0E2240; --night-2:#16305A;
+        --amber:#FFC72C; --amber-soft:#FFF3CC; --red:{MANDATORY_RED}; --red-soft:#FCE3E7;
+        --chart:{CHART_BLUE}; --chart-soft:#E6EEFA; --card:#FFFFFF; }}
+.block-container {{ padding-top: 1.4rem; max-width: 1280px; }}
 header[data-testid="stHeader"] {{ background: transparent; }}
 
-/* ---------- sign array (the one loud element) ---------- */
-.rl-head {{ display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap;
-           margin: 0 0 14px; }}
-.rl-head p {{ margin:0; color:var(--ink-2); font-size:15px; max-width:62ch; line-height:1.5; }}
-.rl-array {{ display:flex; flex-wrap:wrap; gap:4px; background:var(--sign-black); padding:4px;
-            border-radius:6px; }}
-.rl-sign {{ flex:1 1 150px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;
-           padding:14px 16px 12px; border-radius:3px; min-height:118px; font-weight:800; }}
-.rl-sign .n {{ font-size:44px; line-height:1; letter-spacing:-0.5px; font-variant-numeric: tabular-nums;
-              display:flex; align-items:center; gap:12px; }}
-.rl-sign .arrow {{ font-size:34px; line-height:1; }}
-.rl-sign .w {{ font-size:15px; line-height:1.25; font-weight:600; }}
-.rl-sign.location {{ flex:0 1 200px; background:var(--sign-black); color:var(--sign-yellow);
-                    box-shadow: inset 0 0 0 3px var(--sign-yellow); justify-content:center; }}
-.rl-sign.location .brand {{ font-size:38px; letter-spacing:-0.5px; line-height:1; }}
-.rl-sign.location .w {{ color:#FFE28A; font-weight:400; }}
-.rl-sign.direction {{ background:var(--sign-yellow); color:var(--sign-black); }}
-.rl-sign.mandatory {{ background:var(--mandatory); color:#FFFFFF; }}
-.rl-sign.quiet {{ background:#1A1A1A; color:#C9CDD1; flex:0 1 150px; }}
-.rl-under {{ color:var(--ink-2); font-size:15px; line-height:1.5; margin:14px 2px 6px; max-width:96ch; }}
+/* ---------- hero: one rounded night-apron panel ---------- */
+.rl-hero {{ position:relative; overflow:hidden; border-radius:28px; padding:34px 40px 46px; margin-bottom:18px;
+           background: radial-gradient(120% 140% at 85% -20%, #24477F 0%, var(--night) 55%);
+           color:#E9EEF6; }}
+.rl-hero .brand {{ display:flex; align-items:center; gap:10px; font-weight:800; font-size:17px; color:#FFFFFF;
+                  margin-bottom:18px; }}
+.rl-hero .brand i {{ width:10px; height:10px; border-radius:50%; background:var(--amber);
+                    box-shadow:0 0 0 4px rgba(255,199,44,.18); }}
+.rl-hero .brand span {{ font-weight:400; color:#A9B8D0; }}
+.rl-hero h1 {{ font-size:34px; line-height:1.32; font-weight:600; letter-spacing:-0.4px; margin:0; padding:0;
+              color:#FFFFFF; max-width:36ch; }}
+.rl-hero.compact {{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
+                   padding:16px 24px 22px; border-radius:22px; }}
+.rl-hero.compact .brand {{ margin:0; }}
+.rl-hero.compact .chips {{ display:flex; flex-wrap:wrap; gap:8px; }}
+.rl-hero.compact .pill {{ padding:4px 12px 3px; border-radius:999px; font-weight:700; font-size:13.5px; }}
+.rl-hero.compact .rl-lights {{ bottom:6px; left:24px; right:24px; }}
+.rl-hero .pill.rep {{ background:var(--amber); color:#1B1B1B; }}
+.rl-hero .pill.con {{ background:#E8445A; color:#FFFFFF; }}
+.rl-hero .pill.old {{ background:rgba(255,255,255,.14); color:#FFFFFF; }}
+[data-testid="stHeaderActionElements"] {{ display:none !important; }}
+.rl-hero h1 .pill {{ display:inline-flex; align-items:baseline; gap:6px; padding:0 14px 0; margin:3px 2px;
+                    border-radius:999px; font-weight:800; white-space:nowrap; line-height:1.45; }}
+.rl-hero h1 .pill.rep {{ background:var(--amber); color:#1B1B1B; }}
+.rl-hero h1 .pill.con {{ background:#E8445A; color:#FFFFFF; }}
+.rl-hero h1 .pill.old {{ background:rgba(255,255,255,.14); color:#FFFFFF; }}
+.rl-hero p {{ margin:18px 0 0; max-width:70ch; color:#B9C6DA; font-size:15.5px; line-height:1.55; }}
+.rl-lights {{ position:absolute; left:40px; right:40px; bottom:18px; height:8px;
+             background: radial-gradient(circle, #5FA8FF 0 2.5px, transparent 3px) 0 50%/34px 8px repeat-x;
+             opacity:.55; }}
+.rl-lights::after {{ content:""; position:absolute; left:0; right:0; top:50%; height:1px;
+                    background: linear-gradient(90deg, transparent, rgba(255,255,255,.08), transparent); }}
 
-/* ---------- section headings ---------- */
-.rl-h {{ font-size:19px; font-weight:800; margin: 4px 0 2px; color:var(--ink); }}
-.rl-sub {{ font-size:14px; color:var(--ink-2); margin:0 0 10px; line-height:1.45; max-width:72ch; }}
+/* ---------- headings ---------- */
+.rl-h {{ font-size:19px; font-weight:800; margin: 2px 0 4px; color:var(--ink); letter-spacing:-0.2px; }}
+.rl-sub {{ font-size:14.5px; color:var(--ink-2); margin:0 0 12px; line-height:1.5; max-width:72ch; }}
 
-/* ---------- flight-progress strips ---------- */
-.rl-strip {{ display:grid; grid-template-columns: 8px minmax(0,3.2fr) minmax(0,2.3fr) minmax(210px,1.3fr) 108px;
-            background:#FFFFFF; border:1px solid var(--line); border-radius:3px; min-height:62px; }}
-.rl-strip > div {{ padding:9px 12px; border-left:1px solid var(--line); display:flex; flex-direction:column;
-                  justify-content:center; min-width:0; }}
-.rl-strip > .band {{ padding:0; border-left:none; border-radius:2px 0 0 2px; }}
-.rl-strip .t {{ font-weight:600; font-size:15px; line-height:1.3; color:var(--ink);
-               overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2;
-               -webkit-box-orient:vertical; }}
-.rl-strip .s {{ font-size:13px; color:var(--ink-2); margin-top:3px; }}
-.rl-strip .codes {{ font-size:13px; color:var(--ink); line-height:1.45; }}
-.rl-strip .codes span {{ display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }}
-.rl-strip .lane {{ font-size:12px; font-weight:600; color:var(--ink-2); margin-bottom:4px; }}
-.rl-strip.is-open {{ border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }}
-.rl-act {{ white-space:nowrap; display:inline-flex; align-items:center; gap:8px; align-self:flex-start; background:var(--sign-yellow);
-          color:#000; font-weight:800; font-size:13px; padding:4px 9px 3px; border-radius:2px;
-          box-shadow: 0 0 0 2px #000; margin-left:2px; }}
-.rl-act b {{ font-size:16px; line-height:1; }}
-.rl-act.mand {{ background:var(--mandatory); color:#fff; }}
-.rl-status {{ display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:600; color:var(--ink); }}
-.rl-status i {{ width:10px; height:10px; border-radius:50%; display:inline-block; }}
-/* the Open button sits in the column next to its strip */
-div[class*="st-key-open-case-"] button, div[class*="st-key-start-case-"] button {{
-    width:100%; font-weight:600; border-radius:3px; border-color:#000; }}
-
-/* ---------- panels ---------- */
-div[data-testid="stVerticalBlockBorderWrapper"]:has(> div > div > div.rl-panel-mark),
+/* ---------- rounded surfaces ---------- */
+div[data-testid="stVerticalBlockBorderWrapper"] {{ border-radius:20px !important; }}
 .st-key-ai-panel, .st-key-decision-panel, .st-key-overview-progress, .st-key-overview-matrix,
-.st-key-overview-trust {{ background:#FFFFFF; }}
-.st-key-ai-panel {{ border-left:4px solid var(--chart) !important; }}
-
-/* ---------- case card ---------- */
-.rl-card-head {{ display:grid; grid-template-columns: 8px 1fr; background:#fff; border:1px solid var(--line);
-                border-radius:3px; margin: 4px 0 12px; }}
-.rl-card-head > .band {{ border-radius:2px 0 0 2px; }}
-.rl-card-head > .body {{ padding:16px 20px 14px; }}
-.rl-card-head h2 {{ font-size:24px; font-weight:800; line-height:1.25; margin:0 0 6px; padding:0; color:var(--ink); }}
-.rl-card-head .meta {{ font-size:14px; color:var(--ink-2); margin-bottom:12px; }}
-.rl-card-head .rec {{ display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-bottom:10px; }}
-.rl-card-head .why {{ font-size:15.5px; line-height:1.55; max-width:95ch; color:var(--ink); }}
-.rl-card-head .home {{ font-size:14px; color:var(--ink-2); }}
-.rl-card-head .home b {{ color:var(--ink); }}
-
-.rl-compare {{ display:flex; gap:28px; flex-wrap:wrap; margin:4px 0 10px; }}
-.rl-compare .who {{ font-size:13px; color:var(--ink-2); margin-bottom:6px; }}
-div[class*="st-key-place-"] {{ background:#FFFFFF; }}
-
+.st-key-overview-trust, .st-key-structure-ledger, div[class*="st-key-place-"], div[class*="st-key-draft-hit-"] {{
+    background:var(--card); border-radius:20px !important; border-color:var(--line) !important; }}
+.st-key-ai-panel {{ background: linear-gradient(180deg, var(--chart-soft) 0, #FFFFFF 120px) !important; }}
 .st-key-decision-panel [data-testid="stForm"] {{ border:none; padding:0; }}
+[data-testid="stAlert"] {{ border-radius:14px; }}
+.stButton button, .stDownloadButton button, [data-testid="stFormSubmitButton"] button {{ border-radius:999px !important;
+    padding-left:18px; padding-right:18px; font-weight:600; }}
 
-.st-key-structure-ledger {{ background:#FFFFFF; max-width:760px; }}
-.rl-paper {{ background:#FFFFFF; border:1px solid var(--line); box-shadow: 0 1px 0 var(--line), 0 6px 0 -3px #FFFFFF,
-             0 6px 0 -2px var(--line); padding:36px 48px; max-width:760px; margin-top:8px; }}
+/* tabs as soft pills */
+div[role="tablist"] {{ gap:4px; background:#E4E8EE; padding:5px; border-radius:999px; width:fit-content;
+                      max-width:100%; border:none !important; }}
+[data-testid="stTab"] {{ border-radius:999px !important; padding:6px 16px !important; height:auto !important;
+                         margin:0 !important; }}
+[data-testid="stTab"][aria-selected="true"] {{ background:#FFFFFF !important; box-shadow:0 1px 3px rgba(14,34,64,.14); }}
+[data-testid="stTab"][aria-selected="true"] p {{ color:var(--ink) !important; }}
+[data-testid="stTab"] p {{ font-weight:600 !important; }}
+.react-aria-SelectionIndicator {{ display:none !important; }}
+
+/* ---------- case cards ---------- */
+.rl-strip {{ display:grid; grid-template-columns: minmax(0,3.3fr) minmax(0,2.2fr) minmax(200px,1.2fr) 110px;
+            align-items:center; gap:18px; background:var(--card); border:1px solid var(--line);
+            border-radius:18px; padding:14px 18px; margin:3px 0; }}
+.rl-strip > div {{ min-width:0; }}
+.rl-strip .lane {{ display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600;
+                  color:var(--ink-2); margin-bottom:5px; }}
+.rl-strip .lane i {{ width:9px; height:9px; border-radius:50%; display:inline-block; }}
+.rl-strip .t {{ font-weight:600; font-size:15.5px; line-height:1.35; color:var(--ink);
+               overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }}
+.rl-strip .s {{ font-size:13px; color:var(--ink-2); margin-top:3px; }}
+.rl-strip .codes {{ font-size:13px; color:var(--ink-2); line-height:1.55; }}
+.rl-strip .codes span {{ display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }}
+.rl-strip.is-open {{ border-color: var(--chart); box-shadow: 0 0 0 2px var(--chart-soft); }}
+.rl-act {{ white-space:nowrap; display:inline-flex; align-items:center; gap:8px; background:var(--amber-soft);
+          color:#5A4300; font-weight:600; font-size:13.5px; padding:6px 13px; border-radius:999px; }}
+.rl-act b {{ font-size:15px; line-height:1; color:#8A6500; }}
+.rl-act.mand {{ background:var(--red-soft); color:#7A0A1C; }}
+.rl-status {{ display:inline-flex; align-items:center; gap:8px; font-size:13.5px; color:var(--ink); }}
+.rl-status i {{ width:9px; height:9px; border-radius:50%; display:inline-block; }}
+div[class*="st-key-open-case-"] button, div[class*="st-key-start-case-"] button {{ width:100%; }}
+
+/* ---------- case header ---------- */
+.rl-card-head {{ background:var(--card); border:1px solid var(--line); border-radius:24px; padding:24px 28px 22px;
+                margin: 6px 0 16px; }}
+.rl-card-head .lane {{ display:inline-flex; align-items:center; gap:8px; font-size:13.5px; font-weight:600;
+                      color:var(--ink-2); }}
+.rl-card-head .lane i {{ width:10px; height:10px; border-radius:50%; }}
+.rl-card-head h2 {{ font-size:26px; font-weight:800; line-height:1.25; margin:8px 0 14px; padding:0; color:var(--ink);
+                   letter-spacing:-0.3px; }}
+.rl-card-head .rec {{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:14px; }}
+.rl-card-head .why {{ font-size:16px; line-height:1.6; max-width:85ch; color:var(--ink); }}
+.rl-card-head .home {{ font-size:14px; color:var(--ink-2); background:#F2F4F7; padding:6px 13px; border-radius:999px; }}
+.rl-card-head .home b {{ color:var(--ink); font-weight:600; }}
+.rl-compare {{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin:6px 0 12px; }}
+.rl-compare .who {{ font-size:13px; color:var(--ink-2); margin-right:6px; }}
+.rl-compare > div {{ display:flex; align-items:center; }}
+
+/* ---------- progress + ledger ---------- */
+.rl-bar {{ display:flex; gap:3px; height:12px; margin:12px 0 10px; }}
+.rl-bar span {{ display:block; height:100%; border-radius:999px; min-width:6px; }}
+.rl-legend {{ display:flex; flex-wrap:wrap; gap:6px 16px; font-size:13.5px; color:var(--ink); }}
+.rl-legend i {{ width:9px; height:9px; border-radius:50%; display:inline-block; margin-right:6px; }}
+.rl-big {{ font-size:40px; font-weight:800; line-height:1; color:var(--ink); font-variant-numeric:tabular-nums;
+          letter-spacing:-0.5px; }}
+.rl-big small {{ font-size:15px; font-weight:400; color:var(--ink-2); margin-left:8px; letter-spacing:0; }}
+.rl-ledger > div {{ display:grid; grid-template-columns: 104px 1fr; align-items:center; gap:14px; padding:8px 0; }}
+.rl-ledger .v {{ font-size:22px; font-weight:800; font-variant-numeric:tabular-nums; color:var(--chart);
+                 background:var(--chart-soft); border-radius:14px; padding:8px 0 6px; text-align:center; }}
+.rl-ledger .l {{ font-size:14.5px; color:var(--ink); line-height:1.4; }}
+.rl-paper {{ background:#FFFFFF; border:1px solid var(--line); border-radius:20px; padding:36px 48px;
+             max-width:760px; margin-top:8px; }}
 .rl-paper h3 {{ font-size:22px; font-weight:800; margin:0 0 14px; padding:0; }}
 .rl-paper p {{ font-size:14.5px; line-height:1.6; margin:0 0 10px; white-space:pre-wrap; max-width:72ch; }}
 
-/* ---------- progress + ledger ---------- */
-.rl-bar {{ display:flex; gap:2px; height:14px; margin:10px 0 8px; }}
-.rl-bar span {{ display:block; height:100%; border-radius:2px; min-width:3px; }}
-.rl-legend {{ display:flex; flex-wrap:wrap; gap:6px 16px; font-size:13.5px; color:var(--ink); }}
-.rl-legend i {{ width:10px; height:10px; border-radius:2px; display:inline-block; margin-right:6px; }}
-.rl-big {{ font-size:34px; font-weight:800; line-height:1; color:var(--ink); font-variant-numeric:tabular-nums; }}
-.rl-big small {{ font-size:15px; font-weight:400; color:var(--ink-2); margin-left:6px; }}
-.rl-ledger > div {{ display:grid; grid-template-columns: 112px 1fr; align-items:baseline; gap:14px;
-                      padding:9px 0; border-top:1px solid var(--line); }}
-.rl-ledger > div:first-child {{ border-top:none; padding-top:2px; }}
-.rl-ledger .v {{ font-size:24px; font-weight:800; font-variant-numeric:tabular-nums; color:var(--ink);
-                 text-align:right; }}
-.rl-ledger .l {{ font-size:14px; color:var(--ink-2); line-height:1.4; }}
-
-/* quotes and text boxes */
-mark {{ background:#FFE38F; color:inherit; padding:0 2px; border-radius:2px; }}
-.rl-text {{ background:#FBFBFA; border:1px solid var(--line) !important; border-radius:3px !important; }}
-
-/* tabs: heavier active state, like a strip holder */
-.stTabs [data-baseweb="tab-list"] {{ gap: 2px; }}
-.stTabs [data-baseweb="tab"] p {{ font-weight:600; }}
+mark {{ background:#FFE38F; color:inherit; padding:1px 3px; border-radius:5px; }}
+.rl-text {{ background:#F8F9FB !important; border:none !important; border-radius:14px !important; }}
 
 @media (max-width: 900px) {{
-  .rl-strip {{ grid-template-columns: 8px 1fr; }}
-  .rl-strip > div:not(.band):not(:nth-child(2)) {{ grid-column: 2; border-left:none; border-top:1px solid var(--line); }}
-  .rl-sign .n {{ font-size:34px; }}
+  .rl-hero {{ padding:26px 22px 40px; border-radius:22px; }}
+  .rl-hero h1 {{ font-size:25px; }}
+  .rl-strip {{ grid-template-columns: 1fr; gap:10px; }}
 }}
 @media (prefers-reduced-motion: no-preference) {{
-  .rl-array .rl-sign {{ animation: rl-lamp .5s ease-out both; }}
-  .rl-array .rl-sign:nth-child(2) {{ animation-delay:.06s }} .rl-array .rl-sign:nth-child(3) {{ animation-delay:.12s }}
-  .rl-array .rl-sign:nth-child(4) {{ animation-delay:.18s }} .rl-array .rl-sign:nth-child(5) {{ animation-delay:.24s }}
-  .rl-array .rl-sign:nth-child(6) {{ animation-delay:.30s }}
-  @keyframes rl-lamp {{ from {{ filter: brightness(.35); }} to {{ filter: none; }} }}
+  .rl-lights {{ animation: rl-run 6s linear infinite; }}
+  @keyframes rl-run {{ from {{ background-position: 0 50%; }} to {{ background-position: 34px 50%; }} }}
 }}
 </style>
 """
 
 
-def sign_array(lane_counts: Counter, n_articles: int, n_docs: int) -> str:
-    """The header: a taxiway sign array. Numbers are the cases an expert must decide."""
+def sign_array(lane_counts: Counter, n_articles: int, n_docs: int, compact: bool = False) -> str:
+    """The header: one sentence that carries the counts, on a night-apron panel with taxiway edge lights.
+    compact: a slim bar for working tabs, so the case stays near the top of the screen."""
     d, r = lane_counts.get("definitions", 0), lane_counts.get("requirements", 0)
     o, ref = lane_counts.get("obligations", 0), lane_counts.get("references", 0)
-    other = lane_counts.get("other", 0)
-
-    def sign(cls, n, arrow, words, title):
-        a = f'<span class="arrow" aria-hidden="true">{arrow}</span>' if arrow else ""
-        return (f'<div class="rl-sign {cls}" title="{e(title)}"><div class="n">{n:,}{a}</div>'
-                f'<div class="w">{e(words)}</div></div>')
-
+    if compact:
+        return ('<div class="rl-hero compact"><div class="brand"><i></i>RegLens <span>for GCAA regulation review'
+                '</span></div><div class="chips">'
+                f'<span class="pill rep">{d:,} definitions</span><span class="pill rep">{r:,} requirements</span>'
+                f'<span class="pill con">{o:,} shall / should</span><span class="pill old">{ref:,} old references'
+                '</span></div><div class="rl-lights" aria-hidden="true"></div></div>')
     return (
-        '<div class="rl-array" role="list">'
-        '<div class="rl-sign location" role="listitem"><div class="brand">RegLens</div>'
-        '<div class="w">Regulation consistency review</div></div>'
-        + sign("direction", d, "←", "definitions repeat CAR-DEF",
-               "Terms defined again in another regulation; most can refer to CAR-DEF")
-        + sign("direction", r, "⇄", "requirements repeated across Parts",
-               "The same requirement written in two or more Parts")
-        + sign("mandatory", o, "", "say ‘shall’ in one Part, ‘should’ in another",
-               "Same requirement, different obligation: the expert decides which is intended")
-        + sign("direction", ref, "↻", "references to old Part numbers",
-               "References that no longer identify one document")
-        + sign("quiet", other, "", "references to CARs not loaded",
-               "Shown for completeness; RegLens cannot check them")
-        + '</div>'
-        f'<p class="rl-under">RegLens read {n_docs} GCAA documents ({n_articles:,} articles) and found where they '
-        'repeat or contradict each other. Each case gets one recommendation that cites the regulation and article, '
-        'and every quote is matched word for word against its PDF. The expert decides; official text is never '
-        'changed.</p>'
+        '<div class="rl-hero">'
+        '<div class="brand"><i></i>RegLens <span>for GCAA regulation review</span></div>'
+        f'<h1>In {n_docs} regulations, <span class="pill rep">{d:,} definitions</span> repeat CAR-DEF, '
+        f'<span class="pill rep">{r:,} requirements</span> appear more than once, and '
+        f'<span class="pill con">{o:,} rules</span> say ‘shall’ in one Part and ‘should’ in another.</h1>'
+        f'<p>RegLens read {n_articles:,} articles and recommends one fix per case, citing the regulation and '
+        f'article. Every quote is matched word for word against its PDF; {ref} outdated references are flagged too. '
+        'The expert decides. Official text is never changed.</p>'
+        '<div class="rl-lights" aria-hidden="true"></div>'
+        '</div>'
     )
 
 
-def action_sign(action: str) -> str:
+def action_sign(action: str, mandatory: bool = False) -> str:
     arrow, words = ACTIONS.get(action, ("", action or ""))
-    return f'<span class="rl-act"><b aria-hidden="true">{arrow}</b>{e(words)}</span>'
+    return (f'<span class="rl-act{" mand" if mandatory else ""}"><b aria-hidden="true">{arrow}</b>'
+            f'{e(words)}</span>')
 
 
 def status_dot(status: str) -> str:
@@ -243,11 +248,11 @@ def strip(case: dict, status: str, is_open: bool = False) -> str:
         codes += f"<span>and {len(places) - 3} more</span>"
     return (
         f'<div class="rl-strip{" is-open" if is_open else ""}">'
-        f'<div class="band" style="background:{color}"></div>'
-        f'<div><div class="lane">{e(lane_name)}</div><div class="t">{e(case.get("title") or case.get("id"))}</div>'
+        f'<div><div class="lane"><i style="background:{color}"></i>{e(lane_name)}</div>'
+        f'<div class="t">{e(case.get("title") or case.get("id"))}</div>'
         f'<div class="s">{e(case.get("label", ""))}</div></div>'
         f'<div class="codes">{codes}</div>'
-        f'<div>{action_sign(case.get("action"))}</div>'
+        f'<div>{action_sign(case.get("action"), case.get("lane") == "obligations")}</div>'
         f'<div>{status_dot(status)}</div>'
         '</div>'
     )
@@ -257,19 +262,19 @@ def card_head(case: dict, home_label: str) -> str:
     color, lane_name = LANES.get(case.get("lane"), LANES["other"])
     n = len(case.get("places") or [])
     return (
-        f'<div class="rl-card-head"><div class="band" style="background:{color}"></div><div class="body">'
+        f'<div class="rl-card-head"><div class="lane"><i style="background:{color}"></i>{e(lane_name)}: '
+        f'{e(case.get("label", ""))}, in {n} place{"s" if n != 1 else ""}</div>'
         f'<h2>{e(case.get("title") or case.get("id"))}</h2>'
-        f'<div class="meta">{e(lane_name)}: {e(case.get("label", ""))}, in {n} place{"s" if n != 1 else ""}</div>'
-        f'<div class="rec">{action_sign(case.get("action"))}'
-        f'<span class="home">Single source: <b>{e(home_label)}</b></span></div>'
+        f'<div class="rec">{action_sign(case.get("action"), case.get("lane") == "obligations")}'
+        f'<span class="home">Single source <b>{e(home_label)}</b></span></div>'
         f'<div class="why">{e(case.get("reason") or "")}</div>'
-        '</div></div>'
+        '</div>'
     )
 
 
 def compare_signs(tool_action: str, ai_action: str) -> str:
-    return ('<div class="rl-compare"><div><div class="who">RegLens recommends</div>' + action_sign(tool_action)
-            + '</div><div><div class="who">The AI suggests</div>' + action_sign(ai_action) + '</div></div>')
+    return ('<div class="rl-compare"><div><span class="who">RegLens</span>' + action_sign(tool_action)
+            + '</div><div><span class="who">AI</span>' + action_sign(ai_action) + '</div></div>')
 
 
 def tidy_ids(text: str, known_ids=None) -> str:
@@ -347,12 +352,12 @@ def pair_matrix(cases: list[dict]):
         y=alt.Y("row:N", sort=present, title=None, axis=alt.Axis(labelPadding=8)),
         tooltip=[alt.Tooltip("tip:N", title="Repeated or conflicting")],
     )
-    cells = base.mark_rect(cornerRadius=3, stroke="#FFFFFF", strokeWidth=3).encode(
+    cells = base.mark_rect(cornerRadius=10, stroke="#FFFFFF", strokeWidth=4).encode(
         color=alt.condition(
             alt.datum.cases > 0,
             alt.Color("cases:Q", scale=alt.Scale(range=["#CCE0F7", "#0E3D7E"], domain=[1, vmax], type="sqrt"),
                       legend=None),
-            alt.value("#F1F3F1")),
+            alt.value("#F2F4F7")),
     )
     labels = base.mark_text(fontSize=15, fontWeight=700, font="Overpass").encode(
         text=alt.condition(alt.datum.cases > 0, alt.Text("cases:Q"), alt.value("")),
