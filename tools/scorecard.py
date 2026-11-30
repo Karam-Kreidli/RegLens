@@ -89,9 +89,9 @@ def initialize() -> None:
              "`consensus_label` and `consensus_reason`. Then run `python tools/scorecard.py --md`.", ""]
     for number, case in enumerate(selected, 1):
         lines.extend([f"## {number}. {case.get('title') or case['id']}", "",
-                      f"Case: `{case['id']}`  ",
-                      f"Lane: {case.get('lane')}  ",
-                      f"Tool action: `{case.get('action')}`  ",
+                      f"Case: `{case['id']}`", "",
+                      f"Lane: {case.get('lane')}", "",
+                      f"Tool action: `{case.get('action')}`", "",
                       f"Proposed home: `{case.get('home')}`", "",
                       f"Tool reason: {case.get('reason', '')}", ""])
         for place in case.get("places") or []:

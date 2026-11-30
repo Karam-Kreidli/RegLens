@@ -7,9 +7,12 @@ Each reviewer should inspect the full provision and fill their own name, label, 
 
 ## 1. 'apron' is defined in CAR-BR, Part-ADR and CAR-DEF
 
-Case: `case:definitions:apron`  
-Lane: definitions  
-Tool action: `cross_reference`  
+Case: `case:definitions:apron`
+
+Lane: definitions
+
+Tool action: `cross_reference`
+
 Proposed home: `CAR-DEF|Apron (APN)`
 
 Tool reason: CAR-BR Art. 3(18) and Part-ADR ADR.DEF.A.005 give the same meaning as CAR-DEF 'Apron (APN)'; keep one definition in CAR-DEF and refer to it instead of repeating it.
@@ -38,9 +41,12 @@ unloading passengers, mail or cargo, fuelling, parking, or maintenance.
 
 ## 2. 'apron management service (AMS)' is defined in CAR-BR, Part-ADR and CAR-DEF
 
-Case: `case:definitions:apronmanagementservice`  
-Lane: definitions  
-Tool action: `cross_reference`  
+Case: `case:definitions:apronmanagementservice`
+
+Lane: definitions
+
+Tool action: `cross_reference`
+
 Proposed home: `CAR-DEF|Apron management service`
 
 Tool reason: CAR-BR Art. 3(19) and Part-ADR ADR.DEF.A.005 repeat CAR-DEF 'Apron management service' word for word; keep one definition in CAR-DEF and refer to it instead of repeating it.
@@ -67,9 +73,12 @@ A service provided to regulate the activities and the movement of aircraft and v
 
 ## 3. Apron floodlighting: 'shall' in Part-ADR, 'should' in Part-VFI
 
-Case: `case:obligations:CAR-AGA-PART-ADR|CS ADR-DSN.M.750+CAR-AGA-PART-VFI|CS VPT-DSN.C.340`  
-Lane: obligations  
-Tool action: `harmonize_wording`  
+Case: `case:obligations:CAR-AGA-PART-ADR|CS ADR-DSN.M.750+CAR-AGA-PART-VFI|CS VPT-DSN.C.340`
+
+Lane: obligations
+
+Tool action: `harmonize_wording`
+
 Proposed home: `CAR-AGA-PART-ADR|CS ADR-DSN.M.750`
 
 Tool reason: Part-ADR CS ADR-DSN.M.750 states the requirement with 'shall'; Part-VFI CS VPT-DSN.C.340 states the same requirement with 'should'. The expert decides which obligation is intended.
@@ -91,9 +100,12 @@ two or more directions to minimise shadows.
 
 ## 4. Repeated in Part-ADR and Part-ACM: Aerodrome works safety
 
-Case: `case:requirements:CAR-AGA-PART-ACM|ACM.OPS.CERT.G.005+CAR-AGA-PART-ADR|ADR.OPS.B.070`  
-Lane: requirements  
-Tool action: `cross_reference`  
+Case: `case:requirements:CAR-AGA-PART-ACM|ACM.OPS.CERT.G.005+CAR-AGA-PART-ADR|ADR.OPS.B.070`
+
+Lane: requirements
+
+Tool action: `cross_reference`
+
 Proposed home: `CAR-AGA-PART-ADR|ADR.OPS.B.070`
 
 Tool reason: Part-ACM ACM.OPS.CERT.G.005(3) repeats the requirement of Part-ADR ADR.OPS.B.070(c) (both titled 'Aerodrome works safety'); keep it in Part-ADR ADR.OPS.B.070(c) and refer to it instead of repeating it.
@@ -113,9 +125,12 @@ holders.
 
 ## 5. 'Primary runway(s)' is defined in Part-ADR and CAR-DEF
 
-Case: `case:definitions:primaryrunway`  
-Lane: definitions  
-Tool action: `cross_reference`  
+Case: `case:definitions:primaryrunway`
+
+Lane: definitions
+
+Tool action: `cross_reference`
+
 Proposed home: `CAR-DEF|Primary runway(s)`
 
 Tool reason: Part-ADR ADR.DEF.A.005 repeats CAR-DEF 'Primary runway(s)' word for word; keep one definition in CAR-DEF and refer to it instead of repeating it.
@@ -135,9 +150,12 @@ Runway(s) used in preference to others whenever conditions permit.
 
 ## 6. 'Aeroplane Reference Field Length' is defined in Part-ADR and CAR-DEF
 
-Case: `case:definitions:aeroplanereferencefieldlength`  
-Lane: definitions  
-Tool action: `cross_reference`  
+Case: `case:definitions:aeroplanereferencefieldlength`
+
+Lane: definitions
+
+Tool action: `cross_reference`
+
 Proposed home: `CAR-DEF|Aeroplane reference field length`
 
 Tool reason: Part-ADR ADR.DEF.A.005 gives the same meaning as CAR-DEF 'Aeroplane reference field length'; keep one definition in CAR-DEF and refer to it instead of repeating it.
@@ -159,9 +177,12 @@ manual prescribed by the certificating authority  or equivalent data from the ae
 
 ## 7. 'Landing Direction Indicator' is defined in Part-ADR and CAR-DEF
 
-Case: `case:definitions:landingdirectionindicator`  
-Lane: definitions  
-Tool action: `cross_reference`  
+Case: `case:definitions:landingdirectionindicator`
+
+Lane: definitions
+
+Tool action: `cross_reference`
+
 Proposed home: `CAR-DEF|Landing Direction Indicator (LDI)`
 
 Tool reason: Part-ADR ADR.DEF.A.005 repeats CAR-DEF 'Landing Direction Indicator (LDI)' word for word; keep one definition in CAR-DEF and refer to it instead of repeating it.
@@ -181,9 +202,12 @@ A device to indicate visually the direction currently designated for landing and
 
 ## 8. Repeated in Part-ACM and Part-TRG: Emergency planning
 
-Case: `case:requirements:CAR-AGA-PART-ACM|AMC1 ACM.OPS.CERT.D.010(b)+CAR-AGA-PART-TRG|AMC3 TRG.OR.D.005`  
-Lane: requirements  
-Tool action: `cross_reference`  
+Case: `case:requirements:CAR-AGA-PART-ACM|AMC1 ACM.OPS.CERT.D.010(b)+CAR-AGA-PART-TRG|AMC3 TRG.OR.D.005`
+
+Lane: requirements
+
+Tool action: `cross_reference`
+
 Proposed home: `CAR-AGA-PART-ACM|AMC1 ACM.OPS.CERT.D.010(b)`
 
 Tool reason: Part-TRG AMC3 TRG.OR.D.005(4) repeats the requirement of Part-ACM AMC1 ACM.OPS.CERT.D.010(b); keep it in Part-ACM AMC1 ACM.OPS.CERT.D.010(b) and refer to it instead of repeating it.
@@ -202,9 +226,12 @@ Tool reason: Part-TRG AMC3 TRG.OR.D.005(4) repeats the requirement of Part-ACM A
 
 ## 9. Partly repeated in Part-ADR and Part-VFI: Personnel requirements- Landing Area Acceptance
 
-Case: `case:requirements:CAR-AGA-PART-ADR|AMC1 ADR.OR.A.030(c)+CAR-AGA-PART-VFI|AMC1 VFI.OR.A.035(c)`  
-Lane: requirements  
-Tool action: `harmonize_wording`  
+Case: `case:requirements:CAR-AGA-PART-ADR|AMC1 ADR.OR.A.030(c)+CAR-AGA-PART-VFI|AMC1 VFI.OR.A.035(c)`
+
+Lane: requirements
+
+Tool action: `harmonize_wording`
+
 Proposed home: `CAR-AGA-PART-ADR|AMC1 ADR.OR.A.030(c)`
 
 Tool reason: Part-VFI AMC1 VFI.OR.A.035(c) and Part-ADR AMC1 ADR.OR.A.030(c) share part of a requirement; align the shared wording and keep any difference in scope, or record why they differ.
@@ -228,9 +255,12 @@ position.
 
 ## 10. Repeated in Part-ADR and Part-VFI: Application for an Aerodrome Certificate
 
-Case: `case:requirements:CAR-AGA-PART-ADR|AMC1 ADR.OR.C.010(e)(g)+CAR-AGA-PART-VFI|AMC1 VFI.OR.C2.010(f)(g)`  
-Lane: requirements  
-Tool action: `cross_reference`  
+Case: `case:requirements:CAR-AGA-PART-ADR|AMC1 ADR.OR.C.010(e)(g)+CAR-AGA-PART-VFI|AMC1 VFI.OR.C2.010(f)(g)`
+
+Lane: requirements
+
+Tool action: `cross_reference`
+
 Proposed home: `CAR-AGA-PART-ADR|AMC1 ADR.OR.C.010(e)(g)`
 
 Tool reason: Part-VFI AMC1 VFI.OR.C2.010(f)(g) repeats the requirement of Part-ADR AMC1 ADR.OR.C.010(e)(g); keep it in Part-ADR AMC1 ADR.OR.C.010(e)(g) and refer to it instead of repeating it.
@@ -251,9 +281,12 @@ store, and reproduce it.
 
 ## 11. Repeated in Part-ADR and Part-TRG
 
-Case: `case:requirements:CAR-AGA-PART-ADR|AMC1 ADR.OPS.B.024(c)+CAR-AGA-PART-TRG|ADR.OPS.B.024(c)`  
-Lane: requirements  
-Tool action: `cross_reference`  
+Case: `case:requirements:CAR-AGA-PART-ADR|AMC1 ADR.OPS.B.024(c)+CAR-AGA-PART-TRG|ADR.OPS.B.024(c)`
+
+Lane: requirements
+
+Tool action: `cross_reference`
+
 Proposed home: `CAR-AGA-PART-ADR|AMC1 ADR.OPS.B.024(c)`
 
 Tool reason: Part-TRG ADR.OPS.B.024(c) repeats the requirement of Part-ADR AMC1 ADR.OPS.B.024(c); keep it in Part-ADR AMC1 ADR.OPS.B.024(c) and refer to it instead of repeating it.
@@ -274,9 +307,12 @@ driving a vehicle;
 
 ## 12. Repeated in Part-ACM and Part-TRG: Provision of services and/or activities
 
-Case: `case:requirements:CAR-AGA-PART-ACM|GM ACM.OPS.CERT.A.005(a)+CAR-AGA-PART-ACM|GM ACM.OPS.LAA.A.005(a)+CAR-AGA-PART-TRG|GM1 TRG.OR.A.005`  
-Lane: requirements  
-Tool action: `cross_reference`  
+Case: `case:requirements:CAR-AGA-PART-ACM|GM ACM.OPS.CERT.A.005(a)+CAR-AGA-PART-ACM|GM ACM.OPS.LAA.A.005(a)+CAR-AGA-PART-TRG|GM1 TRG.OR.A.005`
+
+Lane: requirements
+
+Tool action: `cross_reference`
+
 Proposed home: `CAR-AGA-PART-ACM|GM ACM.OPS.LAA.A.005(a)`
 
 Tool reason: Part-ACM GM ACM.OPS.CERT.A.005(a) and Part-TRG GM1 TRG.OR.A.005 repeat the requirement of Part-ACM GM ACM.OPS.LAA.A.005(a); keep it in Part-ACM GM ACM.OPS.LAA.A.005(a) and refer to it instead of repeating it.
@@ -310,9 +346,12 @@ according to the legal requirements.
 
 ## 13. Wind direction indicator: 'shall' in Part-ADR, 'should' in Part-VFI
 
-Case: `case:obligations:CAR-AGA-PART-ADR|CS ADR-DSN.K.490+CAR-AGA-PART-VFI|CS VPT-DSN.C.195`  
-Lane: obligations  
-Tool action: `harmonize_wording`  
+Case: `case:obligations:CAR-AGA-PART-ADR|CS ADR-DSN.K.490+CAR-AGA-PART-VFI|CS VPT-DSN.C.195`
+
+Lane: obligations
+
+Tool action: `harmonize_wording`
+
 Proposed home: `CAR-AGA-PART-ADR|CS ADR-DSN.K.490`
 
 Tool reason: Part-ADR CS ADR-DSN.K.490(ii) states the requirement with 'shall'; Part-VFI CS VPT-DSN.C.195 states the same requirement with 'should'. The expert decides which obligation is intended.
@@ -336,9 +375,12 @@ being the darker colour.
 
 ## 14. Unserviceable areas: 'shall' in Part-ADR, 'should' in Part-VFI
 
-Case: `case:obligations:CAR-AGA-PART-ADR|CS ADR-DSN.R.870+CAR-AGA-PART-VFI|CS HPT-DSN.D.250`  
-Lane: obligations  
-Tool action: `harmonize_wording`  
+Case: `case:obligations:CAR-AGA-PART-ADR|CS ADR-DSN.R.870+CAR-AGA-PART-VFI|CS HPT-DSN.D.250`
+
+Lane: obligations
+
+Tool action: `harmonize_wording`
+
 Proposed home: `CAR-AGA-PART-ADR|CS ADR-DSN.R.870`
 
 Tool reason: Part-ADR CS ADR-DSN.R.870 states the requirement with 'shall'; Part-VFI CS HPT-DSN.D.250 states the same requirement with 'should'. The expert decides which obligation is intended.
@@ -360,9 +402,12 @@ intensity of the adjacent lights and the general level of illumination against w
 
 ## 15. Aerodrome reference point: 'shall' in Part-ADR, 'should' in Part-VFI
 
-Case: `case:obligations:CAR-AGA-PART-ADR|ADR.OPS.A.006+CAR-AGA-PART-VFI|AMC2 VFI.OPS.A.010`  
-Lane: obligations  
-Tool action: `harmonize_wording`  
+Case: `case:obligations:CAR-AGA-PART-ADR|ADR.OPS.A.006+CAR-AGA-PART-VFI|AMC2 VFI.OPS.A.010`
+
+Lane: obligations
+
+Tool action: `harmonize_wording`
+
 Proposed home: `CAR-AGA-PART-ADR|ADR.OPS.A.006`
 
 Tool reason: Part-ADR ADR.OPS.A.006(c) states the requirement with 'shall'; Part-VFI AMC2 VFI.OPS.A.010(c) states the same requirement with 'should'. The expert decides which obligation is intended.
@@ -383,9 +428,12 @@ degrees, minutes and seconds.
 
 ## 16. CAR-BR Art. 11 cites 'CAR PART IX' (+2 more)
 
-Case: `case:references:CAR-BR|11`  
-Lane: references  
-Tool action: `correct_reference`  
+Case: `case:references:CAR-BR|11`
+
+Lane: references
+
+Tool action: `correct_reference`
+
 Proposed home: `CAR-BR|11`
 
 Tool reason: CAR-BR Art. 11 refers to 'CAR PART IX', which is now published as CAR-ADR, CAR-AGA-PART-ADR, CAR-AGA-PART-ACM, CAR-AGA-PART-TRG and CAR-AGA-PART-VFI; and to 'CAR Part IV', an old Part number that no longer identifies one document; and to 'CAR PART VIII', an old Part number that no longer identifies one document; the expert confirms which current document is meant and updates the reference.
@@ -404,9 +452,12 @@ comply with the essential  requirements set out in Annex II and, if applicable, 
 
 ## 17. Part-ACM ACM.DEF.A.001 cites 'CAR-ADR-PART-ACM'
 
-Case: `case:references:CAR-AGA-PART-ACM|ACM.DEF.A.001`  
-Lane: references  
-Tool action: `correct_reference`  
+Case: `case:references:CAR-AGA-PART-ACM|ACM.DEF.A.001`
+
+Lane: references
+
+Tool action: `correct_reference`
+
 Proposed home: `CAR-AGA-PART-ACM|ACM.DEF.A.001`
 
 Tool reason: Part-ACM ACM.DEF.A.001 refers to 'CAR-ADR-PART-ACM', which is not a published name (the loaded document is CAR-AGA-PART-ACM); the expert confirms which current document is meant and updates the reference.
@@ -419,9 +470,12 @@ Tool reason: Part-ACM ACM.DEF.A.001 refers to 'CAR-ADR-PART-ACM', which is not a
 
 ## 18. CAR-DEF 'Serious incident, INCID' cites 'CAR Part VI'
 
-Case: `case:references:CAR-DEF|Serious incident, INCID`  
-Lane: references  
-Tool action: `correct_reference`  
+Case: `case:references:CAR-DEF|Serious incident, INCID`
+
+Lane: references
+
+Tool action: `correct_reference`
+
 Proposed home: `CAR-DEF|Serious incident, INCID`
 
 Tool reason: CAR-DEF 'Serious incident, INCID' refers to 'CAR Part VI', an old Part number that no longer identifies one document; the expert confirms which current document is meant and updates the reference.
@@ -434,9 +488,12 @@ NOTE: Examples of serious incidents can be found in Appendix A to this CAR Part 
 
 ## 19. Part-ADR AMC1 ADR.OPS.B.075(d) cites CAR-ASP-PART-ASSP (not loaded)
 
-Case: `case:other:CAR-AGA-PART-ADR|AMC1 ADR.OPS.B.075(d)`  
-Lane: other  
-Tool action: `keep_with_justification`  
+Case: `case:other:CAR-AGA-PART-ADR|AMC1 ADR.OPS.B.075(d)`
+
+Lane: other
+
+Tool action: `keep_with_justification`
+
 Proposed home: `CAR-AGA-PART-ADR|AMC1 ADR.OPS.B.075(d)`
 
 Tool reason: Part-ADR AMC1 ADR.OPS.B.075(d) refers to CAR-ASP-PART-ASSP, which is not in the loaded set; RegLens cannot check it. Keep it unless the expert knows the name is outdated.
@@ -449,9 +506,12 @@ in CAR ASP PART ASSP.
 
 ## 20. Part-ADR ADR.OPS.C.005 cites CAR-ANS-PART-CNS (not loaded)
 
-Case: `case:other:CAR-AGA-PART-ADR|ADR.OPS.C.005`  
-Lane: other  
-Tool action: `keep_with_justification`  
+Case: `case:other:CAR-AGA-PART-ADR|ADR.OPS.C.005`
+
+Lane: other
+
+Tool action: `keep_with_justification`
+
 Proposed home: `CAR-AGA-PART-ADR|ADR.OPS.C.005`
 
 Tool reason: Part-ADR ADR.OPS.C.005 refers to CAR-ANS-PART-CNS, which is not in the loaded set; RegLens cannot check it. Keep it unless the expert knows the name is outdated.
